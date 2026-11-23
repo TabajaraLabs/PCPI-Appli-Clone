@@ -1,0 +1,19 @@
+A placa nao tem "misterios" a nao ser o 74HC00 (U6) e os 74HCT574 (U9 e U10)
+U6 TEM que ser 74HC00. E so funciona o SN74HC00N da Texas. E mesmo assim, nao sao todos que funcionam. Tem uma penca aqui que NAO funciona. Recomendo comprar de 1 em 1 e ir testando. Quando achar, compra um estoque de 40 ou 50 
+
+Ja os U9 e U10 *TEM* que ser HCT ou LS. Se colocar HC, nao funciona. 
+
+A EPROM nao faz a menor diferença ser 64, 128, 256, 512. Só os primeiros 2K sao usados. Embora o soquete esteja ligado ate A14 (A15 vai pra GAL da expansao) so sao usados 2K da EPROM. Nao notei problema com velocidade da memoria tambem. Qualquer coisa que poe, funciona. 
+
+O Z80 tem que suportar a velocidade de 20MHz. Senao nao rola. Simplesmente nao rola. 
+
+Nao esqueca de colocar R8 (5K6). Nas fotos nao tem, mas no esquema ele existe. Sabe-se lá se é necessario, mas nao custa. 
+
+A RAM é uma AS6C4008 (512K). Mas nao ha nada POR ENQUANTO que use essa sram. Se colocar uma 681000 (128K) funciona do mesmo jeito. 
+
+O CPLD é o XC9536XL. Depois a gente tenta recompilar pro 9536 comum, que eu tenho umas 2 centenas ai he he he
+
+Nas placas estou usando ressonador ceramico de 20MHz. Comprar estoque, porque os ultimos eu peguei do Alain
+
+Os resistores de 220R e 360R deveriam ser de precisao. Mas se nao por de precisao funcionam do mesmo jeito.
+

@@ -1,0 +1,2398 @@
+; BIOS CP/M do STARCPM (offset 1700h do arquivo = F200h). RAM disk bancado em F75D-F7A3; handshake em F7A7-F825.
+F200  C3 33 F2     JP 0xf233                ;C3r
+F203  C3 29 F3     JP 0xf329                ;C)s
+F206  C3 1B F4     JP 0xf41b                ;C.t
+F209  C3 30 F4     JP 0xf430                ;C0t
+F20C  C3 39 F4     JP 0xf439                ;C9t
+F20F  C3 43 F4     JP 0xf443                ;CCt
+F212  C3 48 F4     JP 0xf448                ;CHt
+F215  C3 56 F4     JP 0xf456                ;CVt
+F218  C3 8D F4     JP 0xf48d                ;C.t
+F21B  C3 9B F4     JP 0xf49b                ;C.t
+F21E  C3 1B F5     JP 0xf51b                ;C.u
+F221  C3 20 F5     JP 0xf520                ;C u
+F224  C3 25 F5     JP 0xf525                ;C%u
+F227  C3 2A F5     JP 0xf52a                ;C*u
+F22A  C3 42 F5     JP 0xf542                ;CBu
+F22D  C3 22 F4     JP 0xf422                ;C"t
+F230  C3 A4 F7     JP 0xf7a4                ;C$w
+F233  C3 6D F2     JP 0xf26d                ;Cmr
+F236  00           NOP                      ;.
+F237  DC 00 F2     CALL c,0xf200            ;\.r
+F23A  45           LD B,L                   ;E
+F23B  FC 80 FF     CALL m,0xff80            ;|..
+F23E  80           ADD A,B                  ;.
+F23F  FF           RST 0x38                 ;.
+F240  08           EX AF,AF'                ;.
+F241  F9           LD SP,HL                 ;y
+F242  08           EX AF,AF'                ;.
+F243  FB           EI                       ;{
+F244  18 F9        JR 0xf23f                ;.y
+F246  06 F9        LD B,0xf9                ;.y
+F248  20 00        JR nz,0xf24a             ; .
+F24A  00           NOP                      ;.
+F24B  FF           RST 0x38                 ;.
+F24C  FF           RST 0x38                 ;.
+F24D  FF           RST 0x38                 ;.
+F24E  36 FA        LD (HL),0xfa             ;6z
+F250  46           LD B,(HL)                ;F
+F251  FA C3 00     JP m,0x00c3              ;zC.
+F254  DC C3 03     CALL c,0x03c3            ;\C.
+F257  DC 00 00     CALL c,0x0000            ;\..
+F25A  C9           RET                      ;I
+F25B  03           INC BC                   ;.
+F25C  F2 06 E4     JP p,0xe406              ;r.d
+F25F  95           SUB L                    ;.
+F260  00           NOP                      ;.
+F261  C0           RET nz                   ;@
+F262  CC CC C4     CALL z,0xc4cc            ;LLD
+F265  C0           RET nz                   ;@
+F266  CC C4 D0     CALL z,0xd0c4            ;LDP
+F269  C0           RET nz                   ;@
+F26A  C8           RET z                    ;H
+F26B  C4 D0 31     CALL nz,0x31d0           ;DP1
+F26E  C5           PUSH BC                  ;E
+F26F  FB           EI                       ;{
+F270  AF           XOR A                    ;/
+F271  D3 60        OUT (0x0060),A           ;S`
+F273  32 95 FB     LD (0xfb95),A            ;2.{
+F276  32 A0 FB     LD (0xfba0),A            ;2 {
+F279  32 A1 FB     LD (0xfba1),A            ;2!{
+F27C  32 A2 FB     LD (0xfba2),A            ;2"{
+F27F  32 A8 FB     LD (0xfba8),A            ;2({
+F282  3D           DEC A                    ;=
+F283  32 C0 FF     LD (0xffc0),A            ;2@.
+F286  21 5F F2     LD HL,0xf25f             ;!_r
+F289  11 03 00     LD DE,3                  ;...
+F28C  01 02 00     LD BC,2                  ;...
+F28F  ED B0        LDIR                     ;m0
+F291  CD 6F F3     CALL 0xf36f              ;Mos
+F294  21 25 F3     LD HL,0xf325             ;!%s
+F297  CD BB F3     CALL 0xf3bb              ;M;s
+F29A  3E FF        LD A,0xff                ;>.
+F29C  ED 47        LD I,A                   ;mG
+F29E  ED 5E        IM 2                     ;m^
+F2A0  FB           EI                       ;{
+F2A1  CD E5 F3     CALL 0xf3e5              ;Mes
+F2A4  2A 4E F2     LD HL,(0xf24e)           ;*Nr
+F2A7  CD EA F3     CALL 0xf3ea              ;Mjs
+F2AA  28 0C        JR z,0xf2b8              ;(.
+F2AC  21 F1 FA     LD HL,0xfaf1             ;!qz
+F2AF  CD 9C F8     CALL 0xf89c              ;M.x
+F2B2  CD 00 F4     CALL 0xf400              ;M.t
+F2B5  CD 03 01     CALL 0x0103              ;M..
+F2B8  21 56 FA     LD HL,0xfa56             ;!Vz
+F2BB  CD 9C F8     CALL 0xf89c              ;M.x
+F2BE  CD 45 F7     CALL 0xf745              ;MEw
+F2C1  3A 4D F2     LD A,(0xf24d)            ;:Mr
+F2C4  B7           OR A                     ;7
+F2C5  28 28        JR z,0xf2ef              ;((
+F2C7  CD E5 F3     CALL 0xf3e5              ;Mes
+F2CA  2A 50 F2     LD HL,(0xf250)           ;*Pr
+F2CD  CD EA F3     CALL 0xf3ea              ;Mjs
+F2D0  28 1D        JR z,0xf2ef              ;(.
+F2D2  CD 00 F4     CALL 0xf400              ;M.t
+F2D5  21 5C 00     LD HL,0x5c               ;!\.
+F2D8  11 5D 00     LD DE,0x5d               ;.].
+F2DB  01 24 00     LD BC,0x24               ;.$.
+F2DE  36 20        LD (HL),0x20             ;6 
+F2E0  ED B0        LDIR                     ;m0
+F2E2  AF           XOR A                    ;/
+F2E3  77           LD (HL),A                ;w
+F2E4  23           INC HL                   ;#
+F2E5  77           LD (HL),A                ;w
+F2E6  32 5C 00     LD (0x005c),A            ;2\.
+F2E9  32 6C 00     LD (0x006c),A            ;2l.
+F2EC  CD 00 01     CALL 0x0100              ;M..
+F2EF  CD 5A F3     CALL 0xf35a              ;MZs
+F2F2  C3 52 F2     JP 0xf252                ;CRr
+F2F5  1E 00        LD E,0                   ;..
+F2F7  D7           RST 0x10                 ;W
+F2F8  FF           RST 0x38                 ;.
+F2F9  C3 03 F2     JP 0xf203                ;C.r
+F2FC  C3 A7 F7     JP 0xf7a7                ;C'w
+F2FF  C3 AF F7     JP 0xf7af                ;C/w
+F302  C3 B7 F7     JP 0xf7b7                ;C7w
+F305  C3 BF F7     JP 0xf7bf                ;C?w
+F308  C3 C8 F7     JP 0xf7c8                ;CHw
+F30B  C3 D1 F7     JP 0xf7d1                ;CQw
+F30E  C3 01 F8     JP 0xf801                ;C.x
+F311  C3 DC F7     JP 0xf7dc                ;C\w
+F314  C3 26 F8     JP 0xf826                ;C&x
+F317  08           EX AF,AF'                ;.
+F318  00           NOP                      ;.
+F319  80           ADD A,B                  ;.
+F31A  FF           RST 0x38                 ;.
+F31B  03           INC BC                   ;.
+F31C  F9           LD SP,HL                 ;y
+F31D  03           INC BC                   ;.
+F31E  F9           LD SP,HL                 ;y
+F31F  03           INC BC                   ;.
+F320  F9           LD SP,HL                 ;y
+F321  03           INC BC                   ;.
+F322  F9           LD SP,HL                 ;y
+F323  00           NOP                      ;.
+F324  00           NOP                      ;.
+F325  01 80 80     LD BC,0x8080             ;...
+F328  00           NOP                      ;.
+F329  31 80 00     LD SP,0x80               ;1..
+F32C  AF           XOR A                    ;/
+F32D  D3 60        OUT (0x0060),A           ;S`
+F32F  FB           EI                       ;{
+F330  DD 2A 9D FB  LD IX,(0xfb9d)           ;]*.{
+F334  3A A0 FB     LD A,(0xfba0)            ;: {
+F337  47           LD B,A                   ;G
+F338  3A A1 FB     LD A,(0xfba1)            ;:!{
+F33B  A0           AND B                    ; 
+F33C  47           LD B,A                   ;G
+F33D  3A 4A F2     LD A,(0xf24a)            ;:Jr
+F340  A0           AND B                    ; 
+F341  C4 D3 F6     CALL nz,0xf6d3           ;DSv
+F344  AF           XOR A                    ;/
+F345  32 A0 FB     LD (0xfba0),A            ;2 {
+F348  32 A1 FB     LD (0xfba1),A            ;2!{
+F34B  32 A8 FB     LD (0xfba8),A            ;2({
+F34E  32 A2 FB     LD (0xfba2),A            ;2"{
+F351  CD 5A F3     CALL 0xf35a              ;MZs
+F354  CD 58 F2     CALL 0xf258              ;MXr
+F357  C3 55 F2     JP 0xf255                ;CUr
+F35A  0E 04        LD C,4                   ;..
+F35C  CD BF F7     CALL 0xf7bf              ;M?w
+F35F  01 00 16     LD BC,0x1600             ;...
+F362  21 00 DC     LD HL,0xdc00             ;!.\
+F365  CD B7 F7     CALL 0xf7b7              ;M7w
+F368  77           LD (HL),A                ;w
+F369  23           INC HL                   ;#
+F36A  0B           DEC BC                   ;.
+F36B  79           LD A,C                   ;y
+F36C  B0           OR B                     ;0
+F36D  20 F6        JR nz,0xf365             ; v
+F36F  21 F5 F2     LD HL,0xf2f5             ;!ur
+F372  CD C6 F3     CALL 0xf3c6              ;MFs
+F375  3A B2 E0     LD A,(0xe0b2)            ;:2`
+F378  FE 03        CP 3                     ;~.
+F37A  20 13        JR nz,0xf38f             ; .
+F37C  1E CF        LD E,0xcf                ;.O
+F37E  16 04        LD D,4                   ;..
+F380  CD D1 F7     CALL 0xf7d1              ;MQw
+F383  CD B7 F7     CALL 0xf7b7              ;M7w
+F386  FE 29        CP 0x29                  ;~)
+F388  30 05        JR nc,0xf38f             ;0.
+F38A  3E 01        LD A,1                   ;>.
+F38C  32 B2 E0     LD (0xe0b2),A            ;22`
+F38F  CD D5 F3     CALL 0xf3d5              ;MUs
+F392  1E CF        LD E,0xcf                ;.O
+F394  16 02        LD D,2                   ;..
+F396  CD D1 F7     CALL 0xf7d1              ;MQw
+F399  CD B7 F7     CALL 0xf7b7              ;M7w
+F39C  3E C3        LD A,0xc3                ;>C
+F39E  32 00 00     LD (0x0000),A            ;2..
+F3A1  32 05 00     LD (0x0005),A            ;2..
+F3A4  2A 5B F2     LD HL,(0xf25b)           ;*[r
+F3A7  22 01 00     LD (0x0001),HL           ;"..
+F3AA  2A 5D F2     LD HL,(0xf25d)           ;*]r
+F3AD  22 06 00     LD (0x0006),HL           ;"..
+F3B0  21 80 00     LD HL,0x80               ;!..
+F3B3  CD 25 F5     CALL 0xf525              ;M%u
+F3B6  3A 04 00     LD A,(0x0004)            ;:..
+F3B9  4F           LD C,A                   ;O
+F3BA  C9           RET                      ;I
+F3BB  46           LD B,(HL)                ;F
+F3BC  23           INC HL                   ;#
+F3BD  78           LD A,B                   ;x
+F3BE  B7           OR A                     ;7
+F3BF  C8           RET z                    ;H
+F3C0  4E           LD C,(HL)                ;N
+F3C1  23           INC HL                   ;#
+F3C2  ED B3        OTIR                     ;m3
+F3C4  18 F5        JR 0xf3bb                ;.u
+F3C6  4E           LD C,(HL)                ;N
+F3C7  23           INC HL                   ;#
+F3C8  46           LD B,(HL)                ;F
+F3C9  23           INC HL                   ;#
+F3CA  78           LD A,B                   ;x
+F3CB  B1           OR C                     ;1
+F3CC  C8           RET z                    ;H
+F3CD  5E           LD E,(HL)                ;^
+F3CE  23           INC HL                   ;#
+F3CF  56           LD D,(HL)                ;V
+F3D0  23           INC HL                   ;#
+F3D1  ED B0        LDIR                     ;m0
+F3D3  18 F1        JR 0xf3c6                ;.q
+F3D5  21 08 F9     LD HL,0xf908             ;!.y
+F3D8  06 10        LD B,0x10                ;..
+F3DA  7E           LD A,(HL)                ;~
+F3DB  B7           OR A                     ;7
+F3DC  F2 E1 F3     JP p,0xf3e1              ;ras
+F3DF  36 01        LD (HL),1                ;6.
+F3E1  23           INC HL                   ;#
+F3E2  10 F6        DJNZ 0xf3da              ;.v
+F3E4  C9           RET                      ;I
+F3E5  0E 0D        LD C,13                  ;..
+F3E7  C3 06 E4     JP 0xe406                ;C.d
+F3EA  11 5C 00     LD DE,0x5c               ;.\.
+F3ED  01 10 00     LD BC,0x10               ;...
+F3F0  ED B0        LDIR                     ;m0
+F3F2  AF           XOR A                    ;/
+F3F3  32 7C 00     LD (0x007c),A            ;2|.
+F3F6  11 5C 00     LD DE,0x5c               ;.\.
+F3F9  0E 0F        LD C,15                  ;..
+F3FB  CD 06 E4     CALL 0xe406              ;M.d
+F3FE  3C           INC A                    ;<
+F3FF  C9           RET                      ;I
+F400  11 00 01     LD DE,0x100              ;...
+F403  D5           PUSH DE                  ;U
+F404  0E 1A        LD C,0x1a                ;..
+F406  CD 06 E4     CALL 0xe406              ;M.d
+F409  11 5C 00     LD DE,0x5c               ;.\.
+F40C  0E 14        LD C,0x14                ;..
+F40E  CD 06 E4     CALL 0xe406              ;M.d
+F411  E1           POP HL                   ;a
+F412  11 80 00     LD DE,0x80               ;...
+F415  19           ADD HL,DE                ;.
+F416  EB           EX DE,HL                 ;k
+F417  B7           OR A                     ;7
+F418  28 E9        JR z,0xf403              ;(i
+F41A  C9           RET                      ;I
+F41B  CD 62 F4     CALL 0xf462              ;Mbt
+F41E  16 01        LD D,1                   ;..
+F420  18 05        JR 0xf427                ;..
+F422  CD 70 F4     CALL 0xf470              ;Mpt
+F425  16 00        LD D,0                   ;..
+F427  C6 03        ADD A,3                  ;F.
+F429  5F           LD E,A                   ;_
+F42A  CD D1 F7     CALL 0xf7d1              ;MQw
+F42D  C3 B7 F7     JP 0xf7b7                ;C7w
+F430  CD 62 F4     CALL 0xf462              ;Mbt
+F433  CD 59 F4     CALL 0xf459              ;MYt
+F436  E6 7F        AND 0x7f                 ;f.
+F438  C9           RET                      ;I
+F439  CD 62 F4     CALL 0xf462              ;Mbt
+F43C  CD 4B F4     CALL 0xf44b              ;MKt
+F43F  7B           LD A,E                   ;{
+F440  FE 02        CP 2                     ;~.
+F442  C0           RET nz                   ;@
+F443  CD 70 F4     CALL 0xf470              ;Mpt
+F446  18 03        JR 0xf44b                ;..
+F448  CD 81 F4     CALL 0xf481              ;M.t
+F44B  C6 02        ADD A,2                  ;F.
+F44D  51           LD D,C                   ;Q
+F44E  4F           LD C,A                   ;O
+F44F  CD BF F7     CALL 0xf7bf              ;M?w
+F452  4A           LD C,D                   ;J
+F453  C3 BF F7     JP 0xf7bf                ;C?w
+F456  CD 7A F4     CALL 0xf47a              ;Mzt
+F459  C6 01        ADD A,1                  ;F.
+F45B  4F           LD C,A                   ;O
+F45C  CD BF F7     CALL 0xf7bf              ;M?w
+F45F  C3 B7 F7     JP 0xf7b7                ;C7w
+F462  3A 03 00     LD A,(0x0003)            ;:..
+F465  21 61 F2     LD HL,0xf261             ;!ar
+F468  E6 03        AND 3                    ;f.
+F46A  5F           LD E,A                   ;_
+F46B  16 00        LD D,0                   ;..
+F46D  19           ADD HL,DE                ;.
+F46E  7E           LD A,(HL)                ;~
+F46F  C9           RET                      ;I
+F470  3A 03 00     LD A,(0x0003)            ;:..
+F473  07           RLCA                     ;.
+F474  07           RLCA                     ;.
+F475  21 65 F2     LD HL,0xf265             ;!er
+F478  18 EE        JR 0xf468                ;.n
+F47A  3A 03 00     LD A,(0x0003)            ;:..
+F47D  0F           RRCA                     ;.
+F47E  0F           RRCA                     ;.
+F47F  18 07        JR 0xf488                ;..
+F481  3A 03 00     LD A,(0x0003)            ;:..
+F484  0F           RRCA                     ;.
+F485  0F           RRCA                     ;.
+F486  0F           RRCA                     ;.
+F487  0F           RRCA                     ;.
+F488  21 69 F2     LD HL,0xf269             ;!ir
+F48B  18 DB        JR 0xf468                ;.[
+F48D  3A A0 FB     LD A,(0xfba0)            ;: {
+F490  B7           OR A                     ;7
+F491  C8           RET z                    ;H
+F492  3A A1 FB     LD A,(0xfba1)            ;:!{
+F495  B7           OR A                     ;7
+F496  C0           RET nz                   ;@
+F497  32 A0 FB     LD (0xfba0),A            ;2 {
+F49A  C9           RET                      ;I
+F49B  79           LD A,C                   ;y
+F49C  32 95 FB     LD (0xfb95),A            ;2.{
+F49F  FE 10        CP 0x10                  ;~.
+F4A1  D2 FF F4     JP nc,0xf4ff             ;R.t
+F4A4  6F           LD L,A                   ;o
+F4A5  26 00        LD H,0                   ;&.
+F4A7  29           ADD HL,HL                ;)
+F4A8  29           ADD HL,HL                ;)
+F4A9  29           ADD HL,HL                ;)
+F4AA  22 93 FB     LD (0xfb93),HL           ;".{
+F4AD  06 00        LD B,0                   ;..
+F4AF  21 08 F9     LD HL,0xf908             ;!.y
+F4B2  09           ADD HL,BC                ;.
+F4B3  E5           PUSH HL                  ;e
+F4B4  7E           LD A,(HL)                ;~
+F4B5  B7           OR A                     ;7
+F4B6  28 46        JR z,0xf4fe              ;(F
+F4B8  F2 C5 F4     JP p,0xf4c5              ;rEt
+F4BB  3A 4C F2     LD A,(0xf24c)            ;:Lr
+F4BE  B7           OR A                     ;7
+F4BF  28 4E        JR z,0xf50f              ;(N
+F4C1  7B           LD A,E                   ;{
+F4C2  0F           RRCA                     ;.
+F4C3  38 4A        JR c,0xf50f              ;8J
+F4C5  3A 95 FB     LD A,(0xfb95)            ;:.{
+F4C8  87           ADD A,A                  ;.
+F4C9  87           ADD A,A                  ;.
+F4CA  F6 83        OR 0x83                  ;v.
+F4CC  5F           LD E,A                   ;_
+F4CD  16 00        LD D,0                   ;..
+F4CF  CD D1 F7     CALL 0xf7d1              ;MQw
+F4D2  3A 95 FB     LD A,(0xfb95)            ;:.{
+F4D5  4F           LD C,A                   ;O
+F4D6  CD BF F7     CALL 0xf7bf              ;M?w
+F4D9  2A 93 FB     LD HL,(0xfb93)           ;*.{
+F4DC  11 08 FB     LD DE,0xfb08             ;..{
+F4DF  19           ADD HL,DE                ;.
+F4E0  11 08 00     LD DE,8                  ;...
+F4E3  CD 01 F8     CALL 0xf801              ;M.x
+F4E6  2A 93 FB     LD HL,(0xfb93)           ;*.{
+F4E9  29           ADD HL,HL                ;)
+F4EA  11 22 F9     LD DE,0xf922             ;."y
+F4ED  19           ADD HL,DE                ;.
+F4EE  5E           LD E,(HL)                ;^
+F4EF  23           INC HL                   ;#
+F4F0  66           LD H,(HL)                ;f
+F4F1  6B           LD L,E                   ;k
+F4F2  11 0F 00     LD DE,15                 ;...
+F4F5  CD 01 F8     CALL 0xf801              ;M.x
+F4F8  CD B7 F7     CALL 0xf7b7              ;M7w
+F4FB  B7           OR A                     ;7
+F4FC  28 11        JR z,0xf50f              ;(.
+F4FE  E1           POP HL                   ;a
+F4FF  21 00 00     LD HL,0                  ;!..
+F502  3A 95 FB     LD A,(0xfb95)            ;:.{
+F505  4F           LD C,A                   ;O
+F506  3A 04 00     LD A,(0x0004)            ;:..
+F509  97           SUB A                    ;.
+F50A  C0           RET nz                   ;@
+F50B  32 04 00     LD (0x0004),A            ;2..
+F50E  C9           RET                      ;I
+F50F  E1           POP HL                   ;a
+F510  36 80        LD (HL),0x80             ;6.
+F512  2A 93 FB     LD HL,(0xfb93)           ;*.{
+F515  29           ADD HL,HL                ;)
+F516  11 18 F9     LD DE,0xf918             ;..y
+F519  19           ADD HL,DE                ;.
+F51A  C9           RET                      ;I
+F51B  ED 43 96 FB  LD (0xfb96),BC           ;mC.{
+F51F  C9           RET                      ;I
+F520  79           LD A,C                   ;y
+F521  32 98 FB     LD (0xfb98),A            ;2.{
+F524  C9           RET                      ;I
+F525  ED 43 AC FB  LD (0xfbac),BC           ;mC,{
+F529  C9           RET                      ;I
+F52A  DD E5        PUSH IX                  ;]e
+F52C  CD 34 F7     CALL 0xf734              ;M4w
+F52F  3E 01        LD A,1                   ;>.
+F531  32 A8 FB     LD (0xfba8),A            ;2({
+F534  32 AA FB     LD (0xfbaa),A            ;2*{
+F537  32 A9 FB     LD (0xfba9),A            ;2){
+F53A  3E 02        LD A,2                   ;>.
+F53C  32 AB FB     LD (0xfbab),A            ;2+{
+F53F  C3 C9 F5     JP 0xf5c9                ;CIu
+F542  DD E5        PUSH IX                  ;]e
+F544  CD 34 F7     CALL 0xf734              ;M4w
+F547  AF           XOR A                    ;/
+F548  32 AA FB     LD (0xfbaa),A            ;2*{
+F54B  79           LD A,C                   ;y
+F54C  32 AB FB     LD (0xfbab),A            ;2+{
+F54F  FE 02        CP 2                     ;~.
+F551  20 18        JR nz,0xf56b             ; .
+F553  DD 7E 05     LD A,(IX+5)              ;]~.
+F556  32 A2 FB     LD (0xfba2),A            ;2"{
+F559  3A 95 FB     LD A,(0xfb95)            ;:.{
+F55C  32 A3 FB     LD (0xfba3),A            ;2#{
+F55F  2A 96 FB     LD HL,(0xfb96)           ;*.{
+F562  22 A4 FB     LD (0xfba4),HL           ;"${
+F565  3A 98 FB     LD A,(0xfb98)            ;:.{
+F568  32 A6 FB     LD (0xfba6),A            ;2&{
+F56B  3A A2 FB     LD A,(0xfba2)            ;:"{
+F56E  B7           OR A                     ;7
+F56F  28 45        JR z,0xf5b6              ;(E
+F571  3D           DEC A                    ;=
+F572  32 A2 FB     LD (0xfba2),A            ;2"{
+F575  3A 95 FB     LD A,(0xfb95)            ;:.{
+F578  21 A3 FB     LD HL,0xfba3             ;!#{
+F57B  BE           CP (HL)                  ;>
+F57C  20 38        JR nz,0xf5b6             ; 8
+F57E  21 A4 FB     LD HL,0xfba4             ;!${
+F581  CD 84 F6     CALL 0xf684              ;M.v
+F584  20 30        JR nz,0xf5b6             ; 0
+F586  3A 98 FB     LD A,(0xfb98)            ;:.{
+F589  21 A6 FB     LD HL,0xfba6             ;!&{
+F58C  BE           CP (HL)                  ;>
+F58D  20 27        JR nz,0xf5b6             ; '
+F58F  34           INC (HL)                 ;4
+F590  7E           LD A,(HL)                ;~
+F591  DD BE 02     CP (IX+2)                ;]>.
+F594  38 09        JR c,0xf59f              ;8.
+F596  36 00        LD (HL),0                ;6.
+F598  2A A4 FB     LD HL,(0xfba4)           ;*${
+F59B  23           INC HL                   ;#
+F59C  22 A4 FB     LD (0xfba4),HL           ;"${
+F59F  21 A8 FB     LD HL,0xfba8             ;!({
+F5A2  46           LD B,(HL)                ;F
+F5A3  36 00        LD (HL),0                ;6.
+F5A5  21 A9 FB     LD HL,0xfba9             ;!){
+F5A8  3A A2 FB     LD A,(0xfba2)            ;:"{
+F5AB  3C           INC A                    ;<
+F5AC  DD BE 05     CP (IX+5)                ;]>.
+F5AF  20 02        JR nz,0xf5b3             ; .
+F5B1  06 00        LD B,0                   ;..
+F5B3  70           LD (HL),B                ;p
+F5B4  18 13        JR 0xf5c9                ;..
+F5B6  AF           XOR A                    ;/
+F5B7  32 A2 FB     LD (0xfba2),A            ;2"{
+F5BA  32 A8 FB     LD (0xfba8),A            ;2({
+F5BD  DD 7E 04     LD A,(IX+4)              ;]~.
+F5C0  FE 01        CP 1                     ;~.
+F5C2  28 05        JR z,0xf5c9              ;(.
+F5C4  3E 01        LD A,1                   ;>.
+F5C6  32 A9 FB     LD (0xfba9),A            ;2){
+F5C9  AF           XOR A                    ;/
+F5CA  32 A7 FB     LD (0xfba7),A            ;2'{
+F5CD  DD 46 07     LD B,(IX+7)              ;]F.
+F5D0  78           LD A,B                   ;x
+F5D1  B7           OR A                     ;7
+F5D2  3A 98 FB     LD A,(0xfb98)            ;:.{
+F5D5  28 04        JR z,0xf5db              ;(.
+F5D7  B7           OR A                     ;7
+F5D8  1F           RRA                      ;.
+F5D9  10 FC        DJNZ 0xf5d7              ;.|
+F5DB  32 9F FB     LD (0xfb9f),A            ;2.{
+F5DE  21 A0 FB     LD HL,0xfba0             ;! {
+F5E1  7E           LD A,(HL)                ;~
+F5E2  36 01        LD (HL),1                ;6.
+F5E4  B7           OR A                     ;7
+F5E5  28 2B        JR z,0xf612              ;(+
+F5E7  3A 95 FB     LD A,(0xfb95)            ;:.{
+F5EA  21 99 FB     LD HL,0xfb99             ;!.{
+F5ED  BE           CP (HL)                  ;>
+F5EE  20 11        JR nz,0xf601             ; .
+F5F0  21 9A FB     LD HL,0xfb9a             ;!.{
+F5F3  CD 84 F6     CALL 0xf684              ;M.v
+F5F6  20 09        JR nz,0xf601             ; .
+F5F8  3A 9F FB     LD A,(0xfb9f)            ;:.{
+F5FB  21 9C FB     LD HL,0xfb9c             ;!.{
+F5FE  BE           CP (HL)                  ;>
+F5FF  28 2E        JR z,0xf62f              ;(.
+F601  3A A1 FB     LD A,(0xfba1)            ;:!{
+F604  B7           OR A                     ;7
+F605  28 0B        JR z,0xf612              ;(.
+F607  DD E5        PUSH IX                  ;]e
+F609  DD 2A 9D FB  LD IX,(0xfb9d)           ;]*.{
+F60D  CD D3 F6     CALL 0xf6d3              ;MSv
+F610  DD E1        POP IX                   ;]a
+F612  3A 95 FB     LD A,(0xfb95)            ;:.{
+F615  32 99 FB     LD (0xfb99),A            ;2.{
+F618  2A 96 FB     LD HL,(0xfb96)           ;*.{
+F61B  22 9A FB     LD (0xfb9a),HL           ;".{
+F61E  3A 9F FB     LD A,(0xfb9f)            ;:.{
+F621  32 9C FB     LD (0xfb9c),A            ;2.{
+F624  3A A9 FB     LD A,(0xfba9)            ;:){
+F627  B7           OR A                     ;7
+F628  C4 90 F6     CALL nz,0xf690           ;D.v
+F62B  AF           XOR A                    ;/
+F62C  32 A1 FB     LD (0xfba1),A            ;2!{
+F62F  3A 98 FB     LD A,(0xfb98)            ;:.{
+F632  DD A6 06     AND (IX+6)               ;]&.
+F635  1F           RRA                      ;.
+F636  67           LD H,A                   ;g
+F637  3E 00        LD A,0                   ;>.
+F639  1F           RRA                      ;.
+F63A  6F           LD L,A                   ;o
+F63B  ED 5B 06 F9  LD DE,(0xf906)           ;m[.y
+F63F  19           ADD HL,DE                ;.
+F640  ED 5B AC FB  LD DE,(0xfbac)           ;m[,{
+F644  01 80 00     LD BC,0x80               ;...
+F647  3A AA FB     LD A,(0xfbaa)            ;:*{
+F64A  B7           OR A                     ;7
+F64B  20 06        JR nz,0xf653             ; .
+F64D  3E 01        LD A,1                   ;>.
+F64F  32 A1 FB     LD (0xfba1),A            ;2!{
+F652  EB           EX DE,HL                 ;k
+F653  ED B0        LDIR                     ;m0
+F655  3A AB FB     LD A,(0xfbab)            ;:+{
+F658  FE 01        CP 1                     ;~.
+F65A  20 0D        JR nz,0xf669             ; .
+F65C  3A A7 FB     LD A,(0xfba7)            ;:'{
+F65F  B7           OR A                     ;7
+F660  20 07        JR nz,0xf669             ; .
+F662  AF           XOR A                    ;/
+F663  32 A1 FB     LD (0xfba1),A            ;2!{
+F666  CD D3 F6     CALL 0xf6d3              ;MSv
+F669  DD 22 9D FB  LD (0xfb9d),IX           ;]".{
+F66D  DD E1        POP IX                   ;]a
+F66F  3A A7 FB     LD A,(0xfba7)            ;:'{
+F672  B7           OR A                     ;7
+F673  C8           RET z                    ;H
+F674  4F           LD C,A                   ;O
+F675  3A AA FB     LD A,(0xfbaa)            ;:*{
+F678  B7           OR A                     ;7
+F679  28 07        JR z,0xf682              ;(.
+F67B  AF           XOR A                    ;/
+F67C  32 A0 FB     LD (0xfba0),A            ;2 {
+F67F  32 A1 FB     LD (0xfba1),A            ;2!{
+F682  79           LD A,C                   ;y
+F683  C9           RET                      ;I
+F684  EB           EX DE,HL                 ;k
+F685  21 96 FB     LD HL,0xfb96             ;!.{
+F688  1A           LD A,(DE)                ;.
+F689  BE           CP (HL)                  ;>
+F68A  C0           RET nz                   ;@
+F68B  13           INC DE                   ;.
+F68C  23           INC HL                   ;#
+F68D  1A           LD A,(DE)                ;.
+F68E  BE           CP (HL)                  ;>
+F68F  C9           RET                      ;I
+F690  21 C0 FF     LD HL,0xffc0             ;!@.
+F693  3A 99 FB     LD A,(0xfb99)            ;:.{
+F696  BE           CP (HL)                  ;>
+F697  20 05        JR nz,0xf69e             ; .
+F699  CD 5D F7     CALL 0xf75d              ;M]w
+F69C  30 1F        JR nc,0xf6bd             ;0.
+F69E  3A 99 FB     LD A,(0xfb99)            ;:.{
+F6A1  E6 0F        AND 15                   ;f.
+F6A3  07           RLCA                     ;.
+F6A4  07           RLCA                     ;.
+F6A5  F6 81        OR 0x81                  ;v.
+F6A7  4F           LD C,A                   ;O
+F6A8  CD BF F7     CALL 0xf7bf              ;M?w
+F6AB  CD 16 F7     CALL 0xf716              ;M.w
+F6AE  2A 06 F9     LD HL,(0xf906)           ;*.y
+F6B1  DD 5E 00     LD E,(IX)                ;]^.
+F6B4  DD 56 01     LD D,(IX+1)              ;]V.
+F6B7  CD 01 F8     CALL 0xf801              ;M.x
+F6BA  CD B7 F7     CALL 0xf7b7              ;M7w
+F6BD  32 A7 FB     LD (0xfba7),A            ;2'{
+F6C0  B7           OR A                     ;7
+F6C1  C8           RET z                    ;H
+F6C2  21 CE F6     LD HL,0xf6ce             ;!Nv
+F6C5  CD 39 F8     CALL 0xf839              ;M9x
+F6C8  30 C6        JR nc,0xf690             ;0F
+F6CA  3A A7 FB     LD A,(0xfba7)            ;:'{
+F6CD  C9           RET                      ;I
+F6CE  0D           DEC C                    ;.
+F6CF  0A           LD A,(BC)                ;.
+F6D0  52           LD D,D                   ;R
+F6D1  64           LD H,H                   ;d
+F6D2  00           NOP                      ;.
+F6D3  21 C0 FF     LD HL,0xffc0             ;!@.
+F6D6  3A 99 FB     LD A,(0xfb99)            ;:.{
+F6D9  BE           CP (HL)                  ;>
+F6DA  20 05        JR nz,0xf6e1             ; .
+F6DC  CD 66 F7     CALL 0xf766              ;Mfw
+F6DF  30 1F        JR nc,0xf700             ;0.
+F6E1  3A 99 FB     LD A,(0xfb99)            ;:.{
+F6E4  E6 0F        AND 15                   ;f.
+F6E6  07           RLCA                     ;.
+F6E7  07           RLCA                     ;.
+F6E8  F6 82        OR 0x82                  ;v.
+F6EA  4F           LD C,A                   ;O
+F6EB  CD BF F7     CALL 0xf7bf              ;M?w
+F6EE  CD 16 F7     CALL 0xf716              ;M.w
+F6F1  2A 06 F9     LD HL,(0xf906)           ;*.y
+F6F4  DD 5E 00     LD E,(IX)                ;]^.
+F6F7  DD 56 01     LD D,(IX+1)              ;]V.
+F6FA  CD DC F7     CALL 0xf7dc              ;M\w
+F6FD  CD B7 F7     CALL 0xf7b7              ;M7w
+F700  32 A7 FB     LD (0xfba7),A            ;2'{
+F703  B7           OR A                     ;7
+F704  C8           RET z                    ;H
+F705  21 11 F7     LD HL,0xf711             ;!.w
+F708  CD 39 F8     CALL 0xf839              ;M9x
+F70B  30 C6        JR nc,0xf6d3             ;0F
+F70D  3A A7 FB     LD A,(0xfba7)            ;:'{
+F710  C9           RET                      ;I
+F711  0D           DEC C                    ;.
+F712  0A           LD A,(BC)                ;.
+F713  57           LD D,A                   ;W
+F714  72           LD (HL),D                ;r
+F715  00           NOP                      ;.
+F716  DD 5E 00     LD E,(IX)                ;]^.
+F719  DD 56 01     LD D,(IX+1)              ;]V.
+F71C  CD D1 F7     CALL 0xf7d1              ;MQw
+F71F  3A 99 FB     LD A,(0xfb99)            ;:.{
+F722  4F           LD C,A                   ;O
+F723  CD BF F7     CALL 0xf7bf              ;M?w
+F726  ED 5B 9A FB  LD DE,(0xfb9a)           ;m[.{
+F72A  CD D1 F7     CALL 0xf7d1              ;MQw
+F72D  ED 5B 9C FB  LD DE,(0xfb9c)           ;m[.{
+F731  C3 D1 F7     JP 0xf7d1                ;CQw
+F734  3A 95 FB     LD A,(0xfb95)            ;:.{
+F737  6F           LD L,A                   ;o
+F738  26 00        LD H,0                   ;&.
+F73A  29           ADD HL,HL                ;)
+F73B  29           ADD HL,HL                ;)
+F73C  29           ADD HL,HL                ;)
+F73D  11 08 FB     LD DE,0xfb08             ;..{
+F740  19           ADD HL,DE                ;.
+F741  E5           PUSH HL                  ;e
+F742  DD E1        POP IX                   ;]a
+F744  C9           RET                      ;I
+F745  3A C0 FF     LD A,(0xffc0)            ;:@.
+F748  B7           OR A                     ;7
+F749  F8           RET m                    ;x
+F74A  07           RLCA                     ;.
+F74B  07           RLCA                     ;.
+F74C  C6 83        ADD A,0x83               ;F.
+F74E  5F           LD E,A                   ;_
+F74F  16 10        LD D,0x10                ;..
+F751  CD D1 F7     CALL 0xf7d1              ;MQw
+F754  21 88 FB     LD HL,0xfb88             ;!.{
+F757  11 0B 00     LD DE,11                 ;...
+F75A  C3 01 F8     JP 0xf801                ;C.x
+F75D  CD 7E F7     CALL 0xf77e              ;M~w
+F760  ED 5B 06 F9  LD DE,(0xf906)           ;m[.y
+F764  18 07        JR 0xf76d                ;..
+F766  CD 7E F7     CALL 0xf77e              ;M~w
+F769  EB           EX DE,HL                 ;k
+F76A  2A 06 F9     LD HL,(0xf906)           ;*.y
+F76D  3E 01        LD A,1                   ;>.
+F76F  D8           RET c                    ;X
+F770  79           LD A,C                   ;y
+F771  F3           DI                       ;s
+F772  D3 C0        OUT (0x00c0),A           ;S@
+F774  01 00 01     LD BC,0x100              ;...
+F777  ED B0        LDIR                     ;m0
+F779  97           SUB A                    ;.
+F77A  D3 C0        OUT (0x00c0),A           ;S@
+F77C  FB           EI                       ;{
+F77D  C9           RET                      ;I
+F77E  3A C0 FF     LD A,(0xffc0)            ;:@.
+F781  17           RLA                      ;.
+F782  D8           RET c                    ;X
+F783  2A 9A FB     LD HL,(0xfb9a)           ;*.{
+F786  3A 89 FB     LD A,(0xfb89)            ;:.{
+F789  5F           LD E,A                   ;_
+F78A  97           SUB A                    ;.
+F78B  57           LD D,A                   ;W
+F78C  47           LD B,A                   ;G
+F78D  4F           LD C,A                   ;O
+F78E  03           INC BC                   ;.
+F78F  B7           OR A                     ;7
+F790  ED 52        SBC HL,DE                ;mR
+F792  30 FA        JR nc,0xf78e             ;0z
+F794  19           ADD HL,DE                ;.
+F795  3A 88 FB     LD A,(0xfb88)            ;:.{
+F798  B9           CP C                     ;9
+F799  D8           RET c                    ;X
+F79A  EB           EX DE,HL                 ;k
+F79B  21 89 FB     LD HL,0xfb89             ;!.{
+F79E  09           ADD HL,BC                ;.
+F79F  4E           LD C,(HL)                ;N
+F7A0  63           LD H,E                   ;c
+F7A1  97           SUB A                    ;.
+F7A2  6F           LD L,A                   ;o
+F7A3  C9           RET                      ;I
+F7A4  69           LD L,C                   ;i
+F7A5  60           LD H,B                   ;`
+F7A6  C9           RET                      ;I
+F7A7  DB 40        IN A,(0x0040)            ;[@
+F7A9  07           RLCA                     ;.
+F7AA  3E 00        LD A,0                   ;>.
+F7AC  D0           RET nc                   ;P
+F7AD  3D           DEC A                    ;=
+F7AE  C9           RET                      ;I
+F7AF  DB 40        IN A,(0x0040)            ;[@
+F7B1  0F           RRCA                     ;.
+F7B2  3E 00        LD A,0                   ;>.
+F7B4  D8           RET c                    ;X
+F7B5  3D           DEC A                    ;=
+F7B6  C9           RET                      ;I
+F7B7  DB 40        IN A,(0x0040)            ;[@
+F7B9  07           RLCA                     ;.
+F7BA  30 FB        JR nc,0xf7b7             ;0{
+F7BC  DB 20        IN A,(0x0020)            ;[ 
+F7BE  C9           RET                      ;I
+F7BF  DB 40        IN A,(0x0040)            ;[@
+F7C1  0F           RRCA                     ;.
+F7C2  38 FB        JR c,0xf7bf              ;8{
+F7C4  79           LD A,C                   ;y
+F7C5  D3 00        OUT (0x0000),A           ;S.
+F7C7  C9           RET                      ;I
+F7C8  CD B7 F7     CALL 0xf7b7              ;M7w
+F7CB  5F           LD E,A                   ;_
+F7CC  CD B7 F7     CALL 0xf7b7              ;M7w
+F7CF  57           LD D,A                   ;W
+F7D0  C9           RET                      ;I
+F7D1  C5           PUSH BC                  ;E
+F7D2  4B           LD C,E                   ;K
+F7D3  CD BF F7     CALL 0xf7bf              ;M?w
+F7D6  4A           LD C,D                   ;J
+F7D7  CD BF F7     CALL 0xf7bf              ;M?w
+F7DA  C1           POP BC                   ;A
+F7DB  C9           RET                      ;I
+F7DC  7A           LD A,D                   ;z
+F7DD  B7           OR A                     ;7
+F7DE  28 10        JR z,0xf7f0              ;(.
+F7E0  06 00        LD B,0                   ;..
+F7E2  0E 00        LD C,0                   ;..
+F7E4  DB 40        IN A,(0x0040)            ;[@
+F7E6  0F           RRCA                     ;.
+F7E7  38 FB        JR c,0xf7e4              ;8{
+F7E9  ED A3        OUTI                     ;m#
+F7EB  20 F7        JR nz,0xf7e4             ; w
+F7ED  15           DEC D                    ;.
+F7EE  20 F4        JR nz,0xf7e4             ; t
+F7F0  7B           LD A,E                   ;{
+F7F1  B7           OR A                     ;7
+F7F2  28 0C        JR z,0xf800              ;(.
+F7F4  47           LD B,A                   ;G
+F7F5  0E 00        LD C,0                   ;..
+F7F7  DB 40        IN A,(0x0040)            ;[@
+F7F9  0F           RRCA                     ;.
+F7FA  38 FB        JR c,0xf7f7              ;8{
+F7FC  ED A3        OUTI                     ;m#
+F7FE  20 F7        JR nz,0xf7f7             ; w
+F800  C9           RET                      ;I
+F801  7A           LD A,D                   ;z
+F802  B7           OR A                     ;7
+F803  28 10        JR z,0xf815              ;(.
+F805  06 00        LD B,0                   ;..
+F807  0E 20        LD C,0x20                ;. 
+F809  DB 40        IN A,(0x0040)            ;[@
+F80B  07           RLCA                     ;.
+F80C  30 FB        JR nc,0xf809             ;0{
+F80E  ED A2        INI                      ;m"
+F810  20 F7        JR nz,0xf809             ; w
+F812  15           DEC D                    ;.
+F813  20 F4        JR nz,0xf809             ; t
+F815  7B           LD A,E                   ;{
+F816  B7           OR A                     ;7
+F817  28 0C        JR z,0xf825              ;(.
+F819  47           LD B,A                   ;G
+F81A  0E 20        LD C,0x20                ;. 
+F81C  DB 40        IN A,(0x0040)            ;[@
+F81E  07           RLCA                     ;.
+F81F  30 FB        JR nc,0xf81c             ;0{
+F821  ED A2        INI                      ;m"
+F823  20 F7        JR nz,0xf81c             ; w
+F825  C9           RET                      ;I
+F826  3E 01        LD A,1                   ;>.
+F828  D3 60        OUT (0x0060),A           ;S`
+F82A  2A 08 00     LD HL,(0x0008)           ;*..
+F82D  ED 5B 06 00  LD DE,(0x0006)           ;m[..
+F831  ED 4B 48 F2  LD BC,(0xf248)           ;mKHr
+F835  AF           XOR A                    ;/
+F836  D3 60        OUT (0x0060),A           ;S`
+F838  C9           RET                      ;I
+F839  3A 4B F2     LD A,(0xf24b)            ;:Kr
+F83C  B7           OR A                     ;7
+F83D  37           SCF                      ;7
+F83E  C8           RET z                    ;H
+F83F  CD 9C F8     CALL 0xf89c              ;M.x
+F842  21 AC F8     LD HL,0xf8ac             ;!,x
+F845  CD 9C F8     CALL 0xf89c              ;M.x
+F848  3A A7 FB     LD A,(0xfba7)            ;:'{
+F84B  4F           LD C,A                   ;O
+F84C  CD E8 F8     CALL 0xf8e8              ;Mhx
+F84F  21 B7 F8     LD HL,0xf8b7             ;!7x
+F852  CD 9C F8     CALL 0xf89c              ;M.x
+F855  3A 99 FB     LD A,(0xfb99)            ;:.{
+F858  C6 41        ADD A,0x41               ;FA
+F85A  4F           LD C,A                   ;O
+F85B  CD 0C F2     CALL 0xf20c              ;M.r
+F85E  21 BB F8     LD HL,0xf8bb             ;!;x
+F861  CD 9C F8     CALL 0xf89c              ;M.x
+F864  ED 4B 9A FB  LD BC,(0xfb9a)           ;mK.{
+F868  CD DD F8     CALL 0xf8dd              ;M]x
+F86B  21 C0 F8     LD HL,0xf8c0             ;!@x
+F86E  CD 9C F8     CALL 0xf89c              ;M.x
+F871  3A 9C FB     LD A,(0xfb9c)            ;:.{
+F874  4F           LD C,A                   ;O
+F875  CD E8 F8     CALL 0xf8e8              ;Mhx
+F878  21 C4 F8     LD HL,0xf8c4             ;!Dx
+F87B  CD 9C F8     CALL 0xf89c              ;M.x
+F87E  CD 30 F4     CALL 0xf430              ;M0t
+F881  32 B0 FB     LD (0xfbb0),A            ;20{
+F884  CD 99 F8     CALL 0xf899              ;M.x
+F887  3A B0 FB     LD A,(0xfbb0)            ;:0{
+F88A  E6 5F        AND 0x5f                 ;f_
+F88C  FE 52        CP 0x52                  ;~R
+F88E  C8           RET z                    ;H
+F88F  FE 41        CP 0x41                  ;~A
+F891  20 04        JR nz,0xf897             ; .
+F893  AF           XOR A                    ;/
+F894  32 04 00     LD (0x0004),A            ;2..
+F897  37           SCF                      ;7
+F898  C9           RET                      ;I
+F899  21 DA F8     LD HL,0xf8da             ;!Zx
+F89C  7E           LD A,(HL)                ;~
+F89D  B7           OR A                     ;7
+F89E  C8           RET z                    ;H
+F89F  22 B1 FB     LD (0xfbb1),HL           ;"1{
+F8A2  4F           LD C,A                   ;O
+F8A3  CD 0C F2     CALL 0xf20c              ;M.r
+F8A6  2A B1 FB     LD HL,(0xfbb1)           ;*1{
+F8A9  23           INC HL                   ;#
+F8AA  18 F0        JR 0xf89c                ;.p
+F8AC  20 42        JR nz,0xf8f0             ; B
+F8AE  69           LD L,C                   ;i
+F8AF  6F           LD L,A                   ;o
+F8B0  73           LD (HL),E                ;s
+F8B1  20 45        JR nz,0xf8f8             ; E
+F8B3  72           LD (HL),D                ;r
+F8B4  72           LD (HL),D                ;r
+F8B5  3D           DEC A                    ;=
+F8B6  00           NOP                      ;.
+F8B7  20 44        JR nz,0xf8fd             ; D
+F8B9  3D           DEC A                    ;=
+F8BA  00           NOP                      ;.
+F8BB  3A 20 54     LD A,(0x5420)            ;: T
+F8BE  3D           DEC A                    ;=
+F8BF  00           NOP                      ;.
+F8C0  20 53        JR nz,0xf915             ; S
+F8C2  3D           DEC A                    ;=
+F8C3  00           NOP                      ;.
+F8C4  0D           DEC C                    ;.
+F8C5  0A           LD A,(BC)                ;.
+F8C6  52           LD D,D                   ;R
+F8C7  28 65        JR z,0xf92e              ;(e
+F8C9  74           LD (HL),H                ;t
+F8CA  72           LD (HL),D                ;r
+F8CB  79           LD A,C                   ;y
+F8CC  20 45        JR nz,0xf913             ; E
+F8CE  28 78        JR z,0xf948              ;(x
+F8D0  69           LD L,C                   ;i
+F8D1  74           LD (HL),H                ;t
+F8D2  20 41        JR nz,0xf915             ; A
+F8D4  28 62        JR z,0xf938              ;(b
+F8D6  6F           LD L,A                   ;o
+F8D7  72           LD (HL),D                ;r
+F8D8  74           LD (HL),H                ;t
+F8D9  00           NOP                      ;.
+F8DA  0D           DEC C                    ;.
+F8DB  0A           LD A,(BC)                ;.
+F8DC  00           NOP                      ;.
+F8DD  79           LD A,C                   ;y
+F8DE  32 B3 FB     LD (0xfbb3),A            ;23{
+F8E1  78           LD A,B                   ;x
+F8E2  CD E8 F8     CALL 0xf8e8              ;Mhx
+F8E5  3A B3 FB     LD A,(0xfbb3)            ;:3{
+F8E8  32 B4 FB     LD (0xfbb4),A            ;24{
+F8EB  0F           RRCA                     ;.
+F8EC  0F           RRCA                     ;.
+F8ED  0F           RRCA                     ;.
+F8EE  0F           RRCA                     ;.
+F8EF  CD F5 F8     CALL 0xf8f5              ;Mux
+F8F2  3A B4 FB     LD A,(0xfbb4)            ;:4{
+F8F5  E6 0F        AND 15                   ;f.
+F8F7  C6 30        ADD A,0x30               ;F0
+F8F9  FE 3A        CP 0x3a                  ;~:
+F8FB  38 02        JR c,0xf8ff              ;8.
+F8FD  C6 07        ADD A,7                  ;F.
+F8FF  4F           LD C,A                   ;O
+F900  C3 0C F2     JP 0xf20c                ;C.r
+F903  FB           EI                       ;{
+F904  ED 4D        RETI                     ;mM
+F906  00           NOP                      ;.
+F907  00           NOP                      ;.
+F908  00           NOP                      ;.
+F909  00           NOP                      ;.
+F90A  00           NOP                      ;.
+F90B  00           NOP                      ;.
+F90C  00           NOP                      ;.
+F90D  00           NOP                      ;.
+F90E  00           NOP                      ;.
+F90F  00           NOP                      ;.
+F910  00           NOP                      ;.
+F911  00           NOP                      ;.
+F912  00           NOP                      ;.
+F913  00           NOP                      ;.
+F914  00           NOP                      ;.
+F915  00           NOP                      ;.
+F916  00           NOP                      ;.
+F917  00           NOP                      ;.
+F918  00           NOP                      ;.
+F919  00           NOP                      ;.
+F91A  00           NOP                      ;.
+F91B  00           NOP                      ;.
+F91C  00           NOP                      ;.
+F91D  00           NOP                      ;.
+F91E  00           NOP                      ;.
+F91F  00           NOP                      ;.
+F920  C5           PUSH BC                  ;E
+F921  FB           EI                       ;{
+F922  18 FA        JR 0xf91e                ;.z
+F924  00           NOP                      ;.
+F925  00           NOP                      ;.
+F926  00           NOP                      ;.
+F927  00           NOP                      ;.
+F928  00           NOP                      ;.
+F929  00           NOP                      ;.
+F92A  00           NOP                      ;.
+F92B  00           NOP                      ;.
+F92C  00           NOP                      ;.
+F92D  00           NOP                      ;.
+F92E  00           NOP                      ;.
+F92F  00           NOP                      ;.
+F930  C5           PUSH BC                  ;E
+F931  FB           EI                       ;{
+F932  27           DAA                      ;'
+F933  FA 00 00     JP m,0x0000              ;z..
+F936  00           NOP                      ;.
+F937  00           NOP                      ;.
+F938  00           NOP                      ;.
+F939  00           NOP                      ;.
+F93A  00           NOP                      ;.
+F93B  00           NOP                      ;.
+F93C  00           NOP                      ;.
+F93D  00           NOP                      ;.
+F93E  00           NOP                      ;.
+F93F  00           NOP                      ;.
+F940  C5           PUSH BC                  ;E
+F941  FB           EI                       ;{
+F942  36 FA        LD (HL),0xfa             ;6z
+F944  00           NOP                      ;.
+F945  00           NOP                      ;.
+F946  00           NOP                      ;.
+F947  00           NOP                      ;.
+F948  00           NOP                      ;.
+F949  00           NOP                      ;.
+F94A  00           NOP                      ;.
+F94B  00           NOP                      ;.
+F94C  00           NOP                      ;.
+F94D  00           NOP                      ;.
+F94E  00           NOP                      ;.
+F94F  00           NOP                      ;.
+F950  C5           PUSH BC                  ;E
+F951  FB           EI                       ;{
+F952  45           LD B,L                   ;E
+F953  FA 00 00     JP m,0x0000              ;z..
+F956  00           NOP                      ;.
+F957  00           NOP                      ;.
+F958  00           NOP                      ;.
+F959  00           NOP                      ;.
+F95A  00           NOP                      ;.
+F95B  00           NOP                      ;.
+F95C  00           NOP                      ;.
+F95D  00           NOP                      ;.
+F95E  00           NOP                      ;.
+F95F  00           NOP                      ;.
+F960  C5           PUSH BC                  ;E
+F961  FB           EI                       ;{
+F962  54           LD D,H                   ;T
+F963  FA 00 00     JP m,0x0000              ;z..
+F966  00           NOP                      ;.
+F967  00           NOP                      ;.
+F968  00           NOP                      ;.
+F969  00           NOP                      ;.
+F96A  00           NOP                      ;.
+F96B  00           NOP                      ;.
+F96C  00           NOP                      ;.
+F96D  00           NOP                      ;.
+F96E  00           NOP                      ;.
+F96F  00           NOP                      ;.
+F970  C5           PUSH BC                  ;E
+F971  FB           EI                       ;{
+F972  63           LD H,E                   ;c
+F973  FA 00 00     JP m,0x0000              ;z..
+F976  00           NOP                      ;.
+F977  00           NOP                      ;.
+F978  00           NOP                      ;.
+F979  00           NOP                      ;.
+F97A  00           NOP                      ;.
+F97B  00           NOP                      ;.
+F97C  00           NOP                      ;.
+F97D  00           NOP                      ;.
+F97E  00           NOP                      ;.
+F97F  00           NOP                      ;.
+F980  C5           PUSH BC                  ;E
+F981  FB           EI                       ;{
+F982  72           LD (HL),D                ;r
+F983  FA 00 00     JP m,0x0000              ;z..
+F986  00           NOP                      ;.
+F987  00           NOP                      ;.
+F988  00           NOP                      ;.
+F989  00           NOP                      ;.
+F98A  00           NOP                      ;.
+F98B  00           NOP                      ;.
+F98C  00           NOP                      ;.
+F98D  00           NOP                      ;.
+F98E  00           NOP                      ;.
+F98F  00           NOP                      ;.
+F990  C5           PUSH BC                  ;E
+F991  FB           EI                       ;{
+F992  81           ADD A,C                  ;.
+F993  FA 00 00     JP m,0x0000              ;z..
+F996  00           NOP                      ;.
+F997  00           NOP                      ;.
+F998  00           NOP                      ;.
+F999  00           NOP                      ;.
+F99A  00           NOP                      ;.
+F99B  00           NOP                      ;.
+F99C  00           NOP                      ;.
+F99D  00           NOP                      ;.
+F99E  00           NOP                      ;.
+F99F  00           NOP                      ;.
+F9A0  C5           PUSH BC                  ;E
+F9A1  FB           EI                       ;{
+F9A2  90           SUB B                    ;.
+F9A3  FA 00 00     JP m,0x0000              ;z..
+F9A6  00           NOP                      ;.
+F9A7  00           NOP                      ;.
+F9A8  00           NOP                      ;.
+F9A9  00           NOP                      ;.
+F9AA  00           NOP                      ;.
+F9AB  00           NOP                      ;.
+F9AC  00           NOP                      ;.
+F9AD  00           NOP                      ;.
+F9AE  00           NOP                      ;.
+F9AF  00           NOP                      ;.
+F9B0  C5           PUSH BC                  ;E
+F9B1  FB           EI                       ;{
+F9B2  9F           SBC A,A                  ;.
+F9B3  FA 00 00     JP m,0x0000              ;z..
+F9B6  00           NOP                      ;.
+F9B7  00           NOP                      ;.
+F9B8  00           NOP                      ;.
+F9B9  00           NOP                      ;.
+F9BA  00           NOP                      ;.
+F9BB  00           NOP                      ;.
+F9BC  00           NOP                      ;.
+F9BD  00           NOP                      ;.
+F9BE  00           NOP                      ;.
+F9BF  00           NOP                      ;.
+F9C0  C5           PUSH BC                  ;E
+F9C1  FB           EI                       ;{
+F9C2  AE           XOR (HL)                 ;.
+F9C3  FA 00 00     JP m,0x0000              ;z..
+F9C6  00           NOP                      ;.
+F9C7  00           NOP                      ;.
+F9C8  00           NOP                      ;.
+F9C9  00           NOP                      ;.
+F9CA  00           NOP                      ;.
+F9CB  00           NOP                      ;.
+F9CC  00           NOP                      ;.
+F9CD  00           NOP                      ;.
+F9CE  00           NOP                      ;.
+F9CF  00           NOP                      ;.
+F9D0  C5           PUSH BC                  ;E
+F9D1  FB           EI                       ;{
+F9D2  BD           CP L                     ;=
+F9D3  FA 00 00     JP m,0x0000              ;z..
+F9D6  00           NOP                      ;.
+F9D7  00           NOP                      ;.
+F9D8  00           NOP                      ;.
+F9D9  00           NOP                      ;.
+F9DA  00           NOP                      ;.
+F9DB  00           NOP                      ;.
+F9DC  00           NOP                      ;.
+F9DD  00           NOP                      ;.
+F9DE  00           NOP                      ;.
+F9DF  00           NOP                      ;.
+F9E0  C5           PUSH BC                  ;E
+F9E1  FB           EI                       ;{
+F9E2  CC FA 00     CALL z,0x00fa            ;Lz.
+F9E5  00           NOP                      ;.
+F9E6  00           NOP                      ;.
+F9E7  00           NOP                      ;.
+F9E8  00           NOP                      ;.
+F9E9  00           NOP                      ;.
+F9EA  00           NOP                      ;.
+F9EB  00           NOP                      ;.
+F9EC  00           NOP                      ;.
+F9ED  00           NOP                      ;.
+F9EE  00           NOP                      ;.
+F9EF  00           NOP                      ;.
+F9F0  C5           PUSH BC                  ;E
+F9F1  FB           EI                       ;{
+F9F2  DB FA        IN A,(0x00fa)            ;[z
+F9F4  00           NOP                      ;.
+F9F5  00           NOP                      ;.
+F9F6  00           NOP                      ;.
+F9F7  00           NOP                      ;.
+F9F8  00           NOP                      ;.
+F9F9  00           NOP                      ;.
+F9FA  00           NOP                      ;.
+F9FB  00           NOP                      ;.
+F9FC  00           NOP                      ;.
+F9FD  00           NOP                      ;.
+F9FE  00           NOP                      ;.
+F9FF  00           NOP                      ;.
+FA00  C5           PUSH BC                  ;E
+FA01  FB           EI                       ;{
+FA02  EA FA 00     JP pe,0x00fa             ;jz.
+FA05  00           NOP                      ;.
+FA06  00           NOP                      ;.
+FA07  00           NOP                      ;.
+FA08  00           NOP                      ;.
+FA09  00           NOP                      ;.
+FA0A  00           NOP                      ;.
+FA0B  00           NOP                      ;.
+FA0C  00           NOP                      ;.
+FA0D  00           NOP                      ;.
+FA0E  00           NOP                      ;.
+FA0F  00           NOP                      ;.
+FA10  C5           PUSH BC                  ;E
+FA11  FB           EI                       ;{
+FA12  F9           LD SP,HL                 ;y
+FA13  FA 00 00     JP m,0x0000              ;z..
+FA16  00           NOP                      ;.
+FA17  00           NOP                      ;.
+FA18  24           INC H                    ;$
+FA19  10 84        DJNZ 0xf99f              ;..
+FA1B  01 02 04     LD BC,0x402              ;...
+FA1E  00           NOP                      ;.
+FA1F  00           NOP                      ;.
+FA20  00           NOP                      ;.
+FA21  00           NOP                      ;.
+FA22  00           NOP                      ;.
+FA23  08           EX AF,AF'                ;.
+FA24  84           ADD A,H                  ;.
+FA25  20 10        JR nz,0xfa37             ; .
+FA27  02           LD (BC),A                ;.
+FA28  00           NOP                      ;.
+FA29  00           NOP                      ;.
+FA2A  20 24        JR nz,0xfa50             ; $
+FA2C  80           ADD A,B                  ;.
+FA2D  80           ADD A,B                  ;.
+FA2E  00           NOP                      ;.
+FA2F  92           SUB D                    ;.
+FA30  04           INC B                    ;.
+FA31  00           NOP                      ;.
+FA32  21 11 04     LD HL,0x411              ;!..
+FA35  92           SUB D                    ;.
+FA36  00           NOP                      ;.
+FA37  44           LD B,H                   ;D
+FA38  52           LD D,D                   ;R
+FA39  49           LD C,C                   ;I
+FA3A  56           LD D,(HL)                ;V
+FA3B  45           LD B,L                   ;E
+FA3C  52           LD D,D                   ;R
+FA3D  53           LD D,E                   ;S
+FA3E  20 20        JR nz,0xfa60             ;  
+FA40  20 20        JR nz,0xfa62             ;  
+FA42  00           NOP                      ;.
+FA43  00           NOP                      ;.
+FA44  00           NOP                      ;.
+FA45  00           NOP                      ;.
+FA46  00           NOP                      ;.
+FA47  41           LD B,C                   ;A
+FA48  55           LD D,L                   ;U
+FA49  54           LD D,H                   ;T
+FA4A  4F           LD C,A                   ;O
+FA4B  53           LD D,E                   ;S
+FA4C  54           LD D,H                   ;T
+FA4D  20 20        JR nz,0xfa6f             ;  
+FA4F  43           LD B,E                   ;C
+FA50  4F           LD C,A                   ;O
+FA51  4D           LD C,L                   ;M
+FA52  00           NOP                      ;.
+FA53  00           NOP                      ;.
+FA54  00           NOP                      ;.
+FA55  00           NOP                      ;.
+FA56  0D           DEC C                    ;.
+FA57  0A           LD A,(BC)                ;.
+FA58  0A           LD A,(BC)                ;.
+FA59  43           LD B,E                   ;C
+FA5A  50           LD D,B                   ;P
+FA5B  2F           CPL                      ;/
+FA5C  4D           LD C,L                   ;M
+FA5D  20 56        JR nz,0xfab5             ; V
+FA5F  65           LD H,L                   ;e
+FA60  72           LD (HL),D                ;r
+FA61  20 32        JR nz,0xfa95             ; 2
+FA63  2E 32        LD L,0x32                ;.2
+FA65  0D           DEC C                    ;.
+FA66  0A           LD A,(BC)                ;.
+FA67  28 43        JR z,0xfaac              ;(C
+FA69  29           ADD HL,HL                ;)
+FA6A  20 44        JR nz,0xfab0             ; D
+FA6C  69           LD L,C                   ;i
+FA6D  67           LD H,A                   ;g
+FA6E  69           LD L,C                   ;i
+FA6F  74           LD (HL),H                ;t
+FA70  61           LD H,C                   ;a
+FA71  6C           LD L,H                   ;l
+FA72  20 52        JR nz,0xfac6             ; R
+FA74  65           LD H,L                   ;e
+FA75  73           LD (HL),E                ;s
+FA76  65           LD H,L                   ;e
+FA77  61           LD H,C                   ;a
+FA78  72           LD (HL),D                ;r
+FA79  63           LD H,E                   ;c
+FA7A  68           LD L,B                   ;h
+FA7B  2C           INC L                    ;,
+FA7C  20 49        JR nz,0xfac7             ; I
+FA7E  6E           LD L,(HL)                ;n
+FA7F  63           LD H,E                   ;c
+FA80  2E 0D        LD L,13                  ;..
+FA82  0A           LD A,(BC)                ;.
+FA83  50           LD D,B                   ;P
+FA84  43           LD B,E                   ;C
+FA85  50           LD D,B                   ;P
+FA86  49           LD C,C                   ;I
+FA87  20 56        JR nz,0xfadf             ; V
+FA89  65           LD H,L                   ;e
+FA8A  72           LD (HL),D                ;r
+FA8B  20 32        JR nz,0xfabf             ; 2
+FA8D  2E 30        LD L,0x30                ;.0
+FA8F  0D           DEC C                    ;.
+FA90  0A           LD A,(BC)                ;.
+FA91  28 43        JR z,0xfad6              ;(C
+FA93  29           ADD HL,HL                ;)
+FA94  20 50        JR nz,0xfae6             ; P
+FA96  65           LD H,L                   ;e
+FA97  72           LD (HL),D                ;r
+FA98  73           LD (HL),E                ;s
+FA99  6F           LD L,A                   ;o
+FA9A  6E           LD L,(HL)                ;n
+FA9B  61           LD H,C                   ;a
+FA9C  6C           LD L,H                   ;l
+FA9D  20 43        JR nz,0xfae2             ; C
+FA9F  6F           LD L,A                   ;o
+FAA0  6D           LD L,L                   ;m
+FAA1  70           LD (HL),B                ;p
+FAA2  75           LD (HL),L                ;u
+FAA3  74           LD (HL),H                ;t
+FAA4  65           LD H,L                   ;e
+FAA5  72           LD (HL),D                ;r
+FAA6  20 50        JR nz,0xfaf8             ; P
+FAA8  72           LD (HL),D                ;r
+FAA9  6F           LD L,A                   ;o
+FAAA  64           LD H,H                   ;d
+FAAB  75           LD (HL),L                ;u
+FAAC  63           LD H,E                   ;c
+FAAD  74           LD (HL),H                ;t
+FAAE  73           LD (HL),E                ;s
+FAAF  2C           INC L                    ;,
+FAB0  20 49        JR nz,0xfafb             ; I
+FAB2  6E           LD L,(HL)                ;n
+FAB3  63           LD H,E                   ;c
+FAB4  2E 0D        LD L,13                  ;..
+FAB6  0A           LD A,(BC)                ;.
+FAB7  52           LD D,D                   ;R
+FAB8  69           LD L,C                   ;i
+FAB9  67           LD H,A                   ;g
+FABA  68           LD L,B                   ;h
+FABB  74           LD (HL),H                ;t
+FABC  73           LD (HL),E                ;s
+FABD  20 6C        JR nz,0xfb2b             ; l
+FABF  69           LD L,C                   ;i
+FAC0  63           LD H,E                   ;c
+FAC1  65           LD H,L                   ;e
+FAC2  6E           LD L,(HL)                ;n
+FAC3  73           LD (HL),E                ;s
+FAC4  65           LD H,L                   ;e
+FAC5  64           LD H,H                   ;d
+FAC6  20 74        JR nz,0xfb3c             ; t
+FAC8  6F           LD L,A                   ;o
+FAC9  0D           DEC C                    ;.
+FACA  0A           LD A,(BC)                ;.
+FACB  4D           LD C,L                   ;M
+FACC  69           LD L,C                   ;i
+FACD  63           LD H,E                   ;c
+FACE  72           LD (HL),D                ;r
+FACF  6F           LD L,A                   ;o
+FAD0  50           LD D,B                   ;P
+FAD1  72           LD (HL),D                ;r
+FAD2  6F           LD L,A                   ;o
+FAD3  20 49        JR nz,0xfb1e             ; I
+FAD5  6E           LD L,(HL)                ;n
+FAD6  74           LD (HL),H                ;t
+FAD7  65           LD H,L                   ;e
+FAD8  72           LD (HL),D                ;r
+FAD9  6E           LD L,(HL)                ;n
+FADA  61           LD H,C                   ;a
+FADB  74           LD (HL),H                ;t
+FADC  69           LD L,C                   ;i
+FADD  6F           LD L,A                   ;o
+FADE  6E           LD L,(HL)                ;n
+FADF  61           LD H,C                   ;a
+FAE0  6C           LD L,H                   ;l
+FAE1  20 43        JR nz,0xfb26             ; C
+FAE3  6F           LD L,A                   ;o
+FAE4  72           LD (HL),D                ;r
+FAE5  70           LD (HL),B                ;p
+FAE6  6F           LD L,A                   ;o
+FAE7  72           LD (HL),D                ;r
+FAE8  61           LD H,C                   ;a
+FAE9  74           LD (HL),H                ;t
+FAEA  69           LD L,C                   ;i
+FAEB  6F           LD L,A                   ;o
+FAEC  6E           LD L,(HL)                ;n
+FAED  0D           DEC C                    ;.
+FAEE  0A           LD A,(BC)                ;.
+FAEF  0A           LD A,(BC)                ;.
+FAF0  00           NOP                      ;.
+FAF1  4C           LD C,H                   ;L
+FAF2  4F           LD C,A                   ;O
+FAF3  41           LD B,C                   ;A
+FAF4  44           LD B,H                   ;D
+FAF5  20 44        JR nz,0xfb3b             ; D
+FAF7  52           LD D,D                   ;R
+FAF8  49           LD C,C                   ;I
+FAF9  56           LD D,(HL)                ;V
+FAFA  45           LD B,L                   ;E
+FAFB  52           LD D,D                   ;R
+FAFC  53           LD D,E                   ;S
+FAFD  0D           DEC C                    ;.
+FAFE  0A           LD A,(BC)                ;.
+FAFF  00           NOP                      ;.
+FB00  4C           LD C,H                   ;L
+FB01  BA           CP D                     ;:
+FB02  B0           OR B                     ;0
+FB03  4C           LD C,H                   ;L
+FB04  22 B1 4C     LD (0x4cb1),HL           ;"1L
+FB07  BD           CP L                     ;=
+FB08  B0           OR B                     ;0
+FB09  4C           LD C,H                   ;L
+FB0A  ED B3        OTIR                     ;m3
+FB0C  4C           LD C,H                   ;L
+FB0D  02           LD (BC),A                ;.
+FB0E  B4           OR H                     ;4
+FB0F  4C           LD C,H                   ;L
+FB10  88           ADC A,B                  ;.
+FB11  B6           OR (HL)                  ;6
+FB12  4C           LD C,H                   ;L
+FB13  AA           XOR D                    ;*
+FB14  B6           OR (HL)                  ;6
+FB15  4C           LD C,H                   ;L
+FB16  B6           OR (HL)                  ;6
+FB17  B3           OR E                     ;3
+FB18  4C           LD C,H                   ;L
+FB19  86           ADD A,(HL)               ;.
+FB1A  B3           OR E                     ;3
+FB1B  4C           LD C,H                   ;L
+FB1C  3D           DEC A                    ;=
+FB1D  B1           OR C                     ;1
+FB1E  4C           LD C,H                   ;L
+FB1F  FC B2 6C     CALL m,0x6cb2            ;|2l
+FB22  98           SBC A,B                  ;.
+FB23  8E           ADC A,(HL)               ;.
+FB24  80           ADD A,B                  ;.
+FB25  B2           OR D                     ;2
+FB26  DD B2        OR D                     ;]2
+FB28  62           LD H,D                   ;b
+FB29  FA 65 FF     JP m,0xff65              ;ze.
+FB2C  02           LD (BC),A                ;.
+FB2D  02           LD (BC),A                ;.
+FB2E  00           NOP                      ;.
+FB2F  00           NOP                      ;.
+FB30  91           SUB C                    ;.
+FB31  00           NOP                      ;.
+FB32  C4 00 1F     CALL nz,0x1f00           ;D..
+FB35  00           NOP                      ;.
+FB36  DA 00 91     JP c,0x9100              ;Z..
+FB39  00           NOP                      ;.
+FB3A  16 03        LD D,3                   ;..
+FB3C  DA 00 02     JP c,0x0200              ;Z..
+FB3F  09           ADD HL,BC                ;.
+FB40  8E           ADC A,(HL)               ;.
+FB41  86           ADD A,(HL)               ;.
+FB42  FF           RST 0x38                 ;.
+FB43  8E           ADC A,(HL)               ;.
+FB44  02           LD (BC),A                ;.
+FB45  04           INC B                    ;.
+FB46  5A           LD E,D                   ;Z
+FB47  70           LD (HL),B                ;p
+FB48  C7           RST 0                    ;G
+FB49  00           NOP                      ;.
+FB4A  30 B7        JR nc,0xfb03             ;07
+FB4C  42           LD B,D                   ;B
+FB4D  B7           OR A                     ;7
+FB4E  46           LD B,(HL)                ;F
+FB4F  B7           OR A                     ;7
+FB50  4A           LD C,D                   ;J
+FB51  B7           OR A                     ;7
+FB52  D2 B6 E0     JP nc,0xe0b6             ;R6`
+FB55  B6           OR (HL)                  ;6
+FB56  EB           EX DE,HL                 ;k
+FB57  B6           OR (HL)                  ;6
+FB58  1C           INC E                    ;.
+FB59  B7           OR A                     ;7
+FB5A  01 0D 9A     LD BC,0x9a0d             ;...
+FB5D  B0           OR B                     ;0
+FB5E  60           LD H,B                   ;`
+FB5F  00           NOP                      ;.
+FB60  01 20 00     LD BC,0x20               ;. .
+FB63  02           LD (BC),A                ;.
+FB64  08           EX AF,AF'                ;.
+FB65  01 01 20     LD BC,0x2001             ;.. 
+FB68  00           NOP                      ;.
+FB69  03           INC BC                   ;.
+FB6A  07           RLCA                     ;.
+FB6B  00           NOP                      ;.
+FB6C  7F           LD A,A                   ;.
+FB6D  00           NOP                      ;.
+FB6E  2F           CPL                      ;/
+FB6F  00           NOP                      ;.
+FB70  C0           RET nz                   ;@
+FB71  00           NOP                      ;.
+FB72  0C           INC C                    ;.
+FB73  00           NOP                      ;.
+FB74  03           INC BC                   ;.
+FB75  00           NOP                      ;.
+FB76  00           NOP                      ;.
+FB77  00           NOP                      ;.
+FB78  00           NOP                      ;.
+FB79  00           NOP                      ;.
+FB7A  00           NOP                      ;.
+FB7B  00           NOP                      ;.
+FB7C  00           NOP                      ;.
+FB7D  00           NOP                      ;.
+FB7E  00           NOP                      ;.
+FB7F  00           NOP                      ;.
+FB80  00           NOP                      ;.
+FB81  00           NOP                      ;.
+FB82  00           NOP                      ;.
+FB83  00           NOP                      ;.
+FB84  00           NOP                      ;.
+FB85  00           NOP                      ;.
+FB86  00           NOP                      ;.
+FB87  00           NOP                      ;.
+FB88  00           NOP                      ;.
+FB89  00           NOP                      ;.
+FB8A  00           NOP                      ;.
+FB8B  FF           RST 0x38                 ;.
+FB8C  00           NOP                      ;.
+FB8D  00           NOP                      ;.
+FB8E  00           NOP                      ;.
+FB8F  00           NOP                      ;.
+FB90  00           NOP                      ;.
+FB91  00           NOP                      ;.
+FB92  00           NOP                      ;.
+FB93  00           NOP                      ;.
+FB94  00           NOP                      ;.
+FB95  00           NOP                      ;.
+FB96  00           NOP                      ;.
+FB97  00           NOP                      ;.
+FB98  00           NOP                      ;.
+FB99  00           NOP                      ;.
+FB9A  06 B0        LD B,0xb0                ;.0
+FB9C  3B           DEC SP                   ;;
+FB9D  B3           OR E                     ;3
+FB9E  4C           LD C,H                   ;L
+FB9F  B3           OR E                     ;3
+FBA0  7C           LD A,H                   ;|
+FBA1  B3           OR E                     ;3
+FBA2  98           SBC A,B                  ;.
+FBA3  B5           OR L                     ;5
+FBA4  10 B4        DJNZ 0xfb5a              ;.4
+FBA6  5D           LD E,L                   ;]
+FBA7  B3           OR E                     ;3
+FBA8  6C           LD L,H                   ;l
+FBA9  B3           OR E                     ;3
+FBAA  AF           XOR A                    ;/
+FBAB  B5           OR L                     ;5
+FBAC  B8           CP B                     ;8
+FBAD  B5           OR L                     ;5
+FBAE  E3           EX (SP),HL               ;c
+FBAF  B5           OR L                     ;5
+FBB0  0F           RRCA                     ;.
+FBB1  B6           OR (HL)                  ;6
+FBB2  4D           LD C,L                   ;M
+FBB3  B6           OR (HL)                  ;6
+FBB4  56           LD D,(HL)                ;V
+FBB5  B6           OR (HL)                  ;6
+FBB6  5F           LD E,A                   ;_
+FBB7  B6           OR (HL)                  ;6
+FBB8  7C           LD A,H                   ;|
+FBB9  B6           OR (HL)                  ;6
+FBBA  20 1B        JR nz,0xfbd7             ; .
+FBBC  B0           OR B                     ;0
+FBBD  A2           AND D                    ;"
+FBBE  FF           RST 0x38                 ;.
+FBBF  9A           SBC A,D                  ;.
+FBC0  20 03        JR nz,0xfbc5             ; .
+FBC2  B0           OR B                     ;0
+FBC3  AC           XOR H                    ;,
+FBC4  44           LD B,H                   ;D
+FBC5  B0           OR B                     ;0
+FBC6  AE           XOR (HL)                 ;.
+FBC7  2E B0        LD L,0xb0                ;.0
+FBC9  BD           CP L                     ;=
+FBCA  83           ADD A,E                  ;.
+FBCB  C0           RET nz                   ;@
+FBCC  30 05        JR nc,0xfbd3             ;0.
+FBCE  88           ADC A,B                  ;.
+FBCF  D0           RET nc                   ;P
+FBD0  F8           RET m                    ;x
+FBD1  F0           RET p                    ;p
+FBD2  ED BD                                 ;m=
+FBD4  80           ADD A,B                  ;.
+FBD5  C0           RET nz                   ;@
+FBD6  8D           ADC A,L                  ;.
+FBD7  13           INC DE                   ;.
+FBD8  08           EX AF,AF'                ;.
+FBD9  30 1B        JR nc,0xfbf6             ;0.
+FBDB  CD 5A B0     CALL 0xb05a              ;MZ0
+FBDE  90           SUB B                    ;.
+FBDF  13           INC DE                   ;.
+FBE0  CD 5B B0     CALL 0xb05b              ;M[0
+FBE3  B0           OR B                     ;0
+FBE4  0E 0A        LD C,10                  ;..
+FBE6  A8           XOR B                    ;(
+FBE7  B1           OR C                     ;1
+FBE8  80           ADD A,B                  ;.
+FBE9  85           ADD A,L                  ;.
+FBEA  05           DEC B                    ;.
+FBEB  C8           RET z                    ;H
+FBEC  B1           OR C                     ;1
+FBED  80           ADD A,B                  ;.
+FBEE  85           ADD A,L                  ;.
+FBEF  06 4C        LD B,0x4c                ;.L
+FBF1  19           ADD HL,DE                ;.
+FBF2  B1           OR C                     ;1
+FBF3  4C           LD C,H                   ;L
+FBF4  06 B0        LD B,0xb0                ;.0
+FBF6  0A           LD A,(BC)                ;.
+FBF7  30 10        JR nc,0xfc09             ;0.
+FBF9  29           ADD HL,HL                ;)
+FBFA  07           RLCA                     ;.
+FBFB  A8           XOR B                    ;(
+FBFC  B9           CP C                     ;9
+FBFD  AA           XOR D                    ;*
+FBFE  B0           OR B                     ;0
+FBFF  85           ADD A,L                  ;.
+FC00  05           DEC B                    ;.
+FC01  B9           CP C                     ;9
+FC02  AB           XOR E                    ;+
+FC03  B0           OR B                     ;0
+FC04  85           ADD A,L                  ;.
+FC05  06 4C        LD B,0x4c                ;.L
+FC07  19           ADD HL,DE                ;.
+FC08  B1           OR C                     ;1
+FC09  29           ADD HL,HL                ;)
+FC0A  07           RLCA                     ;.
+FC0B  A8           XOR B                    ;(
+FC0C  B9           CP C                     ;9
+FC0D  B2           OR D                     ;2
+FC0E  B0           OR B                     ;0
+FC0F  85           ADD A,L                  ;.
+FC10  05           DEC B                    ;.
+FC11  B9           CP C                     ;9
+FC12  B3           OR E                     ;3
+FC13  B0           OR B                     ;0
+FC14  85           ADD A,L                  ;.
+FC15  06 4C        LD B,0x4c                ;.L
+FC17  19           ADD HL,DE                ;.
+FC18  B1           OR C                     ;1
+FC19  20 1F        JR nz,0xfc3a             ; .
+FC1B  B1           OR C                     ;1
+FC1C  4C           LD C,H                   ;L
+FC1D  06 B0        LD B,0xb0                ;.0
+FC1F  6C           LD L,H                   ;l
+FC20  05           DEC B                    ;.
+FC21  00           NOP                      ;.
+FC22  AD           XOR L                    ;-
+FC23  75           LD (HL),L                ;u
+FC24  8F           ADC A,A                  ;.
+FC25  18 69        JR 0xfc90                ;.i
+FC27  02           LD (BC),A                ;.
+FC28  29           ADD HL,HL                ;)
+FC29  3F           CCF                      ;?
+FC2A  8D           ADC A,L                  ;.
+FC2B  75           LD (HL),L                ;u
+FC2C  8F           ADC A,A                  ;.
+FC2D  A8           XOR B                    ;(
+FC2E  B9           CP C                     ;9
+FC2F  76           HALT                     ;v
+FC30  8F           ADC A,A                  ;.
+FC31  85           ADD A,L                  ;.
+FC32  05           DEC B                    ;.
+FC33  B9           CP C                     ;9
+FC34  77           LD (HL),A                ;w
+FC35  8F           ADC A,A                  ;.
+FC36  85           ADD A,L                  ;.
+FC37  06 6C        LD B,0x6c                ;.l
+FC39  05           DEC B                    ;.
+FC3A  00           NOP                      ;.
+FC3B  6B           LD L,E                   ;k
+FC3C  B2           OR D                     ;2
+FC3D  A0           AND B                    ; 
+FC3E  00           NOP                      ;.
+FC3F  84           ADD A,H                  ;.
+FC40  10 AD        DJNZ 0xfbef              ;.-
+FC42  3F           CCF                      ;?
+FC43  B0           OR B                     ;0
+FC44  85           ADD A,L                  ;.
+FC45  11 98 38     LD DE,0x3898             ;..8
+FC48  ED 3D                                 ;m=
+FC4A  B0           OR B                     ;0
+FC4B  85           ADD A,L                  ;.
+FC4C  12           LD (DE),A                ;.
+FC4D  8D           ADC A,L                  ;.
+FC4E  76           HALT                     ;v
+FC4F  B0           OR B                     ;0
+FC50  AD           XOR L                    ;-
+FC51  40           LD B,B                   ;@
+FC52  B0           OR B                     ;0
+FC53  ED 3E                                 ;m>
+FC55  B0           OR B                     ;0
+FC56  85           ADD A,L                  ;.
+FC57  13           INC DE                   ;.
+FC58  8D           ADC A,L                  ;.
+FC59  77           LD (HL),A                ;w
+FC5A  B0           OR B                     ;0
+FC5B  AD           XOR L                    ;-
+FC5C  41           LD B,C                   ;A
+FC5D  B0           OR B                     ;0
+FC5E  85           ADD A,L                  ;.
+FC5F  14           INC D                    ;.
+FC60  AD           XOR L                    ;-
+FC61  42           LD B,D                   ;B
+FC62  B0           OR B                     ;0
+FC63  85           ADD A,L                  ;.
+FC64  15           DEC D                    ;.
+FC65  84           ADD A,H                  ;.
+FC66  82           ADD A,D                  ;.
+FC67  84           ADD A,H                  ;.
+FC68  84           ADD A,H                  ;.
+FC69  AE           XOR (HL)                 ;.
+FC6A  43           LD B,E                   ;C
+FC6B  B0           OR B                     ;0
+FC6C  86           ADD A,(HL)               ;.
+FC6D  83           ADD A,E                  ;.
+FC6E  E8           RET pe                   ;h
+FC6F  86           ADD A,(HL)               ;.
+FC70  85           ADD A,L                  ;.
+FC71  AD           XOR L                    ;-
+FC72  5C           LD E,H                   ;\
+FC73  B0           OR B                     ;0
+FC74  85           ADD A,L                  ;.
+FC75  80           ADD A,B                  ;.
+FC76  AD           XOR L                    ;-
+FC77  5D           LD E,L                   ;]
+FC78  B0           OR B                     ;0
+FC79  85           ADD A,L                  ;.
+FC7A  81           ADD A,C                  ;.
+FC7B  A9           XOR C                    ;)
+FC7C  FF           RST 0x38                 ;.
+FC7D  8D           ADC A,L                  ;.
+FC7E  02           LD (BC),A                ;.
+FC7F  8F           ADC A,A                  ;.
+FC80  A2           AND D                    ;"
+FC81  20 8C        JR nz,0xfc0f             ; .
+FC83  75           LD (HL),L                ;u
+FC84  8F           ADC A,A                  ;.
+FC85  AD           XOR L                    ;-
+FC86  3B           DEC SP                   ;;
+FC87  B1           OR C                     ;1
+FC88  8D           ADC A,L                  ;.
+FC89  B6           OR (HL)                  ;6
+FC8A  8F           ADC A,A                  ;.
+FC8B  8D           ADC A,L                  ;.
+FC8C  B8           CP B                     ;8
+FC8D  8F           ADC A,A                  ;.
+FC8E  8D           ADC A,L                  ;.
+FC8F  00           NOP                      ;.
+FC90  8F           ADC A,A                  ;.
+FC91  99           SBC A,C                  ;.
+FC92  76           HALT                     ;v
+FC93  8F           ADC A,A                  ;.
+FC94  C8           RET z                    ;H
+FC95  AD           XOR L                    ;-
+FC96  3C           INC A                    ;<
+FC97  B1           OR C                     ;1
+FC98  8D           ADC A,L                  ;.
+FC99  B7           OR A                     ;7
+FC9A  8F           ADC A,A                  ;.
+FC9B  8D           ADC A,L                  ;.
+FC9C  B9           CP C                     ;9
+FC9D  8F           ADC A,A                  ;.
+FC9E  8D           ADC A,L                  ;.
+FC9F  01 8F 99     LD BC,0x998f             ;...
+FCA2  76           HALT                     ;v
+FCA3  8F           ADC A,A                  ;.
+FCA4  C8           RET z                    ;H
+FCA5  CA D0 DD     JP z,0xddd0              ;JP]
+FCA8  A2           AND D                    ;"
+FCA9  80           ADD A,B                  ;.
+FCAA  A0           AND B                    ; 
+FCAB  08           EX AF,AF'                ;.
+FCAC  B9           CP C                     ;9
+FCAD  51           LD D,C                   ;Q
+FCAE  B0           OR B                     ;0
+FCAF  9D           SBC A,L                  ;.
+FCB0  7F           LD A,A                   ;.
+FCB1  8E           ADC A,(HL)               ;.
+FCB2  B9           CP C                     ;9
+FCB3  49           LD C,C                   ;I
+FCB4  B0           OR B                     ;0
+FCB5  9D           SBC A,L                  ;.
+FCB6  FF           RST 0x38                 ;.
+FCB7  8D           ADC A,L                  ;.
+FCB8  CA 88 D0     JP z,0xd088              ;J.P
+FCBB  F0           RET p                    ;p
+FCBC  E0           RET po                   ;`
+FCBD  00           NOP                      ;.
+FCBE  D0           RET nc                   ;P
+FCBF  EA A2 70     JP pe,0x70a2             ;j"p
+FCC2  A0           AND B                    ; 
+FCC3  10 A9        DJNZ 0xfc6e              ;.)
+FCC5  00           NOP                      ;.
+FCC6  99           SBC A,C                  ;.
+FCC7  00           NOP                      ;.
+FCC8  8E           ADC A,(HL)               ;.
+FCC9  C8           RET z                    ;H
+FCCA  CA D0 F9     JP z,0xf9d0              ;JPy
+FCCD  20 7A        JR nz,0xfd49             ; z
+FCCF  B2           OR D                     ;2
+FCD0  20 7D        JR nz,0xfd4f             ; }
+FCD2  B2           OR D                     ;2
+FCD3  20 2F        JR nz,0xfd04             ; /
+FCD5  B3           OR E                     ;3
+FCD6  AE           XOR (HL)                 ;.
+FCD7  47           LD B,A                   ;G
+FCD8  B0           OR B                     ;0
+FCD9  8E           ADC A,(HL)               ;.
+FCDA  2E B0        LD L,0xb0                ;.0
+FCDC  AD           XOR L                    ;-
+FCDD  48           LD C,B                   ;H
+FCDE  B0           OR B                     ;0
+FCDF  85           ADD A,L                  ;.
+FCE0  06 A9        LD B,0xa9                ;.)
+FCE2  00           NOP                      ;.
+FCE3  85           ADD A,L                  ;.
+FCE4  05           DEC B                    ;.
+FCE5  BD           CP L                     ;=
+FCE6  85           ADD A,L                  ;.
+FCE7  C0           RET nz                   ;@
+FCE8  A9           XOR C                    ;)
+FCE9  80           ADD A,B                  ;.
+FCEA  20 A8        JR nz,0xfc94             ; (
+FCEC  FC BD 83     CALL m,0x83bd            ;|=.
+FCEF  C0           RET nz                   ;@
+FCF0  10 08        DJNZ 0xfcfa              ;..
+FCF2  20 F0        JR nz,0xfce4             ; p
+FCF4  B3           OR E                     ;3
+FCF5  CD 46 B0     CALL 0xb046              ;MF0
+FCF8  F0           RET p                    ;p
+FCF9  0F           RRCA                     ;.
+FCFA  C6 06        ADD A,6                  ;F.
+FCFC  8A           ADC A,D                  ;.
+FCFD  38 E9        JR c,0xfce8              ;8i
+FCFF  10 AA        DJNZ 0xfcab              ;.*
+FD01  EC 49 B0     CALL pe,0xb049           ;lI0
+FD04  D0           RET nc                   ;P
+FD05  DF           RST 0x18                 ;_
+FD06  4C           LD C,H                   ;L
+FD07  6C           LD L,H                   ;l
+FD08  B2           OR D                     ;2
+FD09  8E           ADC A,(HL)               ;.
+FD0A  2E B0        LD L,0xb0                ;.0
+FD0C  A9           XOR C                    ;)
+FD0D  00           NOP                      ;.
+FD0E  20 05        JR nz,0xfd15             ; .
+FD10  B4           OR H                     ;4
+FD11  A0           AND B                    ; 
+FD12  00           NOP                      ;.
+FD13  20 F0        JR nz,0xfd05             ; p
+FD15  B3           OR E                     ;3
+FD16  99           SBC A,C                  ;.
+FD17  00           NOP                      ;.
+FD18  08           EX AF,AF'                ;.
+FD19  C8           RET z                    ;H
+FD1A  C0           RET nz                   ;@
+FD1B  08           EX AF,AF'                ;.
+FD1C  D0           RET nc                   ;P
+FD1D  F5           PUSH AF                  ;u
+FD1E  AE           XOR (HL)                 ;.
+FD1F  2E B0        LD L,0xb0                ;.0
+FD21  A9           XOR C                    ;)
+FD22  02           LD (BC),A                ;.
+FD23  20 05        JR nz,0xfd2a             ; .
+FD25  B4           OR H                     ;4
+FD26  AD           XOR L                    ;-
+FD27  32 B0 AC     LD (0xacb0),A            ;20,
+FD2A  31 B0 20     LD SP,0x20b0             ;10 
+FD2D  F9           LD SP,HL                 ;y
+FD2E  B3           OR E                     ;3
+FD2F  AC           XOR H                    ;,
+FD30  33           INC SP                   ;3
+FD31  B0           OR B                     ;0
+FD32  84           ADD A,H                  ;.
+FD33  07           RLCA                     ;.
+FD34  AD           XOR L                    ;-
+FD35  34           INC (HL)                 ;4
+FD36  B0           OR B                     ;0
+FD37  85           ADD A,L                  ;.
+FD38  08           EX AF,AF'                ;.
+FD39  20 F9        JR nz,0xfd34             ; y
+FD3B  B3           OR E                     ;3
+FD3C  AD           XOR L                    ;-
+FD3D  2F           CPL                      ;/
+FD3E  B0           OR B                     ;0
+FD3F  85           ADD A,L                  ;.
+FD40  05           DEC B                    ;.
+FD41  AD           XOR L                    ;-
+FD42  30 B0        JR nc,0xfcf4             ;00
+FD44  85           ADD A,L                  ;.
+FD45  06 20        LD B,0x20                ;. 
+FD47  89           ADC A,C                  ;.
+FD48  B3           OR E                     ;3
+FD49  A9           XOR C                    ;)
+FD4A  03           INC BC                   ;.
+FD4B  AE           XOR (HL)                 ;.
+FD4C  2E B0        LD L,0xb0                ;.0
+FD4E  20 05        JR nz,0xfd55             ; .
+FD50  B4           OR H                     ;4
+FD51  AD           XOR L                    ;-
+FD52  36 B0        LD (HL),0xb0             ;60
+FD54  AC           XOR H                    ;,
+FD55  35           DEC (HL)                 ;5
+FD56  B0           OR B                     ;0
+FD57  20 F9        JR nz,0xfd52             ; y
+FD59  B3           OR E                     ;3
+FD5A  AD           XOR L                    ;-
+FD5B  24           INC H                    ;$
+FD5C  B0           OR B                     ;0
+FD5D  8D           ADC A,L                  ;.
+FD5E  F2 03 AD     JP p,0xad03              ;r.-
+FD61  25           DEC H                    ;%
+FD62  B0           OR B                     ;0
+FD63  8D           ADC A,L                  ;.
+FD64  F3           DI                       ;s
+FD65  03           INC BC                   ;.
+FD66  49           LD C,C                   ;I
+FD67  A5           AND L                    ;%
+FD68  8D           ADC A,L                  ;.
+FD69  F4 03 60     CALL p,0x6003            ;t.`
+FD6C  20 2F        JR nz,0xfd9d             ; /
+FD6E  B3           OR E                     ;3
+FD6F  A9           XOR C                    ;)
+FD70  00           NOP                      ;.
+FD71  8D           ADC A,L                  ;.
+FD72  F3           DI                       ;s
+FD73  03           INC BC                   ;.
+FD74  8D           ADC A,L                  ;.
+FD75  F4 03 6C     CALL p,0x6c03            ;t.l
+FD78  FC FF 6C     CALL m,0x6cff            ;|.l
+FD7B  80           ADD A,B                  ;.
+FD7C  8E           ADC A,(HL)               ;.
+FD7D  6C           LD L,H                   ;l
+FD7E  00           NOP                      ;.
+FD7F  8E           ADC A,(HL)               ;.
+FD80  A9           XOR C                    ;)
+FD81  00           NOP                      ;.
+FD82  8D           ADC A,L                  ;.
+FD83  14           INC D                    ;.
+FD84  08           EX AF,AF'                ;.
+FD85  8D           ADC A,L                  ;.
+FD86  15           DEC D                    ;.
+FD87  08           EX AF,AF'                ;.
+FD88  A9           XOR C                    ;)
+FD89  B0           OR B                     ;0
+FD8A  8D           ADC A,L                  ;.
+FD8B  16 08        LD D,8                   ;..
+FD8D  AC           XOR H                    ;,
+FD8E  14           INC D                    ;.
+FD8F  08           EX AF,AF'                ;.
+FD90  B9           CP C                     ;9
+FD91  78           LD A,B                   ;x
+FD92  B0           OR B                     ;0
+FD93  F0           RET p                    ;p
+FD94  28 98        JR z,0xfd2e              ;(.
+FD96  0A           LD A,(BC)                ;.
+FD97  0A           LD A,(BC)                ;.
+FD98  0A           LD A,(BC)                ;.
+FD99  18 65        JR 0xfe00                ;.e
+FD9B  82           ADD A,D                  ;.
+FD9C  85           ADD A,L                  ;.
+FD9D  05           DEC B                    ;.
+FD9E  A5           AND L                    ;%
+FD9F  83           ADD A,E                  ;.
+FDA0  69           LD L,C                   ;i
+FDA1  00           NOP                      ;.
+FDA2  85           ADD A,L                  ;.
+FDA3  06 A0        LD B,0xa0                ;. 
+FDA5  00           NOP                      ;.
+FDA6  B1           OR C                     ;1
+FDA7  05           DEC B                    ;.
+FDA8  AA           XOR D                    ;*
+FDA9  C8           RET z                    ;H
+FDAA  11 05 F0     LD DE,0xf005             ;..p
+FDAD  0F           RRCA                     ;.
+FDAE  B1           OR C                     ;1
+FDAF  05           DEC B                    ;.
+FDB0  85           ADD A,L                  ;.
+FDB1  06 86        LD B,0x86                ;..
+FDB3  05           DEC B                    ;.
+FDB4  AC           XOR H                    ;,
+FDB5  15           DEC D                    ;.
+FDB6  08           EX AF,AF'                ;.
+FDB7  AE           XOR (HL)                 ;.
+FDB8  16 08        LD D,8                   ;..
+FDBA  20 2C        JR nz,0xfde8             ; ,
+FDBC  B3           OR E                     ;3
+FDBD  AD           XOR L                    ;-
+FDBE  15           DEC D                    ;.
+FDBF  08           EX AF,AF'                ;.
+FDC0  18 69        JR 0xfe2b                ;.i
+FDC2  10 8D        DJNZ 0xfd51              ;..
+FDC4  15           DEC D                    ;.
+FDC5  08           EX AF,AF'                ;.
+FDC6  EE 16        XOR 0x16                 ;n.
+FDC8  08           EX AF,AF'                ;.
+FDC9  EE 14        XOR 0x14                 ;n.
+FDCB  08           EX AF,AF'                ;.
+FDCC  AD           XOR L                    ;-
+FDCD  14           INC D                    ;.
+FDCE  08           EX AF,AF'                ;.
+FDCF  C9           RET                      ;I
+FDD0  20 D0        JR nz,0xfda2             ; P
+FDD2  BA           CP D                     ;:
+FDD3  20 2F        JR nz,0xfe04             ; /
+FDD5  B3           OR E                     ;3
+FDD6  AD           XOR L                    ;-
+FDD7  00           NOP                      ;.
+FDD8  C0           RET nz                   ;@
+FDD9  48           LD C,B                   ;H
+FDDA  6C           LD L,H                   ;l
+FDDB  26 B0        LD H,0xb0                ;&0
+FDDD  2C           INC L                    ;,
+FDDE  10 C0        DJNZ 0xfda0              ;.@
+FDE0  68           LD L,B                   ;h
+FDE1  10 19        DJNZ 0xfdfc              ;..
+FDE3  29           ADD HL,HL                ;)
+FDE4  5F           LD E,A                   ;_
+FDE5  C9           RET                      ;I
+FDE6  52           LD D,D                   ;R
+FDE7  F0           RET p                    ;p
+FDE8  0A           LD A,(BC)                ;.
+FDE9  C9           RET                      ;I
+FDEA  4D           LD C,L                   ;M
+FDEB  D0           RET nc                   ;P
+FDEC  0F           RRCA                     ;.
+FDED  20 23        JR nz,0xfe12             ; #
+FDEF  B3           OR E                     ;3
+FDF0  6C           LD L,H                   ;l
+FDF1  2A B0 20     LD HL,(0x20b0)           ;*0 
+FDF4  23           INC HL                   ;#
+FDF5  B3           OR E                     ;3
+FDF6  EE F4        XOR 0xf4                 ;nt
+FDF8  03           INC BC                   ;.
+FDF9  6C           LD L,H                   ;l
+FDFA  28 B0        JR z,0xfdac              ;(0
+FDFC  AE           XOR (HL)                 ;.
+FDFD  2E B0        LD L,0xb0                ;.0
+FDFF  BD           CP L                     ;=
+FE00  85           ADD A,L                  ;.
+FE01  C0           RET nz                   ;@
+FE02  A9           XOR C                    ;)
+FE03  80           ADD A,B                  ;.
+FE04  20 A8        JR nz,0xfdae             ; (
+FE06  FC 20 F0     CALL m,0xf020            ;| p
+FE09  B3           OR E                     ;3
+FE0A  CD 46 B0     CALL 0xb046              ;MF0
+FE0D  D0           RET nc                   ;P
+FE0E  E4 A9 03     CALL po,0x03a9           ;d).
+FE11  AE           XOR (HL)                 ;.
+FE12  2E B0        LD L,0xb0                ;.0
+FE14  20 05        JR nz,0xfe1b             ; .
+FE16  B4           OR H                     ;4
+FE17  AD           XOR L                    ;-
+FE18  3C           INC A                    ;<
+FE19  B0           OR B                     ;0
+FE1A  AC           XOR H                    ;,
+FE1B  3B           DEC SP                   ;;
+FE1C  B0           OR B                     ;0
+FE1D  20 F9        JR nz,0xfe18             ; y
+FE1F  B3           OR E                     ;3
+FE20  4C           LD C,H                   ;L
+FE21  06 B0        LD B,0xb0                ;.0
+FE23  20 29        JR nz,0xfe4e             ; )
+FE25  B3           OR E                     ;3
+FE26  4C           LD C,H                   ;L
+FE27  2F           CPL                      ;/
+FE28  FB           EI                       ;{
+FE29  6C           LD L,H                   ;l
+FE2A  B6           OR (HL)                  ;6
+FE2B  8F           ADC A,A                  ;.
+FE2C  6C           LD L,H                   ;l
+FE2D  05           DEC B                    ;.
+FE2E  00           NOP                      ;.
+FE2F  AC           XOR H                    ;,
+FE30  45           LD B,L                   ;E
+FE31  B0           OR B                     ;0
+FE32  A9           XOR C                    ;)
+FE33  FF           RST 0x38                 ;.
+FE34  20 A8        JR nz,0xfdde             ; (
+FE36  FC 88 D0     CALL m,0xd088            ;|.P
+FE39  F8           RET m                    ;x
+FE3A  60           LD H,B                   ;`
+FE3B  20 E6        JR nz,0xfe23             ; f
+FE3D  B3           OR E                     ;3
+FE3E  85           ADD A,L                  ;.
+FE3F  06 84        LD B,0x84                ;..
+FE41  05           DEC B                    ;.
+FE42  20 E6        JR nz,0xfe2a             ; f
+FE44  B3           OR E                     ;3
+FE45  85           ADD A,L                  ;.
+FE46  08           EX AF,AF'                ;.
+FE47  84           ADD A,H                  ;.
+FE48  07           RLCA                     ;.
+FE49  4C           LD C,H                   ;L
+FE4A  89           ADC A,C                  ;.
+FE4B  B3           OR E                     ;3
+FE4C  20 E6        JR nz,0xfe34             ; f
+FE4E  B3           OR E                     ;3
+FE4F  85           ADD A,L                  ;.
+FE50  06 84        LD B,0x84                ;..
+FE52  05           DEC B                    ;.
+FE53  20 E6        JR nz,0xfe3b             ; f
+FE55  B3           OR E                     ;3
+FE56  85           ADD A,L                  ;.
+FE57  08           EX AF,AF'                ;.
+FE58  84           ADD A,H                  ;.
+FE59  07           RLCA                     ;.
+FE5A  4C           LD C,H                   ;L
+FE5B  B9           CP C                     ;9
+FE5C  B3           OR E                     ;3
+FE5D  20 E6        JR nz,0xfe45             ; f
+FE5F  B3           OR E                     ;3
+FE60  8D           ADC A,L                  ;.
+FE61  68           LD L,B                   ;h
+FE62  B3           OR E                     ;3
+FE63  8C           ADC A,H                  ;.
+FE64  67           LD H,A                   ;g
+FE65  B3           OR E                     ;3
+FE66  AD           XOR L                    ;-
+FE67  00           NOP                      ;.
+FE68  10 4C        DJNZ 0xfeb6              ;.L
+FE6A  05           DEC B                    ;.
+FE6B  B4           OR H                     ;4
+FE6C  20 E6        JR nz,0xfe54             ; f
+FE6E  B3           OR E                     ;3
+FE6F  8D           ADC A,L                  ;.
+FE70  7A           LD A,D                   ;z
+FE71  B3           OR E                     ;3
+FE72  8C           ADC A,H                  ;.
+FE73  79           LD A,C                   ;y
+FE74  B3           OR E                     ;3
+FE75  20 F0        JR nz,0xfe67             ; p
+FE77  B3           OR E                     ;3
+FE78  8D           ADC A,L                  ;.
+FE79  00           NOP                      ;.
+FE7A  10 60        DJNZ 0xfedc              ;.`
+FE7C  20 E6        JR nz,0xfe64             ; f
+FE7E  B3           OR E                     ;3
+FE7F  85           ADD A,L                  ;.
+FE80  06 84        LD B,0x84                ;..
+FE82  05           DEC B                    ;.
+FE83  6C           LD L,H                   ;l
+FE84  05           DEC B                    ;.
+FE85  00           NOP                      ;.
+FE86  AE           XOR (HL)                 ;.
+FE87  2E B0        LD L,0xb0                ;.0
+FE89  A0           AND B                    ; 
+FE8A  00           NOP                      ;.
+FE8B  A5           AND L                    ;%
+FE8C  08           EX AF,AF'                ;.
+FE8D  F0           RET p                    ;p
+FE8E  13           INC DE                   ;.
+FE8F  BD           CP L                     ;=
+FE90  82           ADD A,D                  ;.
+FE91  C0           RET nz                   ;@
+FE92  30 FB        JR nc,0xfe8f             ;0{
+FE94  B1           OR C                     ;1
+FE95  05           DEC B                    ;.
+FE96  9D           SBC A,L                  ;.
+FE97  81           ADD A,C                  ;.
+FE98  C0           RET nz                   ;@
+FE99  C8           RET z                    ;H
+FE9A  D0           RET nc                   ;P
+FE9B  F3           DI                       ;s
+FE9C  E6 06        AND 6                    ;f.
+FE9E  C6 08        ADD A,8                  ;F.
+FEA0  D0           RET nc                   ;P
+FEA1  ED A5                                 ;m%
+FEA3  07           RLCA                     ;.
+FEA4  F0           RET p                    ;p
+FEA5  0F           RRCA                     ;.
+FEA6  BD           CP L                     ;=
+FEA7  82           ADD A,D                  ;.
+FEA8  C0           RET nz                   ;@
+FEA9  30 FB        JR nc,0xfea6             ;0{
+FEAB  B1           OR C                     ;1
+FEAC  05           DEC B                    ;.
+FEAD  9D           SBC A,L                  ;.
+FEAE  81           ADD A,C                  ;.
+FEAF  C0           RET nz                   ;@
+FEB0  C8           RET z                    ;H
+FEB1  C6 07        ADD A,7                  ;F.
+FEB3  D0           RET nc                   ;P
+FEB4  F1           POP AF                   ;q
+FEB5  60           LD H,B                   ;`
+FEB6  AE           XOR (HL)                 ;.
+FEB7  2E B0        LD L,0xb0                ;.0
+FEB9  A0           AND B                    ; 
+FEBA  00           NOP                      ;.
+FEBB  A5           AND L                    ;%
+FEBC  08           EX AF,AF'                ;.
+FEBD  F0           RET p                    ;p
+FEBE  13           INC DE                   ;.
+FEBF  BD           CP L                     ;=
+FEC0  83           ADD A,E                  ;.
+FEC1  C0           RET nz                   ;@
+FEC2  10 FB        DJNZ 0xfebf              ;.{
+FEC4  BD           CP L                     ;=
+FEC5  80           ADD A,B                  ;.
+FEC6  C0           RET nz                   ;@
+FEC7  91           SUB C                    ;.
+FEC8  05           DEC B                    ;.
+FEC9  C8           RET z                    ;H
+FECA  D0           RET nc                   ;P
+FECB  F3           DI                       ;s
+FECC  E6 06        AND 6                    ;f.
+FECE  C6 08        ADD A,8                  ;F.
+FED0  D0           RET nc                   ;P
+FED1  ED A5                                 ;m%
+FED3  07           RLCA                     ;.
+FED4  F0           RET p                    ;p
+FED5  0F           RRCA                     ;.
+FED6  BD           CP L                     ;=
+FED7  83           ADD A,E                  ;.
+FED8  C0           RET nz                   ;@
+FED9  10 FB        DJNZ 0xfed6              ;.{
+FEDB  BD           CP L                     ;=
+FEDC  80           ADD A,B                  ;.
+FEDD  C0           RET nz                   ;@
+FEDE  91           SUB C                    ;.
+FEDF  05           DEC B                    ;.
+FEE0  C8           RET z                    ;H
+FEE1  C6 07        ADD A,7                  ;F.
+FEE3  D0           RET nc                   ;P
+FEE4  F1           POP AF                   ;q
+FEE5  60           LD H,B                   ;`
+FEE6  20 F0        JR nz,0xfed8             ; p
+FEE8  B3           OR E                     ;3
+FEE9  A8           XOR B                    ;(
+FEEA  4C           LD C,H                   ;L
+FEEB  F0           RET p                    ;p
+FEEC  B3           OR E                     ;3
+FEED  AE           XOR (HL)                 ;.
+FEEE  2E B0        LD L,0xb0                ;.0
+FEF0  BD           CP L                     ;=
+FEF1  83           ADD A,E                  ;.
+FEF2  C0           RET nz                   ;@
+FEF3  10 FB        DJNZ 0xfef0              ;.{
+FEF5  BD           CP L                     ;=
+FEF6  80           ADD A,B                  ;.
+FEF7  C0           RET nz                   ;@
+FEF8  60           LD H,B                   ;`
+FEF9  48           LD C,B                   ;H
+FEFA  98           SBC A,B                  ;.
+FEFB  20 05        JR nz,0xff02             ; .
+FEFD  B4           OR H                     ;4
+FEFE  68           LD L,B                   ;h
+FEFF  4C           LD C,H                   ;L
+FF00  05           DEC B                    ;.
+FF01  B4           OR H                     ;4
+FF02  AE           XOR (HL)                 ;.
+FF03  2E B0        LD L,0xb0                ;.0
+FF05  A8           XOR B                    ;(
+FF06  BD           CP L                     ;=
+FF07  82           ADD A,D                  ;.
+FF08  C0           RET nz                   ;@
+FF09  30 FB        JR nc,0xff06             ;0{
+FF0B  98           SBC A,B                  ;.
+FF0C  9D           SBC A,L                  ;.
+FF0D  81           ADD A,C                  ;.
+FF0E  C0           RET nz                   ;@
+FF0F  60           LD H,B                   ;`
+FF10  A9           XOR C                    ;)
+FF11  00           NOP                      ;.
+FF12  8D           ADC A,L                  ;.
+FF13  21 08 20     LD HL,0x2008             ;!. 
+FF16  E6 B3        AND 0xb3                 ;f3
+FF18  8D           ADC A,L                  ;.
+FF19  18 08        JR 0xff23                ;..
+FF1B  8C           ADC A,H                  ;.
+FF1C  17           RLA                      ;.
+FF1D  08           EX AF,AF'                ;.
+FF1E  0D           DEC C                    ;.
+FF1F  17           RLA                      ;.
+FF20  08           EX AF,AF'                ;.
+FF21  F0           RET p                    ;p
+FF22  0D           DEC C                    ;.
+FF23  AD           XOR L                    ;-
+FF24  17           RLA                      ;.
+FF25  08           EX AF,AF'                ;.
+FF26  85           ADD A,L                  ;.
+FF27  10 AD        DJNZ 0xfed6              ;.-
+FF29  18 08        JR 0xff33                ;..
+FF2B  85           ADD A,L                  ;.
+FF2C  11 4C 3F     LD DE,0x3f4c             ;.L?
+FF2F  B4           OR H                     ;4
+FF30  A9           XOR C                    ;)
+FF31  FF           RST 0x38                 ;.
+FF32  8D           ADC A,L                  ;.
+FF33  21 08 A5     LD HL,0xa508             ;!.%
+FF36  10 8D        DJNZ 0xfec5              ;..
+FF38  17           RLA                      ;.
+FF39  08           EX AF,AF'                ;.
+FF3A  A5           AND L                    ;%
+FF3B  11 8D 18     LD DE,0x188d             ;...
+FF3E  08           EX AF,AF'                ;.
+FF3F  AE           XOR (HL)                 ;.
+FF40  2E B0        LD L,0xb0                ;.0
+FF42  20 E6        JR nz,0xff2a             ; f
+FF44  B3           OR E                     ;3
+FF45  8D           ADC A,L                  ;.
+FF46  1A           LD A,(DE)                ;.
+FF47  08           EX AF,AF'                ;.
+FF48  8C           ADC A,H                  ;.
+FF49  19           ADD HL,DE                ;.
+FF4A  08           EX AF,AF'                ;.
+FF4B  A5           AND L                    ;%
+FF4C  10 18        DJNZ 0xff66              ;..
+FF4E  6D           LD L,L                   ;m
+FF4F  19           ADD HL,DE                ;.
+FF50  08           EX AF,AF'                ;.
+FF51  A5           AND L                    ;%
+FF52  11 6D 1A     LD DE,0x1a6d             ;.m.
+FF55  08           EX AF,AF'                ;.
+FF56  A8           XOR B                    ;(
+FF57  C8           RET z                    ;H
+FF58  C4 13 90     CALL nz,0x9013           ;D..
+FF5B  08           EX AF,AF'                ;.
+FF5C  A9           XOR C                    ;)
+FF5D  01 AE 2E     LD BC,0x2eae             ;...
+FF60  B0           OR B                     ;0
+FF61  4C           LD C,H                   ;L
+FF62  05           DEC B                    ;.
+FF63  B4           OR H                     ;4
+FF64  A9           XOR C                    ;)
+FF65  00           NOP                      ;.
+FF66  AE           XOR (HL)                 ;.
+FF67  2E B0        LD L,0xb0                ;.0
+FF69  20 05        JR nz,0xff70             ; .
+FF6B  B4           OR H                     ;4
+FF6C  AE           XOR (HL)                 ;.
+FF6D  2E B0        LD L,0xb0                ;.0
+FF6F  20 E6        JR nz,0xff57             ; f
+FF71  B3           OR E                     ;3
+FF72  8C           ADC A,H                  ;.
+FF73  1B           DEC DE                   ;.
+FF74  08           EX AF,AF'                ;.
+FF75  A5           AND L                    ;%
+FF76  14           INC D                    ;.
+FF77  18 6D        JR 0xffe6                ;.m
+FF79  1B           DEC DE                   ;.
+FF7A  08           EX AF,AF'                ;.
+FF7B  C5           PUSH BC                  ;E
+FF7C  15           DEC D                    ;.
+FF7D  90           SUB B                    ;.
+FF7E  0A           LD A,(BC)                ;.
+FF7F  F0           RET p                    ;p
+FF80  08           EX AF,AF'                ;.
+FF81  A9           XOR C                    ;)
+FF82  01 AE 2E     LD BC,0x2eae             ;...
+FF85  B0           OR B                     ;0
+FF86  4C           LD C,H                   ;L
+FF87  05           DEC B                    ;.
+FF88  B4           OR H                     ;4
+FF89  A9           XOR C                    ;)
+FF8A  00           NOP                      ;.
+FF8B  AE           XOR (HL)                 ;.
+FF8C  2E B0        LD L,0xb0                ;.0
+FF8E  20 05        JR nz,0xff95             ; .
+FF90  B4           OR H                     ;4
+FF91  AD           XOR L                    ;-
+FF92  17           RLA                      ;.
+FF93  08           EX AF,AF'                ;.
+FF94  85           ADD A,L                  ;.
+FF95  05           DEC B                    ;.
+FF96  AD           XOR L                    ;-
+FF97  18 08        JR 0xffa1                ;..
+FF99  85           ADD A,L                  ;.
+FF9A  06 AD        LD B,0xad                ;.-
+FF9C  19           ADD HL,DE                ;.
+FF9D  08           EX AF,AF'                ;.
+FF9E  85           ADD A,L                  ;.
+FF9F  07           RLCA                     ;.
+FFA0  AD           XOR L                    ;-
+FFA1  1A           LD A,(DE)                ;.
+FFA2  08           EX AF,AF'                ;.
+FFA3  85           ADD A,L                  ;.
+FFA4  08           EX AF,AF'                ;.
+FFA5  AE           XOR (HL)                 ;.
+FFA6  2E B0        LD L,0xb0                ;.0
+FFA8  20 B9        JR nz,0xff63             ; 9
+FFAA  B3           OR E                     ;3
+FFAB  AD           XOR L                    ;-
+FFAC  21 08 F0     LD HL,0xf008             ;!.p
+FFAF  06 AD        LD B,0xad                ;.-
+FFB1  18 08        JR 0xffbb                ;..
+FFB3  20 4A        JR nz,0xffff             ; J
+FFB5  B5           OR L                     ;5
+FFB6  AD           XOR L                    ;-
+FFB7  1B           DEC DE                   ;.
+FFB8  08           EX AF,AF'                ;.
+FFB9  F0           RET p                    ;p
+FFBA  05           DEC B                    ;.
+FFBB  A5           AND L                    ;%
+FFBC  14           INC D                    ;.
+FFBD  20 4A        JR nz,0x10009            ; J
+FFBF  B5           OR L                     ;5
+FFC0  AD           XOR L                    ;-
+FFC1  17           RLA                      ;.
+FFC2  08           EX AF,AF'                ;.
+FFC3  85           ADD A,L                  ;.
+FFC4  05           DEC B                    ;.
+FFC5  AD           XOR L                    ;-
+FFC6  18 08        JR 0xffd0                ;..
+FFC8  85           ADD A,L                  ;.
+FFC9  06 A0        LD B,0xa0                ;. 
+FFCB  06 B1        LD B,0xb1                ;.1
+FFCD  05           DEC B                    ;.
+FFCE  8D           ADC A,L                  ;.
+FFCF  1D           DEC E                    ;.
+FFD0  08           EX AF,AF'                ;.
+FFD1  A0           AND B                    ; 
+FFD2  08           EX AF,AF'                ;.
+FFD3  B1           OR C                     ;1
+FFD4  05           DEC B                    ;.
+FFD5  8D           ADC A,L                  ;.
+FFD6  1F           RRA                      ;.
+FFD7  08           EX AF,AF'                ;.
+FFD8  AD           XOR L                    ;-
+FFD9  1D           DEC E                    ;.
+FFDA  08           EX AF,AF'                ;.
+FFDB  8D           ADC A,L                  ;.
+FFDC  1E 08        LD E,8                   ;..
+FFDE  AD           XOR L                    ;-
+FFDF  1E 08        LD E,8                   ;..
+FFE1  0A           LD A,(BC)                ;.
+FFE2  0A           LD A,(BC)                ;.
+FFE3  0A           LD A,(BC)                ;.
+FFE4  AA           XOR D                    ;*
+FFE5  A0           AND B                    ; 
+FFE6  0A           LD A,(BC)                ;.
+FFE7  B1           OR C                     ;1
+FFE8  05           DEC B                    ;.
+FFE9  9D           SBC A,L                  ;.
+FFEA  00           NOP                      ;.
+FFEB  8E           ADC A,(HL)               ;.
+FFEC  E8           RET pe                   ;h
+FFED  C8           RET z                    ;H
+FFEE  C0           RET nz                   ;@
+FFEF  12           LD (DE),A                ;.
+FFF0  D0           RET nc                   ;P
+FFF1  F5           PUSH AF                  ;u
+FFF2  EE 1E        XOR 0x1e                 ;n.
+FFF4  08           EX AF,AF'                ;.
+FFF5  CE 1F        ADC A,0x1f               ;N.
+FFF7  08           EX AF,AF'                ;.
+FFF8  D0           RET nc                   ;P
+FFF9  E4 A0 08     CALL po,0x08a0           ;d .
+FFFC  B1           OR C                     ;1
+FFFD  05           DEC B                    ;.
+FFFE  8D           ADC A,L                  ;.
+FFFF  1F           RRA                      ;.

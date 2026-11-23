@@ -1,0 +1,29 @@
+R1 - (not used)
+R2 - 9.1M
+R3 - 5K6
+R4 - 220R (1%)
+R5 - 360R (1%)
+R6 - 10K
+R7 - 5K6
+
+C1 / C2 - 22pF
+C3 - 100nF (0805)
+C4 - (not used)
+C5 - 100nF 
+C6 - (not used)
+C7 - 100nF 
+C8 - 47µF x 16V
+C9 - 100nF
+
+XTal - 20MHz
+
+U1 - 27256 or 27512
+U2 - (not used)
+U3 - DS1245 or AS6C4008
+U4 - (FTDI Module) (not used)
+U5 - Z80 20MHz
+U6 - 74HC00 (it HAS to be HC)
+U7 - (not used)
+U8 - LM317LZ
+U9 / U10 - 74HC574
+U11 - GAL16V8A (not used

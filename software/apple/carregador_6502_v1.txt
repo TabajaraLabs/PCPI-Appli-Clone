@@ -1,0 +1,44 @@
+Carregador minimo 6502 para a Appli-Clone (slot 4) - 62 bytes em $0300
+Puxa 4K da EPROM do Z80 (enderecos 0800h-17FFh) para $6000 no Apple e salta para $6000.
+Usa so os comandos da ROM PCPI original (reset -> 'Z', cmd 1 = ler memoria).
+
+0300: AD C5 C0        LDA $C0C5      ; reseta o Z80
+0303: 20 30 03  W1    JSR GET
+0306: C9 5A           CMP #'Z'       ; espera o "pronto" da ROM
+0308: D0 F9           BNE W1
+030A: A2 04           LDX #4         ; 5 bytes de comando
+030C: BD 39 03  S1    LDA CMD,X
+030F: 2C C2 C0  S2    BIT $C0C2      ; Z80 ja leu o anterior?
+0312: 30 FB           BMI S2
+0314: 8D C1 C0        STA $C0C1      ; envia
+0317: CA              DEX
+0318: 10 F2           BPL S1
+031A: A2 10           LDX #$10       ; 16 paginas = 4K
+031C: A0 00           LDY #0
+031E: 20 30 03  R1    JSR GET
+0321: 99 00 60  ST    STA $6000,Y    ; byte alto e incrementado (auto-modificavel)
+0324: C8              INY
+0325: D0 F7           BNE R1
+0327: EE 23 03        INC ST+2
+032A: CA              DEX
+032B: D0 F1           BNE R1
+032D: 4C 00 60        JMP $6000
+0330: 2C C3 C0  GET   BIT $C0C3      ; ha byte do Z80?
+0333: 10 FB           BPL GET
+0335: AD C0 C0        LDA $C0C0
+0338: 60              RTS
+0339: 10 00 08 00 01  CMD            ; enviado de tras para frente:
+                                     ; 01 (cmd ler), 00 08 (end. 0800h), 00 10 (1000h bytes)
+
+Para digitar no monitor (CALL -151):
+300:AD C5 C0 20 30 03 C9 5A D0 F9 A2 04 BD 39 03 2C
+310:C2 C0 30 FB 8D C1 C0 CA 10 F2 A2 10 A0 00 20 30
+320:03 99 00 60 C8 D0 F7 EE 23 03 CA D0 F1 4C 00 60
+330:2C C3 C0 10 FB AD C0 C0 60 10 00 08 00 01
+300G
+
+Outro slot n: trocar o byte baixo dos enderecos $C0Cx por $80+16*n+x
+(bytes em 0301, 0310, 0315, 0331, 0336). Ex.: slot 5 -> C5 vira D5, C2 vira D2, etc.
+Para mais/menos dados: byte em 031B (paginas) e bytes 0339/033A (tamanho, alto/baixo
+na ordem invertida). Endereco de origem na EPROM: bytes 033B/033C.
+Atencao: o STA e auto-modificavel; para rodar de novo, redigite a linha 320 ou volte 0323 para 60.

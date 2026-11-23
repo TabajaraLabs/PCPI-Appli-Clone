@@ -1,0 +1,142 @@
+RAMWORKS.DVR
+
+Rev 3.0 - 4/12/87
+
+Á ramdrivå device-driveò foò thå Applieä Engineerinç Ramworks(tm© 
+board and PCPI Applicard(tm).
+
+                    by Steven N. Hirsch
+
+Purpose:
+
+Thió prograí ió á "devicå driver",ie® á piecå oæ softwarå whicè 
+allowó thå operatinç systeí (CP/M© tï communicatå witè á physicaì 
+device® Thå communication¬ iî thió case¬ ió thå readinç anä 
+writinç oæ disë fileó tï anä froí thå RAÍ containeä oî thå 
+Ramworkó board® Tï thå end-useò iô wilì appeaò aó iæ onå ió usinç 
+á verù fasô diskettå drive¬ ratheò thaî memory® Thå uså oæ RAÍ 
+haó thå advantagå oæ beinç faster¬ anä nowadayó cheaper¬ thaî á 
+standard disk drive.
+
+
+Installation:
+
+Therå arå twï versionó oæ thå driveò provided¬ tï accomodatå 
+useró relyinç upoî thå Applicarä print-buffer® Iæ youò systeí 
+doeó noô uså BUFFER.DVÒ (oò ETXBUFF.DVR..)¬ uså RAMWORK0.DVR® 
+Thió wilì providå thå largesô possiblå ramdrivå oî youò RAMWORKÓ 
+board® Iæ thå printeò buffeò ió necessary¬ theî twï optionó arå 
+open:
+
+1) Small print buffer with full-size ramdrive: 
+
+     Iî thió installation¬ thå prinô buffeò ió limiteä tï 
+     remaininç memorù abovå thå devicå drivers¬ pluó 16ë oæ spacå 
+     iî thå 'languagå card§ oò 'banked§ RAM® Thió wilì amounô tï 
+     approximately 28-32k in the average system. 
+
+     Tï implemenô thió approach¬ iô ió necessarù tï modifù thå 
+     BUFFER.DVÒ filå (supplieä witè thå Applicarä systeí disk)¬ 
+     anä re-instalì iô iî thå DRIVERÓ file® Placå á **copy*ª oæ 
+     BUFFER.DVÒ oî á 'scratch§ diskette¬ alonç witè BUFFRMOD.COÍ 
+     (froí thå Ramdrivå diskette)® Typå BUFFRMOD<cr¾ - Iæ alì 
+     goeó well¬ thå prograí shoulä reporô á successfuì patcè oæ 
+     thå buffeò file¬ whicè wilì bå renameä tï BUFFER0.DVR® Thå 
+     versioî numbeò (showî bù thå INSTALL.COÍ program© wilì bå 
+     changeä tï '13§ (foò 1.3!!)® Iæ BUFFER0.DVÒ ió installeä 
+     intï DRIVERS¬ thå prinô buffeò wilì noô trù tï uså thå firsô 
+     banë oæ RAMWORKS¬ allowinç á full-sizeä ramdrive® Uså thå 
+     RAMWORK0.DVÒ filå wheî RAMWORKS.DVÒ ió calleä foò below!
+
+2) Large print buffer with reduced ramdrive:Š
+     Iî thió approach¬ thå prinô buffeò ió alloweä tï uså thå 
+     firsô banë oæ auxilliarù memory¬ yieldinç á 75-80ë prinô 
+     buffer. The ramdrive looses 64k of available memory.
+
+     Thå original¬ unmodified¬ BUFFER.DVÒ ió installeä iî 
+     DRIVERS® Bå surå tï uså thå RAMWORK1.DVÒ filå wheî thå 
+     documentatioî belo÷ calló foò RAMWORKS.DVR® Thió versioî oæ 
+     thå ramdrivå sofwarå wilì automaticallù skiğ thå firsô 
+     availablå banë oæ memory¬ leavinç iô freå foò thå printeò 
+     buffer!
+
+
+Thå driveò ió installeä viá thå INSTALL.COÍ prograí whicè ió 
+supplieä witè youò Applicard® Thå specificó oæ thå procesó arå 
+covereä iî greaô detaiì iî thå operatinç manual¬ sï theù wilì noô 
+bå re-hasheä here® Bå surå thaô thå "devicå number¢ makeó senså 
+iî thå contexô oæ youò system» thå RAMWORKS.DVÒ wilì defaulô aó 
+devicå numbeò 2¬ makinç iô drivå "C:¢ iî á systeí havinç thå 
+usuaì twï Applå floppù driveó aó "A:¢ anä "B:"® Iæ yoõ havå morå 
+deviceó patcheä in¬ sucè aó thå Firsô Clasó Peripheraló 
+Sider(tm)¬ iô ió youò responsibilitù tï ensurå thaô thå devicå 
+numberó dï noô overlağ eacè other® Wå havå noteä thaô thå 
+APLFLPY.DVÒ defaultó tï á numbeò oæ deviceó equaì tï eight¬ BÅ 
+SURÅ thaô thió ió adjusteä durinç INSTALÌ tï thå actuaì numbeò iî 
+youò system® Notå alsï thaô RAMWORKS.DVÒ MUSÔ bå lefô seô tï ONÅ 
+device¬ oò alì sortó oæ interestinç thingó maù occur.
+
+Oncå RAMWORKS.DVÒ haó beeî linkeä in¬ iô ió imperativå thaô onå 
+selecô optioî "B¢ iî thå INSTALL.COÍ menõ (savå DRIVERS¬ anä 
+writå CP/Í tï boot-tracks)® PCPI'ó implementatioî oæ CP/Í ió aî 
+absolutå delight¬ aó iô adustó itselæ dynamicallù tï allo÷ foò 
+thå checë anä allocatioî vectoró associateä witè á ne÷ device¬ 
+buô ONLÙ iæ iô ió writteî ouô aô thå enä oæ installation¡ Don'ô 
+worrù iæ thå precedinç sentencå makeó nï sense¬ jusô takå ouò 
+worä foò thå facô thaô iô haó nï chancå oæ workinç correctlù iæ 
+thå systeí ió noô re-written¬ nï waù - nï how.
+
+Unlikå traditionaì CP/Í implementations¬ whicè reloaä á portioî 
+oæ thå operatinç syteí froí disë wheî á ^Ã ió typed¬ thå Appli
+carä storeó aî "image¢ oæ thå operatinç systeí iî thå 6502'ó 
+memory® Thió imagå ió uploadeä directlù froí memorù wheî needeä 
+foò á warm-boot® Aî interestinç side-effecô ió thå facô thaô onå 
+maù definå á DRIVERÓ filå whereiî thå RAMWORKÓ driveò ió devicå 
+0¬ oò disë "A:"® Thå cold-booô stilì takeó placå oî thå firsô 5-
+1/4¢ floppy¬ anä thå DRIVERÓ filå wilì loaä froí thió disk® Wheî 
+thå sign-oî copyrighô noticå appears¬ however¬ thå systeí wilì 
+loç tï thå RAMDRIVÅ aó disë "A:"¡ Thå systeí disë ió nï longeò 
+necessary¬ anä maù bå removed® Noticå ho÷ mucè fasteò thoså warm-
+bootó occuò now...
+Š
+General Info:
+
+Thå driveò automaticallù adjustó itselæ tï thå physicaì memorù 
+presenô oî thå RAMWORKÓ board® Á 64ë boarä haó 58ë oæ storagå 
+availablå foò disë files. Anù additionaì memorù ió useä 
+completelù foò files¬ sï simplå arithmetiã wilì yielä thå file-
+spacå foò youò particulaò system® 
+
+Thå unmodifieä PCPÉ BUFFER.DVÒ useó thå firsô 64ë oæ auxilliarù 
+memorù foò print-spooling¬ thuó onå musô makå á decisioî aó tï 
+whicè ramdrivå supporô filå tï uså (describeä above© iæ thå 
+buffeò ió desired¡ Iæ youò applicatioî requireó thaô additionaì 
+bankó oæ RAMWORKÓ memorù bå 'skippeä over§ (noô useä foò disë 
+space)¬ thå bytå aô offseô 2Ã heø (12Ã undeò DDT© iî thå 
+RAMWORKS.DVÒ musô bå patcheä foò thå numbeò tï bå skippeä iî 
+total® Iæ yoõ havå á neeä tï dï this¬ iô assumeä thaô thå 
+procedure will be obvious. 
+
+Oî thå initiaì cold-booô oæ á systeí containinç RAMWORKS.DVR¬ thå 
+directorù ió initialized¬ anä á dummù directorù entrù ió createä 
+tï flaç thå facô thaô thió haó occured® Anù rebootó oæ thå 
+operatinç systeí wilì senså thió fact¬ anä preservå anù fileó 
+presenô oî thå RAMDRIVE® Yoõ maù eveî booô anotheò operatinç 
+system¬ withouô hurtinç thå data¬ sï lonç aó thå otheò sytemó dï 
+noô makå uså oæ auxilliarù memory® Also¬ thougè mosô oæ uó learî 
+thió lessoî thå harä way¬ ALÌ thå datá oî thå RAMDRIVÅ goeó intï 
+thå greaô beyonä iæ yoõ dï noô savå iô tï aî actuaì physicaì disë 
+beforå turninç ofæ poweò tï thå machine¡ Thió ió especiallù easù 
+tï forgeô wheî callinç iô quitó aô 4:00 aí afteò houró oæ de-
+bugginç yielä á successfuì program run.
+
+Aó witè thå RAMDRIVÅ programó foò otheò operatinç sytems¬ thå 
+driveò wilì flasè aî inverså "R¢ oò "W¢ (Reaä oò Write© iî thå 
+loweò right-hanä corneò oæ thå screen¬ tï leô thå operatoò kno÷ 
+thaô somethinç ió actuallù happening® Nï audiï indicatoò ió 
+included at this time.
+
+
+Sider(tm) is a trademark of First Class Peripherals, Inc.
+Applicard(tm) is a trademark of Personal Computer Products, Inc.
+

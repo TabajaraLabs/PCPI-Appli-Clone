@@ -1,0 +1,31 @@
+MODULE PCPI_GAL
+
+TITLE 'PCPI with USB'
+
+
+
+"Inputs
+	!RD_z80			pin 11;
+	A7,A6,A1		pin 2,3,4;
+	!WR_z80			pin 5;
+	A0,A5			pin 6,7;
+	!IORQ			pin 9;
+	RXF,TXE			pin 16,17;
+	
+
+"Outputs
+	D0			pin 15;
+	wr			pin 18;
+	!rd			pin 19;	
+
+
+Equations
+	D0.OE = RD_z80	& IORQ & A7 & A6 & A5 & A1;
+	D0 = (RXF & A0) # (TXE & !A0);
+	
+	rd =  RD_z80 & IORQ & A7 & A6 & A5 & !A1 & !A0;
+	wr =  WR_z80 & IORQ & A7 & A6 & A5 & !A1 & !A0;
+
+
+END
+

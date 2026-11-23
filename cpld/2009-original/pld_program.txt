@@ -1,0 +1,58 @@
+From afreed5@comcast.net Mon Jan 24 16:40:33 2011
+Date: Mon, 24 Jan 2011 13:36:11 -0800
+From: Alex Freed <afreed5@comcast.net>
+To: Steven Hirsch <snhirsch@gmail.com>
+Subject: Re: Question re: Z80 card
+
+
+> Which version of ISE did you use? 
+Probably 6.3 for that project :)
+> I have 10.1 installed here and might be able to produce a bitstream.  
+> What hardware is required to program the CPLD?
+Any JTAG wire will work, even a few resistors on a printer port.
+
+
+
+-- 
+-Alex.
+
+From afreed5@comcast.net Mon Jan 24 17:00:46 2011
+Date: Mon, 24 Jan 2011 13:58:50 -0800
+From: Alex Freed <afreed5@comcast.net>
+To: Steven Hirsch <snhirsch@gmail.com>
+Subject: Re: Question re: Z80 card
+
+
+> Can it be done in-situ on the Z80 card?  That's the easiest way to 
+> connect to it.  I assume there's something that needs to be tugged hi 
+> or low to put it into programming mode?
+
+There are 4 dedicated JTAG pins on the chip. I used a blank board with 
+just those 4 pins connected to program.
+So yes, it can be done if you have a JTAG adapter.
+
+-- 
+
+-Alex.
+
+From afreed5@comcast.net Mon Jan 24 17:31:02 2011
+Date: Mon, 24 Jan 2011 14:29:02 -0800
+From: Alex Freed <afreed5@comcast.net>
+To: Steven Hirsch <snhirsch@gmail.com>
+Subject: Re: Question re: Z80 card
+
+
+>
+> Naive question:  Is that CPLD part OTP or can it be re-written?  If 
+> it's OTP, I'll need a blank one.
+
+Rewritable but yours may be dead.
+$1.07
+
+http://search.digikey.com/scripts/DkSearch/dksus.dll?Detail&name=122-1570-ND
+
+
+
+
+-- 
+-Alex.

@@ -1,0 +1,1500 @@
+; ROM de boot PCPI Appli-Card (2K). Comandos do 6502 no laco em 0276h; tabela de saltos em 02B0h.
+0000  18 71        JR 0x0073                ;.q
+0002  5A           LD E,D                   ;Z
+0003  38 30        JR c,0x0035              ;80
+0005  09           ADD HL,BC                ;.
+0006  A3           AND E                    ;#
+0007  9F           SBC A,A                  ;.
+0008  00           NOP                      ;.
+0009  00           NOP                      ;.
+000A  21 00 10     LD HL,0x1000             ;!..
+000D  0E 01        LD C,1                   ;..
+000F  18 02        JR 0x0013                ;..
+0011  0E 02        LD C,2                   ;..
+0013  E5           PUSH HL                  ;e
+0014  DD E1        POP IX                   ;]a
+0016  11 E0 00     LD DE,0xe0               ;.`.
+0019  DD 19        ADD IX,DE                ;].
+001B  DD E9        JP (IX)                  ;]i
+001D  00           NOP                      ;.
+001E  2A 2A 20     LD HL,(0x202a)           ;** 
+0021  43           LD B,E                   ;C
+0022  6F           LD L,A                   ;o
+0023  70           LD (HL),B                ;p
+0024  79           LD A,C                   ;y
+0025  72           LD (HL),D                ;r
+0026  69           LD L,C                   ;i
+0027  67           LD H,A                   ;g
+0028  68           LD L,B                   ;h
+0029  74           LD (HL),H                ;t
+002A  20 28        JR nz,0x0054             ; (
+002C  63           LD H,E                   ;c
+002D  29           ADD HL,HL                ;)
+002E  20 31        JR nz,0x0061             ; 1
+0030  39           ADD HL,SP                ;9
+0031  38 32        JR c,0x0065              ;82
+0033  20 50        JR nz,0x0085             ; P
+0035  65           LD H,L                   ;e
+0036  72           LD (HL),D                ;r
+0037  73           LD (HL),E                ;s
+0038  6F           LD L,A                   ;o
+0039  6E           LD L,(HL)                ;n
+003A  6E           LD L,(HL)                ;n
+003B  65           LD H,L                   ;e
+003C  6C           LD L,H                   ;l
+003D  20 43        JR nz,0x0082             ; C
+003F  6F           LD L,A                   ;o
+0040  6D           LD L,L                   ;m
+0041  70           LD (HL),B                ;p
+0042  75           LD (HL),L                ;u
+0043  74           LD (HL),H                ;t
+0044  65           LD H,L                   ;e
+0045  72           LD (HL),D                ;r
+0046  20 50        JR nz,0x0098             ; P
+0048  72           LD (HL),D                ;r
+0049  6F           LD L,A                   ;o
+004A  64           LD H,H                   ;d
+004B  75           LD (HL),L                ;u
+004C  63           LD H,E                   ;c
+004D  74           LD (HL),H                ;t
+004E  73           LD (HL),E                ;s
+004F  2C           INC L                    ;,
+0050  20 49        JR nz,0x009b             ; I
+0052  6E           LD L,(HL)                ;n
+0053  63           LD H,E                   ;c
+0054  2E 20        LD L,0x20                ;. 
+0056  20 2A        JR nz,0x0082             ; *
+0058  2A 02 00     LD HL,(0x0002)           ;*..
+005B  00           NOP                      ;.
+005C  00           NOP                      ;.
+005D  00           NOP                      ;.
+005E  00           NOP                      ;.
+005F  00           NOP                      ;.
+0060  00           NOP                      ;.
+0061  00           NOP                      ;.
+0062  00           NOP                      ;.
+0063  00           NOP                      ;.
+0064  00           NOP                      ;.
+0065  00           NOP                      ;.
+0066  31 F9 FF     LD SP,0xfff9             ;1y.
+0069  3E 02        LD A,2                   ;>.
+006B  F5           PUSH AF                  ;u
+006C  21 D3 00     LD HL,0xd3               ;!S.
+006F  E5           PUSH HL                  ;e
+0070  FB           EI                       ;{
+0071  ED 45        RETN                     ;mE
+0073  3E 01        LD A,1                   ;>.
+0075  18 39        JR 0x00b0                ;.9
+0077  3E 3E        LD A,0x3e                ;>>
+0079  20 57        JR nz,0x00d2             ; W
+007B  69           LD L,C                   ;i
+007C  6E           LD L,(HL)                ;n
+007D  74           LD (HL),H                ;t
+007E  68           LD L,B                   ;h
+007F  72           LD (HL),D                ;r
+0080  6F           LD L,A                   ;o
+0081  70           LD (HL),B                ;p
+0082  20 4C        JR nz,0x00d0             ; L
+0084  2E 20        LD L,0x20                ;. 
+0086  53           LD D,E                   ;S
+0087  61           LD H,C                   ;a
+0088  76           HALT                     ;v
+0089  69           LD L,C                   ;i
+008A  6C           LD L,H                   ;l
+008B  6C           LD L,H                   ;l
+008C  65           LD H,L                   ;e
+008D  20 49        JR nz,0x00d8             ; I
+008F  49           LD C,C                   ;I
+0090  49           LD C,C                   ;I
+0091  20 61        JR nz,0x00f4             ; a
+0093  6E           LD L,(HL)                ;n
+0094  64           LD H,H                   ;d
+0095  20 52        JR nz,0x00e9             ; R
+0097  61           LD H,C                   ;a
+0098  79           LD A,C                   ;y
+0099  6D           LD L,L                   ;m
+009A  6F           LD L,A                   ;o
+009B  6E           LD L,(HL)                ;n
+009C  64           LD H,H                   ;d
+009D  20 4B        JR nz,0x00ea             ; K
+009F  6C           LD L,H                   ;l
+00A0  65           LD H,L                   ;e
+00A1  69           LD L,C                   ;i
+00A2  6E           LD L,(HL)                ;n
+00A3  20 2D        JR nz,0x00d2             ; -
+00A5  20 61        JR nz,0x0108             ; a
+00A7  75           LD (HL),L                ;u
+00A8  74           LD (HL),H                ;t
+00A9  68           LD L,B                   ;h
+00AA  6F           LD L,A                   ;o
+00AB  72           LD (HL),D                ;r
+00AC  73           LD (HL),E                ;s
+00AD  20 3C        JR nz,0x00eb             ; <
+00AF  3C           INC A                    ;<
+00B0  06 1F        LD B,0x1f                ;..
+00B2  0E DF        LD C,0xdf                ;._
+00B4  ED 41        OUT (C),B                ;mA
+00B6  0D           DEC C                    ;.
+00B7  10 FB        DJNZ 0x00b4              ;.{
+00B9  ED 41        OUT (C),B                ;mA
+00BB  31 F9 FF     LD SP,0xfff9             ;1y.
+00BE  F5           PUSH AF                  ;u
+00BF  3E 7A        LD A,0x7a                ;>z
+00C1  D3 00        OUT (0x0000),A           ;S.
+00C3  2A FE FF     LD HL,(0xfffe)           ;*~.
+00C6  11 AB 55     LD DE,0x55ab             ;.+U
+00C9  19           ADD HL,DE                ;.
+00CA  7C           LD A,H                   ;|
+00CB  B5           OR L                     ;5
+00CC  C2 D3 00     JP nz,0x00d3             ;BS.
+00CF  F1           POP AF                   ;q
+00D0  C3 6C 02     JP 0x026c                ;Cl.
+00D3  3E 31        LD A,0x31                ;>1
+00D5  D3 00        OUT (0x0000),A           ;S.
+00D7  3E 32        LD A,0x32                ;>2
+00D9  D3 00        OUT (0x0000),A           ;S.
+00DB  21 00 00     LD HL,0                  ;!..
+00DE  0E 03        LD C,3                   ;..
+00E0  11 FF 07     LD DE,0x7ff              ;...
+00E3  06 00        LD B,0                   ;..
+00E5  78           LD A,B                   ;x
+00E6  86           ADD A,(HL)               ;.
+00E7  47           LD B,A                   ;G
+00E8  23           INC HL                   ;#
+00E9  1B           DEC DE                   ;.
+00EA  7A           LD A,D                   ;z
+00EB  B3           OR E                     ;3
+00EC  20 F7        JR nz,0x00e5             ; w
+00EE  70           LD (HL),B                ;p
+00EF  7E           LD A,(HL)                ;~
+00F0  B8           CP B                     ;8
+00F1  F5           PUSH AF                  ;u
+00F2  79           LD A,C                   ;y
+00F3  FE 03        CP 3                     ;~.
+00F5  28 05        JR z,0x00fc              ;(.
+00F7  E1           POP HL                   ;a
+00F8  FE 02        CP 2                     ;~.
+00FA  C8           RET z                    ;H
+00FB  FF           RST 0x38                 ;.
+00FC  F1           POP AF                   ;q
+00FD  28 07        JR z,0x0106              ;(.
+00FF  3A 1D 00     LD A,(0x001d)            ;:..
+0102  B7           OR A                     ;7
+0103  CA AE 01     JP z,0x01ae              ;J..
+0106  F1           POP AF                   ;q
+0107  FE 01        CP 1                     ;~.
+0109  CA 6C 02     JP z,0x026c              ;Jl.
+010C  3E 33        LD A,0x33                ;>3
+010E  D3 00        OUT (0x0000),A           ;S.
+0110  21 00 00     LD HL,0                  ;!..
+0113  11 00 80     LD DE,0x8000             ;...
+0116  01 00 08     LD BC,0x800              ;...
+0119  ED B0        LDIR                     ;m0
+011B  C3 1E 81     JP 0x811e                ;C..
+011E  3E 00        LD A,0                   ;>.
+0120  D3 60        OUT (0x0060),A           ;S`
+0122  0E 00        LD C,0                   ;..
+0124  21 00 00     LD HL,0                  ;!..
+0127  11 00 80     LD DE,0x8000             ;...
+012A  06 43        LD B,0x43                ;.C
+012C  79           LD A,C                   ;y
+012D  80           ADD A,B                  ;.
+012E  4F           LD C,A                   ;O
+012F  70           LD (HL),B                ;p
+0130  04           INC B                    ;.
+0131  23           INC HL                   ;#
+0132  1B           DEC DE                   ;.
+0133  7B           LD A,E                   ;{
+0134  B2           OR D                     ;2
+0135  20 F5        JR nz,0x012c             ; u
+0137  21 00 80     LD HL,0x8000             ;!..
+013A  11 00 08     LD DE,0x800              ;...
+013D  79           LD A,C                   ;y
+013E  86           ADD A,(HL)               ;.
+013F  4F           LD C,A                   ;O
+0140  23           INC HL                   ;#
+0141  1B           DEC DE                   ;.
+0142  7B           LD A,E                   ;{
+0143  B2           OR D                     ;2
+0144  20 F7        JR nz,0x013d             ; w
+0146  06 43        LD B,0x43                ;.C
+0148  79           LD A,C                   ;y
+0149  80           ADD A,B                  ;.
+014A  4F           LD C,A                   ;O
+014B  70           LD (HL),B                ;p
+014C  04           INC B                    ;.
+014D  23           INC HL                   ;#
+014E  7C           LD A,H                   ;|
+014F  B5           OR L                     ;5
+0150  20 F6        JR nz,0x0148             ; v
+0152  21 00 80     LD HL,0x8000             ;!..
+0155  2B           DEC HL                   ;+
+0156  7C           LD A,H                   ;|
+0157  B5           OR L                     ;5
+0158  20 FB        JR nz,0x0155             ; {
+015A  21 00 00     LD HL,0                  ;!..
+015D  06 00        LD B,0                   ;..
+015F  78           LD A,B                   ;x
+0160  86           ADD A,(HL)               ;.
+0161  47           LD B,A                   ;G
+0162  23           INC HL                   ;#
+0163  7C           LD A,H                   ;|
+0164  B5           OR L                     ;5
+0165  20 F8        JR nz,0x015f             ; x
+0167  78           LD A,B                   ;x
+0168  B9           CP C                     ;9
+0169  20 43        JR nz,0x01ae             ; C
+016B  3E 34        LD A,0x34                ;>4
+016D  D3 00        OUT (0x0000),A           ;S.
+016F  C3 72 81     JP 0x8172                ;Cr.
+0172  3E 00        LD A,0                   ;>.
+0174  D3 60        OUT (0x0060),A           ;S`
+0176  21 00 00     LD HL,0                  ;!..
+0179  CD B9 81     CALL 0x81b9              ;M9.
+017C  21 00 80     LD HL,0x8000             ;!..
+017F  11 00 00     LD DE,0                  ;...
+0182  01 00 08     LD BC,0x800              ;...
+0185  ED B0        LDIR                     ;m0
+0187  21 00 00     LD HL,0                  ;!..
+018A  06 00        LD B,0                   ;..
+018C  11 FF 07     LD DE,0x7ff              ;...
+018F  78           LD A,B                   ;x
+0190  86           ADD A,(HL)               ;.
+0191  47           LD B,A                   ;G
+0192  23           INC HL                   ;#
+0193  1B           DEC DE                   ;.
+0194  7A           LD A,D                   ;z
+0195  B3           OR E                     ;3
+0196  20 F7        JR nz,0x018f             ; w
+0198  78           LD A,B                   ;x
+0199  BE           CP (HL)                  ;>
+019A  20 12        JR nz,0x01ae             ; .
+019C  C3 9F 01     JP 0x019f                ;C..
+019F  31 F9 7F     LD SP,0x7ff9             ;1y.
+01A2  21 00 80     LD HL,0x8000             ;!..
+01A5  CD B9 01     CALL 0x01b9              ;M9.
+01A8  31 F9 FF     LD SP,0xfff9             ;1y.
+01AB  C3 E4 01     JP 0x01e4                ;Cd.
+01AE  F3           DI                       ;s
+01AF  21 FF FF     LD HL,0xffff             ;!..
+01B2  DB E0        IN A,(0x00e0)            ;[`
+01B4  7E           LD A,(HL)                ;~
+01B5  00           NOP                      ;.
+01B6  77           LD (HL),A                ;w
+01B7  18 F9        JR 0x01b2                ;.y
+01B9  11 00 80     LD DE,0x8000             ;...
+01BC  3E 55        LD A,0x55                ;>U
+01BE  77           LD (HL),A                ;w
+01BF  BE           CP (HL)                  ;>
+01C0  20 EC        JR nz,0x01ae             ; l
+01C2  3E AA        LD A,0xaa                ;>*
+01C4  77           LD (HL),A                ;w
+01C5  BE           CP (HL)                  ;>
+01C6  20 E6        JR nz,0x01ae             ; f
+01C8  3E FF        LD A,0xff                ;>.
+01CA  77           LD (HL),A                ;w
+01CB  BE           CP (HL)                  ;>
+01CC  20 E0        JR nz,0x01ae             ; `
+01CE  3E 00        LD A,0                   ;>.
+01D0  77           LD (HL),A                ;w
+01D1  BE           CP (HL)                  ;>
+01D2  20 DA        JR nz,0x01ae             ; Z
+01D4  3E 01        LD A,1                   ;>.
+01D6  77           LD (HL),A                ;w
+01D7  BE           CP (HL)                  ;>
+01D8  20 D4        JR nz,0x01ae             ; T
+01DA  07           RLCA                     ;.
+01DB  30 F9        JR nc,0x01d6             ;0y
+01DD  23           INC HL                   ;#
+01DE  1B           DEC DE                   ;.
+01DF  7A           LD A,D                   ;z
+01E0  B3           OR E                     ;3
+01E1  20 D9        JR nz,0x01bc             ; Y
+01E3  C9           RET                      ;I
+01E4  3E 35        LD A,0x35                ;>5
+01E6  D3 00        OUT (0x0000),A           ;S.
+01E8  3E 00        LD A,0                   ;>.
+01EA  D3 80        OUT (0x0080),A           ;S.
+01EC  3E 27        LD A,0x27                ;>'
+01EE  D3 80        OUT (0x0080),A           ;S.
+01F0  3E FF        LD A,0xff                ;>.
+01F2  D3 80        OUT (0x0080),A           ;S.
+01F4  06 00        LD B,0                   ;..
+01F6  DB 80        IN A,(0x0080)            ;[.
+01F8  FE FD        CP 0xfd                  ;~}
+01FA  CA 07 02     JP z,0x0207              ;J..
+01FD  00           NOP                      ;.
+01FE  00           NOP                      ;.
+01FF  00           NOP                      ;.
+0200  04           INC B                    ;.
+0201  C2 F6 01     JP nz,0x01f6             ;Bv.
+0204  C3 61 02     JP 0x0261                ;Ca.
+0207  06 00        LD B,0                   ;..
+0209  DB 80        IN A,(0x0080)            ;[.
+020B  FE FD        CP 0xfd                  ;~}
+020D  CA 18 02     JP z,0x0218              ;J..
+0210  FE FC        CP 0xfc                  ;~|
+0212  CA 1F 02     JP z,0x021f              ;J..
+0215  C3 61 02     JP 0x0261                ;Ca.
+0218  04           INC B                    ;.
+0219  C2 09 02     JP nz,0x0209             ;B..
+021C  C3 61 02     JP 0x0261                ;Ca.
+021F  3E 36        LD A,0x36                ;>6
+0221  D3 00        OUT (0x0000),A           ;S.
+0223  ED 5E        IM 2                     ;m^
+0225  3E 90        LD A,0x90                ;>.
+0227  ED 47        LD I,A                   ;mG
+0229  21 00 90     LD HL,0x9000             ;!..
+022C  36 AE        LD (HL),0xae             ;6.
+022E  2C           INC L                    ;,
+022F  36 01        LD (HL),1                ;6.
+0231  2C           INC L                    ;,
+0232  C2 2C 02     JP nz,0x022c             ;B,.
+0235  21 68 02     LD HL,0x268              ;!h.
+0238  22 02 90     LD (0x9002),HL           ;"..
+023B  11 00 00     LD DE,0                  ;...
+023E  3E 87        LD A,0x87                ;>.
+0240  D3 81        OUT (0x0081),A           ;S.
+0242  3E 80        LD A,0x80                ;>.
+0244  D3 81        OUT (0x0081),A           ;S.
+0246  FB           EI                       ;{
+0247  21 14 05     LD HL,0x514              ;!..
+024A  2B           DEC HL                   ;+
+024B  7C           LD A,H                   ;|
+024C  B5           OR L                     ;5
+024D  C2 4A 02     JP nz,0x024a             ;BJ.
+0250  F3           DI                       ;s
+0251  3E 07        LD A,7                   ;>.
+0253  D3 81        OUT (0x0081),A           ;S.
+0255  3E 00        LD A,0                   ;>.
+0257  D3 81        OUT (0x0081),A           ;S.
+0259  21 0A 00     LD HL,10                 ;!..
+025C  ED 52        SBC HL,DE                ;mR
+025E  F2 AE 01     JP p,0x01ae              ;r..
+0261  3E 01        LD A,1                   ;>.
+0263  D3 60        OUT (0x0060),A           ;S`
+0265  C3 6C 02     JP 0x026c                ;Cl.
+0268  13           INC DE                   ;.
+0269  FB           EI                       ;{
+026A  ED 4D        RETI                     ;mM
+026C  21 55 AA     LD HL,0xaa55             ;!U*
+026F  22 FE FF     LD (0xfffe),HL           ;"~.
+0272  3E 5A        LD A,0x5a                ;>Z
+0274  D3 00        OUT (0x0000),A           ;S.
+0276  11 A0 00     LD DE,0xa0               ;. .
+0279  21 00 00     LD HL,0                  ;!..
+027C  DB 40        IN A,(0x0040)            ;[@
+027E  17           RLA                      ;.
+027F  38 0D        JR c,0x028e              ;8.
+0281  2B           DEC HL                   ;+
+0282  7C           LD A,H                   ;|
+0283  B5           OR L                     ;5
+0284  20 F6        JR nz,0x027c             ; v
+0286  1B           DEC DE                   ;.
+0287  7A           LD A,D                   ;z
+0288  B3           OR E                     ;3
+0289  20 EE        JR nz,0x0279             ; n
+028B  C3 EF 03     JP 0x03ef                ;Co.
+028E  DB 20        IN A,(0x0020)            ;[ 
+0290  FE 06        CP 6                     ;~.
+0292  30 12        JR nc,0x02a6             ;0.
+0294  6F           LD L,A                   ;o
+0295  26 00        LD H,0                   ;&.
+0297  29           ADD HL,HL                ;)
+0298  11 B0 02     LD DE,0x2b0              ;.0.
+029B  19           ADD HL,DE                ;.
+029C  CD A1 02     CALL 0x02a1              ;M!.
+029F  18 D5        JR 0x0276                ;.U
+02A1  7E           LD A,(HL)                ;~
+02A2  23           INC HL                   ;#
+02A3  66           LD H,(HL)                ;f
+02A4  6F           LD L,A                   ;o
+02A5  E9           JP (HL)                  ;i
+02A6  FE F0        CP 0xf0                  ;~p
+02A8  20 CC        JR nz,0x0276             ; L
+02AA  CD 06 03     CALL 0x0306              ;M..
+02AD  C3 76 02     JP 0x0276                ;Cv.
+02B0  BC           CP H                     ;<
+02B1  02           LD (BC),A                ;.
+02B2  C9           RET                      ;I
+02B3  02           LD (BC),A                ;.
+02B4  DB 02        IN A,(0x0002)            ;[.
+02B6  ED 02                                 ;m.
+02B8  F2 02 FC     JP p,0xfc02              ;r.|
+02BB  02           LD (BC),A                ;.
+02BC  21 02 00     LD HL,2                  ;!..
+02BF  06 08        LD B,8                   ;..
+02C1  4E           LD C,(HL)                ;N
+02C2  CD E5 03     CALL 0x03e5              ;Me.
+02C5  23           INC HL                   ;#
+02C6  10 F9        DJNZ 0x02c1              ;.y
+02C8  C9           RET                      ;I
+02C9  CD C8 03     CALL 0x03c8              ;MH.
+02CC  EB           EX DE,HL                 ;k
+02CD  CD C8 03     CALL 0x03c8              ;MH.
+02D0  7A           LD A,D                   ;z
+02D1  B3           OR E                     ;3
+02D2  C8           RET z                    ;H
+02D3  4E           LD C,(HL)                ;N
+02D4  CD E5 03     CALL 0x03e5              ;Me.
+02D7  23           INC HL                   ;#
+02D8  1B           DEC DE                   ;.
+02D9  18 F5        JR 0x02d0                ;.u
+02DB  CD C8 03     CALL 0x03c8              ;MH.
+02DE  EB           EX DE,HL                 ;k
+02DF  CD C8 03     CALL 0x03c8              ;MH.
+02E2  7A           LD A,D                   ;z
+02E3  B3           OR E                     ;3
+02E4  C8           RET z                    ;H
+02E5  CD DC 03     CALL 0x03dc              ;M\.
+02E8  77           LD (HL),A                ;w
+02E9  23           INC HL                   ;#
+02EA  1B           DEC DE                   ;.
+02EB  18 F5        JR 0x02e2                ;.u
+02ED  CD C8 03     CALL 0x03c8              ;MH.
+02F0  EB           EX DE,HL                 ;k
+02F1  E9           JP (HL)                  ;i
+02F2  CD DC 03     CALL 0x03dc              ;M\.
+02F5  4F           LD C,A                   ;O
+02F6  CD DC 03     CALL 0x03dc              ;M\.
+02F9  ED 79        OUT (C),A                ;my
+02FB  C9           RET                      ;I
+02FC  CD DC 03     CALL 0x03dc              ;M\.
+02FF  4F           LD C,A                   ;O
+0300  ED 48        IN C,(C)                 ;mH
+0302  CD E5 03     CALL 0x03e5              ;Me.
+0305  C9           RET                      ;I
+0306  CD C8 03     CALL 0x03c8              ;MH.
+0309  ED 53 FD FF  LD (0xfffd),DE           ;mS}.
+030D  CD C8 03     CALL 0x03c8              ;MH.
+0310  ED 53 FB FF  LD (0xfffb),DE           ;mS{.
+0314  7B           LD A,E                   ;{
+0315  B2           OR D                     ;2
+0316  CA 75 03     JP z,0x0375              ;Ju.
+0319  2A FD FF     LD HL,(0xfffd)           ;*}.
+031C  ED 4B FB FF  LD BC,(0xfffb)           ;mK{.
+0320  3E 55        LD A,0x55                ;>U
+0322  CD 7B 03     CALL 0x037b              ;M{.
+0325  2A FD FF     LD HL,(0xfffd)           ;*}.
+0328  ED 4B FB FF  LD BC,(0xfffb)           ;mK{.
+032C  3E 55        LD A,0x55                ;>U
+032E  CD 8A 03     CALL 0x038a              ;M..
+0331  D8           RET c                    ;X
+0332  2A FD FF     LD HL,(0xfffd)           ;*}.
+0335  ED 4B FB FF  LD BC,(0xfffb)           ;mK{.
+0339  3E AA        LD A,0xaa                ;>*
+033B  CD 7B 03     CALL 0x037b              ;M{.
+033E  2A FD FF     LD HL,(0xfffd)           ;*}.
+0341  ED 4B FB FF  LD BC,(0xfffb)           ;mK{.
+0345  3E AA        LD A,0xaa                ;>*
+0347  CD 8A 03     CALL 0x038a              ;M..
+034A  D8           RET c                    ;X
+034B  2A FD FF     LD HL,(0xfffd)           ;*}.
+034E  ED 4B FB FF  LD BC,(0xfffb)           ;mK{.
+0352  75           LD (HL),L                ;u
+0353  23           INC HL                   ;#
+0354  0B           DEC BC                   ;.
+0355  78           LD A,B                   ;x
+0356  B1           OR C                     ;1
+0357  20 F9        JR nz,0x0352             ; y
+0359  2A FD FF     LD HL,(0xfffd)           ;*}.
+035C  ED 4B FB FF  LD BC,(0xfffb)           ;mK{.
+0360  7E           LD A,(HL)                ;~
+0361  BD           CP L                     ;=
+0362  20 08        JR nz,0x036c             ; .
+0364  23           INC HL                   ;#
+0365  0B           DEC BC                   ;.
+0366  78           LD A,B                   ;x
+0367  B1           OR C                     ;1
+0368  20 F6        JR nz,0x0360             ; v
+036A  18 09        JR 0x0375                ;..
+036C  57           LD D,A                   ;W
+036D  5D           LD E,L                   ;]
+036E  CD A1 03     CALL 0x03a1              ;M!.
+0371  23           INC HL                   ;#
+0372  30 EC        JR nc,0x0360             ;0l
+0374  D8           RET c                    ;X
+0375  0E 00        LD C,0                   ;..
+0377  CD E5 03     CALL 0x03e5              ;Me.
+037A  C9           RET                      ;I
+037B  5F           LD E,A                   ;_
+037C  78           LD A,B                   ;x
+037D  B1           OR C                     ;1
+037E  C8           RET z                    ;H
+037F  73           LD (HL),E                ;s
+0380  0B           DEC BC                   ;.
+0381  78           LD A,B                   ;x
+0382  B1           OR C                     ;1
+0383  C8           RET z                    ;H
+0384  54           LD D,H                   ;T
+0385  5D           LD E,L                   ;]
+0386  13           INC DE                   ;.
+0387  ED B0        LDIR                     ;m0
+0389  C9           RET                      ;I
+038A  5F           LD E,A                   ;_
+038B  78           LD A,B                   ;x
+038C  B1           OR C                     ;1
+038D  C8           RET z                    ;H
+038E  7E           LD A,(HL)                ;~
+038F  BB           CP E                     ;;
+0390  20 07        JR nz,0x0399             ; .
+0392  23           INC HL                   ;#
+0393  0B           DEC BC                   ;.
+0394  78           LD A,B                   ;x
+0395  B1           OR C                     ;1
+0396  20 F6        JR nz,0x038e             ; v
+0398  C9           RET                      ;I
+0399  57           LD D,A                   ;W
+039A  CD A1 03     CALL 0x03a1              ;M!.
+039D  23           INC HL                   ;#
+039E  30 EE        JR nc,0x038e             ;0n
+03A0  C9           RET                      ;I
+03A1  E5           PUSH HL                  ;e
+03A2  D5           PUSH DE                  ;U
+03A3  C5           PUSH BC                  ;E
+03A4  0E 01        LD C,1                   ;..
+03A6  7E           LD A,(HL)                ;~
+03A7  BB           CP E                     ;;
+03A8  20 02        JR nz,0x03ac             ; .
+03AA  0E 02        LD C,2                   ;..
+03AC  CD E5 03     CALL 0x03e5              ;Me.
+03AF  EB           EX DE,HL                 ;k
+03B0  CD D1 03     CALL 0x03d1              ;MQ.
+03B3  4D           LD C,L                   ;M
+03B4  CD E5 03     CALL 0x03e5              ;Me.
+03B7  4C           LD C,H                   ;L
+03B8  CD E5 03     CALL 0x03e5              ;Me.
+03BB  CD DC 03     CALL 0x03dc              ;M\.
+03BE  FE 00        CP 0                     ;~.
+03C0  37           SCF                      ;7
+03C1  20 01        JR nz,0x03c4             ; .
+03C3  3F           CCF                      ;?
+03C4  C1           POP BC                   ;A
+03C5  D1           POP DE                   ;Q
+03C6  E1           POP HL                   ;a
+03C7  C9           RET                      ;I
+03C8  CD DC 03     CALL 0x03dc              ;M\.
+03CB  5F           LD E,A                   ;_
+03CC  CD DC 03     CALL 0x03dc              ;M\.
+03CF  57           LD D,A                   ;W
+03D0  C9           RET                      ;I
+03D1  C5           PUSH BC                  ;E
+03D2  4B           LD C,E                   ;K
+03D3  CD E5 03     CALL 0x03e5              ;Me.
+03D6  4A           LD C,D                   ;J
+03D7  CD E5 03     CALL 0x03e5              ;Me.
+03DA  C1           POP BC                   ;A
+03DB  C9           RET                      ;I
+03DC  DB 40        IN A,(0x0040)            ;[@
+03DE  17           RLA                      ;.
+03DF  D2 DC 03     JP nc,0x03dc             ;R\.
+03E2  DB 20        IN A,(0x0020)            ;[ 
+03E4  C9           RET                      ;I
+03E5  DB 40        IN A,(0x0040)            ;[@
+03E7  1F           RRA                      ;.
+03E8  DA E5 03     JP c,0x03e5              ;Ze.
+03EB  79           LD A,C                   ;y
+03EC  D3 00        OUT (0x0000),A           ;S.
+03EE  C9           RET                      ;I
+03EF  3E 42        LD A,0x42                ;>B
+03F1  D3 00        OUT (0x0000),A           ;S.
+03F3  31 FF EF     LD SP,0xefff             ;1.o
+03F6  CD 77 04     CALL 0x0477              ;Mw.
+03F9  32 FF FF     LD (0xffff),A            ;2..
+03FC  21 00 00     LD HL,0                  ;!..
+03FF  11 00 80     LD DE,0x8000             ;...
+0402  01 1F 05     LD BC,0x51f              ;...
+0405  ED B0        LDIR                     ;m0
+0407  C3 0A 84     JP 0x840a                ;C..
+040A  3E 00        LD A,0                   ;>.
+040C  D3 60        OUT (0x0060),A           ;S`
+040E  21 00 80     LD HL,0x8000             ;!..
+0411  11 00 00     LD DE,0                  ;...
+0414  01 1F 05     LD BC,0x51f              ;...
+0417  ED B0        LDIR                     ;m0
+0419  C3 1C 04     JP 0x041c                ;C..
+041C  CD 77 04     CALL 0x0477              ;Mw.
+041F  21 FF FF     LD HL,0xffff             ;!..
+0422  BE           CP (HL)                  ;>
+0423  C4 6D 04     CALL nz,0x046d           ;Dm.
+0426  32 21 05     LD (0x0521),A            ;2!.
+0429  31 41 05     LD SP,0x541              ;1A.
+042C  21 20 05     LD HL,0x520              ;! .
+042F  36 55        LD (HL),0x55             ;6U
+0431  2B           DEC HL                   ;+
+0432  36 01        LD (HL),1                ;6.
+0434  08           EX AF,AF'                ;.
+0435  AF           XOR A                    ;/
+0436  08           EX AF,AF'                ;.
+0437  CD 03 05     CALL 0x0503              ;M..
+043A  CD 8E 04     CALL 0x048e              ;M..
+043D  CD 77 04     CALL 0x0477              ;Mw.
+0440  21 21 05     LD HL,0x521              ;!!.
+0443  BE           CP (HL)                  ;>
+0444  C4 6D 04     CALL nz,0x046d           ;Dm.
+0447  21 20 05     LD HL,0x520              ;! .
+044A  46           LD B,(HL)                ;F
+044B  21 00 06     LD HL,0x600              ;!..
+044E  11 00 FA     LD DE,0xfa00             ;..z
+0451  7E           LD A,(HL)                ;~
+0452  B8           CP B                     ;8
+0453  C4 6D 04     CALL nz,0x046d           ;Dm.
+0456  23           INC HL                   ;#
+0457  1B           DEC DE                   ;.
+0458  7A           LD A,D                   ;z
+0459  B3           OR E                     ;3
+045A  20 F5        JR nz,0x0451             ; u
+045C  21 1F 05     LD HL,0x51f              ;!..
+045F  34           INC (HL)                 ;4
+0460  7E           LD A,(HL)                ;~
+0461  E6 02        AND 2                    ;f.
+0463  20 D2        JR nz,0x0437             ; R
+0465  21 20 05     LD HL,0x520              ;! .
+0468  7E           LD A,(HL)                ;~
+0469  2F           CPL                      ;/
+046A  77           LD (HL),A                ;w
+046B  18 CA        JR 0x0437                ;.J
+046D  21 FF FF     LD HL,0xffff             ;!..
+0470  DB E0        IN A,(0x00e0)            ;[`
+0472  7E           LD A,(HL)                ;~
+0473  00           NOP                      ;.
+0474  77           LD (HL),A                ;w
+0475  18 F9        JR 0x0470                ;.y
+0477  21 00 00     LD HL,0                  ;!..
+047A  11 1F 05     LD DE,0x51f              ;...
+047D  06 00        LD B,0                   ;..
+047F  7E           LD A,(HL)                ;~
+0480  77           LD (HL),A                ;w
+0481  80           ADD A,B                  ;.
+0482  47           LD B,A                   ;G
+0483  23           INC HL                   ;#
+0484  1B           DEC DE                   ;.
+0485  7A           LD A,D                   ;z
+0486  B3           OR E                     ;3
+0487  20 F6        JR nz,0x047f             ; v
+0489  78           LD A,B                   ;x
+048A  B7           OR A                     ;7
+048B  C0           RET nz                   ;@
+048C  2F           CPL                      ;/
+048D  C9           RET                      ;I
+048E  21 00 06     LD HL,0x600              ;!..
+0491  11 00 FA     LD DE,0xfa00             ;..z
+0494  3A 20 05     LD A,(0x0520)            ;: .
+0497  47           LD B,A                   ;G
+0498  70           LD (HL),B                ;p
+0499  23           INC HL                   ;#
+049A  1B           DEC DE                   ;.
+049B  7A           LD A,D                   ;z
+049C  B3           OR E                     ;3
+049D  C2 98 04     JP nz,0x0498             ;B..
+04A0  21 00 06     LD HL,0x600              ;!..
+04A3  4C           LD C,H                   ;L
+04A4  3E FA        LD A,0xfa                ;>z
+04A6  F5           PUSH AF                  ;u
+04A7  DB E0        IN A,(0x00e0)            ;[`
+04A9  2E 00        LD L,0                   ;..
+04AB  61           LD H,C                   ;a
+04AC  3A 1F 05     LD A,(0x051f)            ;:..
+04AF  47           LD B,A                   ;G
+04B0  70           LD (HL),B                ;p
+04B1  04           INC B                    ;.
+04B2  2C           INC L                    ;,
+04B3  C2 B0 04     JP nz,0x04b0             ;B0.
+04B6  CD 03 05     CALL 0x0503              ;M..
+04B9  CD F9 04     CALL 0x04f9              ;My.
+04BC  CD 03 05     CALL 0x0503              ;M..
+04BF  CD F9 04     CALL 0x04f9              ;My.
+04C2  21 00 06     LD HL,0x600              ;!..
+04C5  11 00 FA     LD DE,0xfa00             ;..z
+04C8  7C           LD A,H                   ;|
+04C9  B9           CP C                     ;9
+04CA  28 0A        JR z,0x04d6              ;(.
+04CC  3A 20 05     LD A,(0x0520)            ;: .
+04CF  BE           CP (HL)                  ;>
+04D0  C4 6D 04     CALL nz,0x046d           ;Dm.
+04D3  C3 DC 04     JP 0x04dc                ;C\.
+04D6  7E           LD A,(HL)                ;~
+04D7  B8           CP B                     ;8
+04D8  C4 6D 04     CALL nz,0x046d           ;Dm.
+04DB  04           INC B                    ;.
+04DC  23           INC HL                   ;#
+04DD  1B           DEC DE                   ;.
+04DE  7A           LD A,D                   ;z
+04DF  B3           OR E                     ;3
+04E0  C2 C8 04     JP nz,0x04c8             ;BH.
+04E3  CD 03 05     CALL 0x0503              ;M..
+04E6  2E 00        LD L,0                   ;..
+04E8  61           LD H,C                   ;a
+04E9  3A 20 05     LD A,(0x0520)            ;: .
+04EC  77           LD (HL),A                ;w
+04ED  2C           INC L                    ;,
+04EE  C2 EC 04     JP nz,0x04ec             ;Bl.
+04F1  0C           INC C                    ;.
+04F2  F1           POP AF                   ;q
+04F3  3D           DEC A                    ;=
+04F4  F5           PUSH AF                  ;u
+04F5  20 B0        JR nz,0x04a7             ; 0
+04F7  F1           POP AF                   ;q
+04F8  C9           RET                      ;I
+04F9  21 00 0B     LD HL,0xb00              ;!..
+04FC  2B           DEC HL                   ;+
+04FD  7C           LD A,H                   ;|
+04FE  B5           OR L                     ;5
+04FF  C2 FC 04     JP nz,0x04fc             ;B|.
+0502  C9           RET                      ;I
+0503  F5           PUSH AF                  ;u
+0504  C5           PUSH BC                  ;E
+0505  08           EX AF,AF'                ;.
+0506  4F           LD C,A                   ;O
+0507  3C           INC A                    ;<
+0508  08           EX AF,AF'                ;.
+0509  06 80        LD B,0x80                ;..
+050B  79           LD A,C                   ;y
+050C  D3 00        OUT (0x0000),A           ;S.
+050E  3E 01        LD A,1                   ;>.
+0510  D3 60        OUT (0x0060),A           ;S`
+0512  3E 00        LD A,0                   ;>.
+0514  D3 60        OUT (0x0060),A           ;S`
+0516  DB 40        IN A,(0x0040)            ;[@
+0518  DB 20        IN A,(0x0020)            ;[ 
+051A  10 EF        DJNZ 0x050b              ;.o
+051C  C1           POP BC                   ;A
+051D  F1           POP AF                   ;q
+051E  C9           RET                      ;I
+051F  00           NOP                      ;.
+0520  00           NOP                      ;.
+0521  00           NOP                      ;.
+0522  00           NOP                      ;.
+0523  00           NOP                      ;.
+0524  00           NOP                      ;.
+0525  00           NOP                      ;.
+0526  00           NOP                      ;.
+0527  00           NOP                      ;.
+0528  00           NOP                      ;.
+0529  00           NOP                      ;.
+052A  00           NOP                      ;.
+052B  00           NOP                      ;.
+052C  00           NOP                      ;.
+052D  00           NOP                      ;.
+052E  00           NOP                      ;.
+052F  00           NOP                      ;.
+0530  00           NOP                      ;.
+0531  00           NOP                      ;.
+0532  00           NOP                      ;.
+0533  00           NOP                      ;.
+0534  00           NOP                      ;.
+0535  00           NOP                      ;.
+0536  00           NOP                      ;.
+0537  00           NOP                      ;.
+0538  00           NOP                      ;.
+0539  00           NOP                      ;.
+053A  00           NOP                      ;.
+053B  00           NOP                      ;.
+053C  00           NOP                      ;.
+053D  00           NOP                      ;.
+053E  00           NOP                      ;.
+053F  00           NOP                      ;.
+0540  00           NOP                      ;.
+0541  00           NOP                      ;.
+0542  00           NOP                      ;.
+0543  00           NOP                      ;.
+0544  00           NOP                      ;.
+0545  00           NOP                      ;.
+0546  00           NOP                      ;.
+0547  00           NOP                      ;.
+0548  00           NOP                      ;.
+0549  00           NOP                      ;.
+054A  00           NOP                      ;.
+054B  00           NOP                      ;.
+054C  00           NOP                      ;.
+054D  00           NOP                      ;.
+054E  00           NOP                      ;.
+054F  00           NOP                      ;.
+0550  00           NOP                      ;.
+0551  00           NOP                      ;.
+0552  00           NOP                      ;.
+0553  00           NOP                      ;.
+0554  00           NOP                      ;.
+0555  00           NOP                      ;.
+0556  00           NOP                      ;.
+0557  00           NOP                      ;.
+0558  00           NOP                      ;.
+0559  00           NOP                      ;.
+055A  00           NOP                      ;.
+055B  00           NOP                      ;.
+055C  00           NOP                      ;.
+055D  00           NOP                      ;.
+055E  00           NOP                      ;.
+055F  00           NOP                      ;.
+0560  FF           RST 0x38                 ;.
+0561  FF           RST 0x38                 ;.
+0562  FF           RST 0x38                 ;.
+0563  FF           RST 0x38                 ;.
+0564  FF           RST 0x38                 ;.
+0565  FF           RST 0x38                 ;.
+0566  FF           RST 0x38                 ;.
+0567  FF           RST 0x38                 ;.
+0568  FF           RST 0x38                 ;.
+0569  FF           RST 0x38                 ;.
+056A  FF           RST 0x38                 ;.
+056B  FF           RST 0x38                 ;.
+056C  FF           RST 0x38                 ;.
+056D  FF           RST 0x38                 ;.
+056E  FF           RST 0x38                 ;.
+056F  FF           RST 0x38                 ;.
+0570  FF           RST 0x38                 ;.
+0571  FF           RST 0x38                 ;.
+0572  FF           RST 0x38                 ;.
+0573  FF           RST 0x38                 ;.
+0574  FF           RST 0x38                 ;.
+0575  FF           RST 0x38                 ;.
+0576  FF           RST 0x38                 ;.
+0577  FF           RST 0x38                 ;.
+0578  FF           RST 0x38                 ;.
+0579  FF           RST 0x38                 ;.
+057A  FF           RST 0x38                 ;.
+057B  FF           RST 0x38                 ;.
+057C  FF           RST 0x38                 ;.
+057D  FF           RST 0x38                 ;.
+057E  FF           RST 0x38                 ;.
+057F  FF           RST 0x38                 ;.
+0580  FF           RST 0x38                 ;.
+0581  FF           RST 0x38                 ;.
+0582  FF           RST 0x38                 ;.
+0583  FF           RST 0x38                 ;.
+0584  FF           RST 0x38                 ;.
+0585  FF           RST 0x38                 ;.
+0586  FF           RST 0x38                 ;.
+0587  FF           RST 0x38                 ;.
+0588  FF           RST 0x38                 ;.
+0589  FF           RST 0x38                 ;.
+058A  FF           RST 0x38                 ;.
+058B  FF           RST 0x38                 ;.
+058C  FF           RST 0x38                 ;.
+058D  FF           RST 0x38                 ;.
+058E  FF           RST 0x38                 ;.
+058F  FF           RST 0x38                 ;.
+0590  FF           RST 0x38                 ;.
+0591  FF           RST 0x38                 ;.
+0592  FF           RST 0x38                 ;.
+0593  FF           RST 0x38                 ;.
+0594  FF           RST 0x38                 ;.
+0595  FF           RST 0x38                 ;.
+0596  FF           RST 0x38                 ;.
+0597  FF           RST 0x38                 ;.
+0598  FF           RST 0x38                 ;.
+0599  FF           RST 0x38                 ;.
+059A  FF           RST 0x38                 ;.
+059B  FF           RST 0x38                 ;.
+059C  FF           RST 0x38                 ;.
+059D  FF           RST 0x38                 ;.
+059E  FF           RST 0x38                 ;.
+059F  FF           RST 0x38                 ;.
+05A0  FF           RST 0x38                 ;.
+05A1  FF           RST 0x38                 ;.
+05A2  FF           RST 0x38                 ;.
+05A3  FF           RST 0x38                 ;.
+05A4  FF           RST 0x38                 ;.
+05A5  FF           RST 0x38                 ;.
+05A6  FF           RST 0x38                 ;.
+05A7  FF           RST 0x38                 ;.
+05A8  FF           RST 0x38                 ;.
+05A9  FF           RST 0x38                 ;.
+05AA  FF           RST 0x38                 ;.
+05AB  FF           RST 0x38                 ;.
+05AC  FF           RST 0x38                 ;.
+05AD  FF           RST 0x38                 ;.
+05AE  FF           RST 0x38                 ;.
+05AF  FF           RST 0x38                 ;.
+05B0  FF           RST 0x38                 ;.
+05B1  FF           RST 0x38                 ;.
+05B2  FF           RST 0x38                 ;.
+05B3  FF           RST 0x38                 ;.
+05B4  FF           RST 0x38                 ;.
+05B5  FF           RST 0x38                 ;.
+05B6  FF           RST 0x38                 ;.
+05B7  FF           RST 0x38                 ;.
+05B8  FF           RST 0x38                 ;.
+05B9  FF           RST 0x38                 ;.
+05BA  FF           RST 0x38                 ;.
+05BB  FF           RST 0x38                 ;.
+05BC  FF           RST 0x38                 ;.
+05BD  FF           RST 0x38                 ;.
+05BE  FF           RST 0x38                 ;.
+05BF  FF           RST 0x38                 ;.
+05C0  FF           RST 0x38                 ;.
+05C1  FF           RST 0x38                 ;.
+05C2  FF           RST 0x38                 ;.
+05C3  FF           RST 0x38                 ;.
+05C4  FF           RST 0x38                 ;.
+05C5  FF           RST 0x38                 ;.
+05C6  FF           RST 0x38                 ;.
+05C7  FF           RST 0x38                 ;.
+05C8  FF           RST 0x38                 ;.
+05C9  FF           RST 0x38                 ;.
+05CA  FF           RST 0x38                 ;.
+05CB  FF           RST 0x38                 ;.
+05CC  FF           RST 0x38                 ;.
+05CD  FF           RST 0x38                 ;.
+05CE  FF           RST 0x38                 ;.
+05CF  FF           RST 0x38                 ;.
+05D0  FF           RST 0x38                 ;.
+05D1  FF           RST 0x38                 ;.
+05D2  FF           RST 0x38                 ;.
+05D3  FF           RST 0x38                 ;.
+05D4  FF           RST 0x38                 ;.
+05D5  FF           RST 0x38                 ;.
+05D6  FF           RST 0x38                 ;.
+05D7  FF           RST 0x38                 ;.
+05D8  FF           RST 0x38                 ;.
+05D9  FF           RST 0x38                 ;.
+05DA  FF           RST 0x38                 ;.
+05DB  FF           RST 0x38                 ;.
+05DC  FF           RST 0x38                 ;.
+05DD  FF           RST 0x38                 ;.
+05DE  FF           RST 0x38                 ;.
+05DF  FF           RST 0x38                 ;.
+05E0  FF           RST 0x38                 ;.
+05E1  FF           RST 0x38                 ;.
+05E2  FF           RST 0x38                 ;.
+05E3  FF           RST 0x38                 ;.
+05E4  FF           RST 0x38                 ;.
+05E5  FF           RST 0x38                 ;.
+05E6  FF           RST 0x38                 ;.
+05E7  FF           RST 0x38                 ;.
+05E8  FF           RST 0x38                 ;.
+05E9  FF           RST 0x38                 ;.
+05EA  FF           RST 0x38                 ;.
+05EB  FF           RST 0x38                 ;.
+05EC  FF           RST 0x38                 ;.
+05ED  FF           RST 0x38                 ;.
+05EE  FF           RST 0x38                 ;.
+05EF  FF           RST 0x38                 ;.
+05F0  FF           RST 0x38                 ;.
+05F1  FF           RST 0x38                 ;.
+05F2  FF           RST 0x38                 ;.
+05F3  FF           RST 0x38                 ;.
+05F4  FF           RST 0x38                 ;.
+05F5  FF           RST 0x38                 ;.
+05F6  FF           RST 0x38                 ;.
+05F7  FF           RST 0x38                 ;.
+05F8  FF           RST 0x38                 ;.
+05F9  FF           RST 0x38                 ;.
+05FA  FF           RST 0x38                 ;.
+05FB  FF           RST 0x38                 ;.
+05FC  FF           RST 0x38                 ;.
+05FD  FF           RST 0x38                 ;.
+05FE  FF           RST 0x38                 ;.
+05FF  FF           RST 0x38                 ;.
+0600  FF           RST 0x38                 ;.
+0601  FF           RST 0x38                 ;.
+0602  FF           RST 0x38                 ;.
+0603  FF           RST 0x38                 ;.
+0604  FF           RST 0x38                 ;.
+0605  FF           RST 0x38                 ;.
+0606  FF           RST 0x38                 ;.
+0607  FF           RST 0x38                 ;.
+0608  FF           RST 0x38                 ;.
+0609  FF           RST 0x38                 ;.
+060A  FF           RST 0x38                 ;.
+060B  FF           RST 0x38                 ;.
+060C  FF           RST 0x38                 ;.
+060D  FF           RST 0x38                 ;.
+060E  FF           RST 0x38                 ;.
+060F  FF           RST 0x38                 ;.
+0610  FF           RST 0x38                 ;.
+0611  FF           RST 0x38                 ;.
+0612  FF           RST 0x38                 ;.
+0613  FF           RST 0x38                 ;.
+0614  FF           RST 0x38                 ;.
+0615  FF           RST 0x38                 ;.
+0616  FF           RST 0x38                 ;.
+0617  FF           RST 0x38                 ;.
+0618  FF           RST 0x38                 ;.
+0619  FF           RST 0x38                 ;.
+061A  FF           RST 0x38                 ;.
+061B  FF           RST 0x38                 ;.
+061C  FF           RST 0x38                 ;.
+061D  FF           RST 0x38                 ;.
+061E  FF           RST 0x38                 ;.
+061F  FF           RST 0x38                 ;.
+0620  FF           RST 0x38                 ;.
+0621  FF           RST 0x38                 ;.
+0622  FF           RST 0x38                 ;.
+0623  FF           RST 0x38                 ;.
+0624  FF           RST 0x38                 ;.
+0625  FF           RST 0x38                 ;.
+0626  FF           RST 0x38                 ;.
+0627  FF           RST 0x38                 ;.
+0628  FF           RST 0x38                 ;.
+0629  FF           RST 0x38                 ;.
+062A  FF           RST 0x38                 ;.
+062B  FF           RST 0x38                 ;.
+062C  FF           RST 0x38                 ;.
+062D  FF           RST 0x38                 ;.
+062E  FF           RST 0x38                 ;.
+062F  FF           RST 0x38                 ;.
+0630  FF           RST 0x38                 ;.
+0631  FF           RST 0x38                 ;.
+0632  FF           RST 0x38                 ;.
+0633  FF           RST 0x38                 ;.
+0634  FF           RST 0x38                 ;.
+0635  FF           RST 0x38                 ;.
+0636  FF           RST 0x38                 ;.
+0637  FF           RST 0x38                 ;.
+0638  FF           RST 0x38                 ;.
+0639  FF           RST 0x38                 ;.
+063A  FF           RST 0x38                 ;.
+063B  FF           RST 0x38                 ;.
+063C  FF           RST 0x38                 ;.
+063D  FF           RST 0x38                 ;.
+063E  FF           RST 0x38                 ;.
+063F  FF           RST 0x38                 ;.
+0640  FF           RST 0x38                 ;.
+0641  FF           RST 0x38                 ;.
+0642  FF           RST 0x38                 ;.
+0643  FF           RST 0x38                 ;.
+0644  FF           RST 0x38                 ;.
+0645  FF           RST 0x38                 ;.
+0646  FF           RST 0x38                 ;.
+0647  FF           RST 0x38                 ;.
+0648  FF           RST 0x38                 ;.
+0649  FF           RST 0x38                 ;.
+064A  FF           RST 0x38                 ;.
+064B  FF           RST 0x38                 ;.
+064C  FF           RST 0x38                 ;.
+064D  FF           RST 0x38                 ;.
+064E  FF           RST 0x38                 ;.
+064F  FF           RST 0x38                 ;.
+0650  FF           RST 0x38                 ;.
+0651  FF           RST 0x38                 ;.
+0652  FF           RST 0x38                 ;.
+0653  FF           RST 0x38                 ;.
+0654  FF           RST 0x38                 ;.
+0655  FF           RST 0x38                 ;.
+0656  FF           RST 0x38                 ;.
+0657  FF           RST 0x38                 ;.
+0658  FF           RST 0x38                 ;.
+0659  FF           RST 0x38                 ;.
+065A  FF           RST 0x38                 ;.
+065B  FF           RST 0x38                 ;.
+065C  FF           RST 0x38                 ;.
+065D  FF           RST 0x38                 ;.
+065E  FF           RST 0x38                 ;.
+065F  FF           RST 0x38                 ;.
+0660  FF           RST 0x38                 ;.
+0661  FF           RST 0x38                 ;.
+0662  FF           RST 0x38                 ;.
+0663  FF           RST 0x38                 ;.
+0664  FF           RST 0x38                 ;.
+0665  FF           RST 0x38                 ;.
+0666  FF           RST 0x38                 ;.
+0667  FF           RST 0x38                 ;.
+0668  FF           RST 0x38                 ;.
+0669  FF           RST 0x38                 ;.
+066A  FF           RST 0x38                 ;.
+066B  FF           RST 0x38                 ;.
+066C  FF           RST 0x38                 ;.
+066D  FF           RST 0x38                 ;.
+066E  FF           RST 0x38                 ;.
+066F  FF           RST 0x38                 ;.
+0670  FF           RST 0x38                 ;.
+0671  FF           RST 0x38                 ;.
+0672  FF           RST 0x38                 ;.
+0673  FF           RST 0x38                 ;.
+0674  FF           RST 0x38                 ;.
+0675  FF           RST 0x38                 ;.
+0676  FF           RST 0x38                 ;.
+0677  FF           RST 0x38                 ;.
+0678  FF           RST 0x38                 ;.
+0679  FF           RST 0x38                 ;.
+067A  FF           RST 0x38                 ;.
+067B  FF           RST 0x38                 ;.
+067C  FF           RST 0x38                 ;.
+067D  FF           RST 0x38                 ;.
+067E  FF           RST 0x38                 ;.
+067F  FF           RST 0x38                 ;.
+0680  FF           RST 0x38                 ;.
+0681  FF           RST 0x38                 ;.
+0682  FF           RST 0x38                 ;.
+0683  FF           RST 0x38                 ;.
+0684  FF           RST 0x38                 ;.
+0685  FF           RST 0x38                 ;.
+0686  FF           RST 0x38                 ;.
+0687  FF           RST 0x38                 ;.
+0688  FF           RST 0x38                 ;.
+0689  FF           RST 0x38                 ;.
+068A  FF           RST 0x38                 ;.
+068B  FF           RST 0x38                 ;.
+068C  FF           RST 0x38                 ;.
+068D  FF           RST 0x38                 ;.
+068E  FF           RST 0x38                 ;.
+068F  FF           RST 0x38                 ;.
+0690  FF           RST 0x38                 ;.
+0691  FF           RST 0x38                 ;.
+0692  FF           RST 0x38                 ;.
+0693  FF           RST 0x38                 ;.
+0694  FF           RST 0x38                 ;.
+0695  FF           RST 0x38                 ;.
+0696  FF           RST 0x38                 ;.
+0697  FF           RST 0x38                 ;.
+0698  FF           RST 0x38                 ;.
+0699  FF           RST 0x38                 ;.
+069A  FF           RST 0x38                 ;.
+069B  FF           RST 0x38                 ;.
+069C  FF           RST 0x38                 ;.
+069D  FF           RST 0x38                 ;.
+069E  FF           RST 0x38                 ;.
+069F  FF           RST 0x38                 ;.
+06A0  FF           RST 0x38                 ;.
+06A1  FF           RST 0x38                 ;.
+06A2  FF           RST 0x38                 ;.
+06A3  FF           RST 0x38                 ;.
+06A4  FF           RST 0x38                 ;.
+06A5  FF           RST 0x38                 ;.
+06A6  FF           RST 0x38                 ;.
+06A7  FF           RST 0x38                 ;.
+06A8  FF           RST 0x38                 ;.
+06A9  FF           RST 0x38                 ;.
+06AA  FF           RST 0x38                 ;.
+06AB  FF           RST 0x38                 ;.
+06AC  FF           RST 0x38                 ;.
+06AD  FF           RST 0x38                 ;.
+06AE  FF           RST 0x38                 ;.
+06AF  FF           RST 0x38                 ;.
+06B0  FF           RST 0x38                 ;.
+06B1  FF           RST 0x38                 ;.
+06B2  FF           RST 0x38                 ;.
+06B3  FF           RST 0x38                 ;.
+06B4  FF           RST 0x38                 ;.
+06B5  FF           RST 0x38                 ;.
+06B6  FF           RST 0x38                 ;.
+06B7  FF           RST 0x38                 ;.
+06B8  FF           RST 0x38                 ;.
+06B9  FF           RST 0x38                 ;.
+06BA  FF           RST 0x38                 ;.
+06BB  FF           RST 0x38                 ;.
+06BC  FF           RST 0x38                 ;.
+06BD  FF           RST 0x38                 ;.
+06BE  FF           RST 0x38                 ;.
+06BF  FF           RST 0x38                 ;.
+06C0  FF           RST 0x38                 ;.
+06C1  FF           RST 0x38                 ;.
+06C2  FF           RST 0x38                 ;.
+06C3  FF           RST 0x38                 ;.
+06C4  FF           RST 0x38                 ;.
+06C5  FF           RST 0x38                 ;.
+06C6  FF           RST 0x38                 ;.
+06C7  FF           RST 0x38                 ;.
+06C8  FF           RST 0x38                 ;.
+06C9  FF           RST 0x38                 ;.
+06CA  FF           RST 0x38                 ;.
+06CB  FF           RST 0x38                 ;.
+06CC  FF           RST 0x38                 ;.
+06CD  FF           RST 0x38                 ;.
+06CE  FF           RST 0x38                 ;.
+06CF  FF           RST 0x38                 ;.
+06D0  FF           RST 0x38                 ;.
+06D1  FF           RST 0x38                 ;.
+06D2  FF           RST 0x38                 ;.
+06D3  FF           RST 0x38                 ;.
+06D4  FF           RST 0x38                 ;.
+06D5  FF           RST 0x38                 ;.
+06D6  FF           RST 0x38                 ;.
+06D7  FF           RST 0x38                 ;.
+06D8  FF           RST 0x38                 ;.
+06D9  FF           RST 0x38                 ;.
+06DA  FF           RST 0x38                 ;.
+06DB  FF           RST 0x38                 ;.
+06DC  FF           RST 0x38                 ;.
+06DD  FF           RST 0x38                 ;.
+06DE  FF           RST 0x38                 ;.
+06DF  FF           RST 0x38                 ;.
+06E0  FF           RST 0x38                 ;.
+06E1  FF           RST 0x38                 ;.
+06E2  FF           RST 0x38                 ;.
+06E3  FF           RST 0x38                 ;.
+06E4  FF           RST 0x38                 ;.
+06E5  FF           RST 0x38                 ;.
+06E6  FF           RST 0x38                 ;.
+06E7  FF           RST 0x38                 ;.
+06E8  FF           RST 0x38                 ;.
+06E9  FF           RST 0x38                 ;.
+06EA  FF           RST 0x38                 ;.
+06EB  FF           RST 0x38                 ;.
+06EC  FF           RST 0x38                 ;.
+06ED  FF           RST 0x38                 ;.
+06EE  FF           RST 0x38                 ;.
+06EF  FF           RST 0x38                 ;.
+06F0  FF           RST 0x38                 ;.
+06F1  FF           RST 0x38                 ;.
+06F2  FF           RST 0x38                 ;.
+06F3  FF           RST 0x38                 ;.
+06F4  FF           RST 0x38                 ;.
+06F5  FF           RST 0x38                 ;.
+06F6  FF           RST 0x38                 ;.
+06F7  FF           RST 0x38                 ;.
+06F8  FF           RST 0x38                 ;.
+06F9  FF           RST 0x38                 ;.
+06FA  FF           RST 0x38                 ;.
+06FB  FF           RST 0x38                 ;.
+06FC  FF           RST 0x38                 ;.
+06FD  FF           RST 0x38                 ;.
+06FE  FF           RST 0x38                 ;.
+06FF  FF           RST 0x38                 ;.
+0700  FF           RST 0x38                 ;.
+0701  FF           RST 0x38                 ;.
+0702  FF           RST 0x38                 ;.
+0703  FF           RST 0x38                 ;.
+0704  FF           RST 0x38                 ;.
+0705  FF           RST 0x38                 ;.
+0706  FF           RST 0x38                 ;.
+0707  FF           RST 0x38                 ;.
+0708  FF           RST 0x38                 ;.
+0709  FF           RST 0x38                 ;.
+070A  FF           RST 0x38                 ;.
+070B  FF           RST 0x38                 ;.
+070C  FF           RST 0x38                 ;.
+070D  FF           RST 0x38                 ;.
+070E  FF           RST 0x38                 ;.
+070F  FF           RST 0x38                 ;.
+0710  FF           RST 0x38                 ;.
+0711  FF           RST 0x38                 ;.
+0712  FF           RST 0x38                 ;.
+0713  FF           RST 0x38                 ;.
+0714  FF           RST 0x38                 ;.
+0715  FF           RST 0x38                 ;.
+0716  FF           RST 0x38                 ;.
+0717  FF           RST 0x38                 ;.
+0718  FF           RST 0x38                 ;.
+0719  FF           RST 0x38                 ;.
+071A  FF           RST 0x38                 ;.
+071B  FF           RST 0x38                 ;.
+071C  FF           RST 0x38                 ;.
+071D  FF           RST 0x38                 ;.
+071E  FF           RST 0x38                 ;.
+071F  FF           RST 0x38                 ;.
+0720  FF           RST 0x38                 ;.
+0721  FF           RST 0x38                 ;.
+0722  FF           RST 0x38                 ;.
+0723  FF           RST 0x38                 ;.
+0724  FF           RST 0x38                 ;.
+0725  FF           RST 0x38                 ;.
+0726  FF           RST 0x38                 ;.
+0727  FF           RST 0x38                 ;.
+0728  FF           RST 0x38                 ;.
+0729  FF           RST 0x38                 ;.
+072A  FF           RST 0x38                 ;.
+072B  FF           RST 0x38                 ;.
+072C  FF           RST 0x38                 ;.
+072D  FF           RST 0x38                 ;.
+072E  FF           RST 0x38                 ;.
+072F  FF           RST 0x38                 ;.
+0730  FF           RST 0x38                 ;.
+0731  FF           RST 0x38                 ;.
+0732  FF           RST 0x38                 ;.
+0733  FF           RST 0x38                 ;.
+0734  FF           RST 0x38                 ;.
+0735  FF           RST 0x38                 ;.
+0736  FF           RST 0x38                 ;.
+0737  FF           RST 0x38                 ;.
+0738  FF           RST 0x38                 ;.
+0739  FF           RST 0x38                 ;.
+073A  FF           RST 0x38                 ;.
+073B  FF           RST 0x38                 ;.
+073C  FF           RST 0x38                 ;.
+073D  FF           RST 0x38                 ;.
+073E  FF           RST 0x38                 ;.
+073F  FF           RST 0x38                 ;.
+0740  FF           RST 0x38                 ;.
+0741  FF           RST 0x38                 ;.
+0742  FF           RST 0x38                 ;.
+0743  FF           RST 0x38                 ;.
+0744  FF           RST 0x38                 ;.
+0745  FF           RST 0x38                 ;.
+0746  FF           RST 0x38                 ;.
+0747  FF           RST 0x38                 ;.
+0748  FF           RST 0x38                 ;.
+0749  FF           RST 0x38                 ;.
+074A  FF           RST 0x38                 ;.
+074B  FF           RST 0x38                 ;.
+074C  FF           RST 0x38                 ;.
+074D  FF           RST 0x38                 ;.
+074E  FF           RST 0x38                 ;.
+074F  FF           RST 0x38                 ;.
+0750  FF           RST 0x38                 ;.
+0751  FF           RST 0x38                 ;.
+0752  FF           RST 0x38                 ;.
+0753  FF           RST 0x38                 ;.
+0754  FF           RST 0x38                 ;.
+0755  FF           RST 0x38                 ;.
+0756  FF           RST 0x38                 ;.
+0757  FF           RST 0x38                 ;.
+0758  FF           RST 0x38                 ;.
+0759  FF           RST 0x38                 ;.
+075A  FF           RST 0x38                 ;.
+075B  FF           RST 0x38                 ;.
+075C  FF           RST 0x38                 ;.
+075D  FF           RST 0x38                 ;.
+075E  FF           RST 0x38                 ;.
+075F  FF           RST 0x38                 ;.
+0760  FF           RST 0x38                 ;.
+0761  FF           RST 0x38                 ;.
+0762  FF           RST 0x38                 ;.
+0763  FF           RST 0x38                 ;.
+0764  FF           RST 0x38                 ;.
+0765  FF           RST 0x38                 ;.
+0766  FF           RST 0x38                 ;.
+0767  FF           RST 0x38                 ;.
+0768  FF           RST 0x38                 ;.
+0769  FF           RST 0x38                 ;.
+076A  FF           RST 0x38                 ;.
+076B  FF           RST 0x38                 ;.
+076C  FF           RST 0x38                 ;.
+076D  FF           RST 0x38                 ;.
+076E  FF           RST 0x38                 ;.
+076F  FF           RST 0x38                 ;.
+0770  FF           RST 0x38                 ;.
+0771  FF           RST 0x38                 ;.
+0772  FF           RST 0x38                 ;.
+0773  FF           RST 0x38                 ;.
+0774  FF           RST 0x38                 ;.
+0775  FF           RST 0x38                 ;.
+0776  FF           RST 0x38                 ;.
+0777  FF           RST 0x38                 ;.
+0778  FF           RST 0x38                 ;.
+0779  FF           RST 0x38                 ;.
+077A  FF           RST 0x38                 ;.
+077B  FF           RST 0x38                 ;.
+077C  FF           RST 0x38                 ;.
+077D  FF           RST 0x38                 ;.
+077E  FF           RST 0x38                 ;.
+077F  FF           RST 0x38                 ;.
+0780  FF           RST 0x38                 ;.
+0781  FF           RST 0x38                 ;.
+0782  FF           RST 0x38                 ;.
+0783  FF           RST 0x38                 ;.
+0784  FF           RST 0x38                 ;.
+0785  FF           RST 0x38                 ;.
+0786  FF           RST 0x38                 ;.
+0787  FF           RST 0x38                 ;.
+0788  FF           RST 0x38                 ;.
+0789  FF           RST 0x38                 ;.
+078A  FF           RST 0x38                 ;.
+078B  FF           RST 0x38                 ;.
+078C  FF           RST 0x38                 ;.
+078D  FF           RST 0x38                 ;.
+078E  FF           RST 0x38                 ;.
+078F  FF           RST 0x38                 ;.
+0790  FF           RST 0x38                 ;.
+0791  FF           RST 0x38                 ;.
+0792  FF           RST 0x38                 ;.
+0793  FF           RST 0x38                 ;.
+0794  FF           RST 0x38                 ;.
+0795  FF           RST 0x38                 ;.
+0796  FF           RST 0x38                 ;.
+0797  FF           RST 0x38                 ;.
+0798  FF           RST 0x38                 ;.
+0799  FF           RST 0x38                 ;.
+079A  FF           RST 0x38                 ;.
+079B  FF           RST 0x38                 ;.
+079C  FF           RST 0x38                 ;.
+079D  FF           RST 0x38                 ;.
+079E  FF           RST 0x38                 ;.
+079F  FF           RST 0x38                 ;.
+07A0  FF           RST 0x38                 ;.
+07A1  FF           RST 0x38                 ;.
+07A2  FF           RST 0x38                 ;.
+07A3  FF           RST 0x38                 ;.
+07A4  FF           RST 0x38                 ;.
+07A5  FF           RST 0x38                 ;.
+07A6  FF           RST 0x38                 ;.
+07A7  FF           RST 0x38                 ;.
+07A8  FF           RST 0x38                 ;.
+07A9  FF           RST 0x38                 ;.
+07AA  FF           RST 0x38                 ;.
+07AB  FF           RST 0x38                 ;.
+07AC  FF           RST 0x38                 ;.
+07AD  FF           RST 0x38                 ;.
+07AE  FF           RST 0x38                 ;.
+07AF  FF           RST 0x38                 ;.
+07B0  FF           RST 0x38                 ;.
+07B1  FF           RST 0x38                 ;.
+07B2  FF           RST 0x38                 ;.
+07B3  FF           RST 0x38                 ;.
+07B4  FF           RST 0x38                 ;.
+07B5  FF           RST 0x38                 ;.
+07B6  FF           RST 0x38                 ;.
+07B7  FF           RST 0x38                 ;.
+07B8  FF           RST 0x38                 ;.
+07B9  FF           RST 0x38                 ;.
+07BA  FF           RST 0x38                 ;.
+07BB  FF           RST 0x38                 ;.
+07BC  FF           RST 0x38                 ;.
+07BD  FF           RST 0x38                 ;.
+07BE  FF           RST 0x38                 ;.
+07BF  FF           RST 0x38                 ;.
+07C0  FF           RST 0x38                 ;.
+07C1  FF           RST 0x38                 ;.
+07C2  FF           RST 0x38                 ;.
+07C3  FF           RST 0x38                 ;.
+07C4  FF           RST 0x38                 ;.
+07C5  FF           RST 0x38                 ;.
+07C6  FF           RST 0x38                 ;.
+07C7  FF           RST 0x38                 ;.
+07C8  FF           RST 0x38                 ;.
+07C9  FF           RST 0x38                 ;.
+07CA  FF           RST 0x38                 ;.
+07CB  FF           RST 0x38                 ;.
+07CC  FF           RST 0x38                 ;.
+07CD  FF           RST 0x38                 ;.
+07CE  FF           RST 0x38                 ;.
+07CF  FF           RST 0x38                 ;.
+07D0  FF           RST 0x38                 ;.
+07D1  FF           RST 0x38                 ;.
+07D2  FF           RST 0x38                 ;.
+07D3  FF           RST 0x38                 ;.
+07D4  FF           RST 0x38                 ;.
+07D5  FF           RST 0x38                 ;.
+07D6  FF           RST 0x38                 ;.
+07D7  FF           RST 0x38                 ;.
+07D8  FF           RST 0x38                 ;.
+07D9  FF           RST 0x38                 ;.
+07DA  FF           RST 0x38                 ;.
+07DB  FF           RST 0x38                 ;.
+07DC  FF           RST 0x38                 ;.
+07DD  FF           RST 0x38                 ;.
+07DE  FF           RST 0x38                 ;.
+07DF  FF           RST 0x38                 ;.
+07E0  FF           RST 0x38                 ;.
+07E1  FF           RST 0x38                 ;.
+07E2  FF           RST 0x38                 ;.
+07E3  FF           RST 0x38                 ;.
+07E4  FF           RST 0x38                 ;.
+07E5  FF           RST 0x38                 ;.
+07E6  FF           RST 0x38                 ;.
+07E7  FF           RST 0x38                 ;.
+07E8  FF           RST 0x38                 ;.
+07E9  FF           RST 0x38                 ;.
+07EA  FF           RST 0x38                 ;.
+07EB  FF           RST 0x38                 ;.
+07EC  FF           RST 0x38                 ;.
+07ED  FF           RST 0x38                 ;.
+07EE  FF           RST 0x38                 ;.
+07EF  FF           RST 0x38                 ;.
+07F0  FF           RST 0x38                 ;.
+07F1  FF           RST 0x38                 ;.
+07F2  FF           RST 0x38                 ;.
+07F3  FF           RST 0x38                 ;.
+07F4  FF           RST 0x38                 ;.
+07F5  FF           RST 0x38                 ;.
+07F6  FF           RST 0x38                 ;.
+07F7  FF           RST 0x38                 ;.
+07F8  FF           RST 0x38                 ;.
+07F9  FF           RST 0x38                 ;.
+07FA  FF           RST 0x38                 ;.
+07FB  FF           RST 0x38                 ;.
+07FC  FF           RST 0x38                 ;.
+07FD  FF           RST 0x38                 ;.
+07FE  FF           RST 0x38                 ;.
+07FF  E6 FF        AND 0xff                 ;f.

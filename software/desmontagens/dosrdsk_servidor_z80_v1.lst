@@ -1,0 +1,208 @@
+; Servidor Z80 do DOSRDSK (StarCard). Offsets do ARQUIVO; o codigo e copiado de FD80h para 0000h de cada banco (ver LDIR em 0A59).
+0A00  06 0B        LD B,11                  ;..
+0A02  FA 01 06     JP m,0x0601              ;z..
+0A05  FD 3E 00     LD A,0                   ;}>.
+0A08  D3 60        OUT (0x0060),A           ;S`
+0A0A  06 08        LD B,8                   ;..
+0A0C  3E 00        LD A,0                   ;>.
+0A0E  21 00 00     LD HL,0                  ;!..
+0A11  4F           LD C,A                   ;O
+0A12  D3 C0        OUT (0x00c0),A           ;S@
+0A14  36 FF        LD (HL),0xff             ;6.
+0A16  79           LD A,C                   ;y
+0A17  C6 02        ADD A,2                  ;F.
+0A19  10 F6        DJNZ 0x0a11              ;.v
+0A1B  06 08        LD B,8                   ;..
+0A1D  3E 00        LD A,0                   ;>.
+0A1F  1E 00        LD E,0                   ;..
+0A21  4F           LD C,A                   ;O
+0A22  D3 C0        OUT (0x00c0),A           ;S@
+0A24  7E           LD A,(HL)                ;~
+0A25  FE FF        CP 0xff                  ;~.
+0A27  20 0B        JR nz,0x0a34             ; .
+0A29  73           LD (HL),E                ;s
+0A2A  7E           LD A,(HL)                ;~
+0A2B  BB           CP E                     ;;
+0A2C  20 06        JR nz,0x0a34             ; .
+0A2E  1C           INC E                    ;.
+0A2F  79           LD A,C                   ;y
+0A30  C6 02        ADD A,2                  ;F.
+0A32  10 ED        DJNZ 0x0a21              ;.m
+0A34  43           LD B,E                   ;C
+0A35  7B           LD A,E                   ;{
+0A36  21 00 00     LD HL,0                  ;!..
+0A39  11 FF 00     LD DE,0xff               ;...
+0A3C  19           ADD HL,DE                ;.
+0A3D  10 FD        DJNZ 0x0a3c              ;.}
+0A3F  47           LD B,A                   ;G
+0A40  3E 00        LD A,0                   ;>.
+0A42  D3 C0        OUT (0x00c0),A           ;S@
+0A44  31 00 00     LD SP,0                  ;1..
+0A47  E5           PUSH HL                  ;e
+0A48  78           LD A,B                   ;x
+0A49  F5           PUSH AF                  ;u
+0A4A  3E 00        LD A,0                   ;>.
+0A4C  4F           LD C,A                   ;O
+0A4D  D3 C0        OUT (0x00c0),A           ;S@
+0A4F  D9           EXX                      ;Y
+0A50  21 80 FD     LD HL,0xfd80             ;!.}
+0A53  11 00 00     LD DE,0                  ;...
+0A56  01 EA 00     LD BC,0xea               ;.j.
+0A59  ED B0        LDIR                     ;m0
+0A5B  D9           EXX                      ;Y
+0A5C  79           LD A,C                   ;y
+0A5D  C6 02        ADD A,2                  ;F.
+0A5F  10 EB        DJNZ 0x0a4c              ;.k
+0A61  3E 00        LD A,0                   ;>.
+0A63  D3 C0        OUT (0x00c0),A           ;S@
+0A65  F1           POP AF                   ;q
+0A66  3D           DEC A                    ;=
+0A67  32 E9 00     LD (0x00e9),A            ;2i.
+0A6A  D1           POP DE                   ;Q
+0A6B  31 00 01     LD SP,0x100              ;1..
+0A6E  C3 00 00     JP 0x0000                ;C..
+0A71  33           INC SP                   ;3
+0A72  07           RLCA                     ;.
+0A73  CD 55 07     CALL 0x0755              ;MU.
+0A76  CD B4 06     CALL 0x06b4              ;M4.
+0A79  0E 2C        LD C,0x2c                ;.,
+0A7B  CD 15 00     CALL 0x0015              ;M..
+0A7E  7A           LD A,D                   ;z
+0A7F  E6 CD        AND 0xcd                 ;fM
+0A81  76           HALT                     ;v
+0A82  00           NOP                      ;.
+0A83  3E 40        LD A,0x40                ;>@
+0A85  D3 C0        OUT (0x00c0),A           ;S@
+0A87  CD 81 00     CALL 0x0081              ;M..
+0A8A  47           LD B,A                   ;G
+0A8B  CD 6D 00     CALL 0x006d              ;Mm.
+0A8E  EB           EX DE,HL                 ;k
+0A8F  11 FF 00     LD DE,0xff               ;...
+0A92  0E FF        LD C,0xff                ;..
+0A94  0C           INC C                    ;.
+0A95  B7           OR A                     ;7
+0A96  ED 52        SBC HL,DE                ;mR
+0A98  D2 14 00     JP nc,0x0014             ;R..
+0A9B  19           ADD HL,DE                ;.
+0A9C  3A E9 00     LD A,(0x00e9)            ;:i.
+0A9F  B9           CP C                     ;9
+0AA0  D2 49 00     JP nc,0x0049             ;RI.
+0AA3  78           LD A,B                   ;x
+0AA4  B7           OR A                     ;7
+0AA5  28 0E        JR z,0x0ab5              ;(.
+0AA7  11 00 01     LD DE,0x100              ;...
+0AAA  CD 81 00     CALL 0x0081              ;M..
+0AAD  1B           DEC DE                   ;.
+0AAE  7A           LD A,D                   ;z
+0AAF  B3           OR E                     ;3
+0AB0  C2 2A 00     JP nz,0x002a             ;B*.
+0AB3  18 0D        JR 0x0ac2                ;..
+0AB5  11 00 01     LD DE,0x100              ;...
+0AB8  0E 00        LD C,0                   ;..
+0ABA  CD 8A 00     CALL 0x008a              ;M..
+0ABD  1B           DEC DE                   ;.
+0ABE  7A           LD A,D                   ;z
+0ABF  B3           OR E                     ;3
+0AC0  20 F6        JR nz,0x0ab8             ; v
+0AC2  0E 01        LD C,1                   ;..
+0AC4  CD 8A 00     CALL 0x008a              ;M..
+0AC7  18 BA        JR 0x0a83                ;.:
+0AC9  79           LD A,C                   ;y
+0ACA  B7           OR A                     ;7
+0ACB  17           RLA                      ;.
+0ACC  F6 40        OR 0x40                  ;v@
+0ACE  D3 C0        OUT (0x00c0),A           ;S@
+0AD0  65           LD H,L                   ;e
+0AD1  2E 00        LD L,0                   ;..
+0AD3  11 00 01     LD DE,0x100              ;...
+0AD6  19           ADD HL,DE                ;.
+0AD7  11 00 01     LD DE,0x100              ;...
+0ADA  78           LD A,B                   ;x
+0ADB  B7           OR A                     ;7
+0ADC  28 05        JR z,0x0ae3              ;(.
+0ADE  CD BF 00     CALL 0x00bf              ;M?.
+0AE1  18 03        JR 0x0ae6                ;..
+0AE3  CD 94 00     CALL 0x0094              ;M..
+0AE6  0E 00        LD C,0                   ;..
+0AE8  CD 8A 00     CALL 0x008a              ;M..
+0AEB  18 96        JR 0x0a83                ;..
+0AED  CD 81 00     CALL 0x0081              ;M..
+0AF0  5F           LD E,A                   ;_
+0AF1  CD 81 00     CALL 0x0081              ;M..
+0AF4  57           LD D,A                   ;W
+0AF5  C9           RET                      ;I
+0AF6  C5           PUSH BC                  ;E
+0AF7  4B           LD C,E                   ;K
+0AF8  CD 8A 00     CALL 0x008a              ;M..
+0AFB  4A           LD C,D                   ;J
+0AFC  CD 8A 00     CALL 0x008a              ;M..
+0AFF  C1           POP BC                   ;A
+0B00  C9           RET                      ;I
+0B01  DB 40        IN A,(0x0040)            ;[@
+0B03  07           RLCA                     ;.
+0B04  D2 81 00     JP nc,0x0081             ;R..
+0B07  DB 20        IN A,(0x0020)            ;[ 
+0B09  C9           RET                      ;I
+0B0A  DB 40        IN A,(0x0040)            ;[@
+0B0C  0F           RRCA                     ;.
+0B0D  DA 8A 00     JP c,0x008a              ;Z..
+0B10  79           LD A,C                   ;y
+0B11  D3 00        OUT (0x0000),A           ;S.
+0B13  C9           RET                      ;I
+0B14  7A           LD A,D                   ;z
+0B15  B7           OR A                     ;7
+0B16  28 13        JR z,0x0b2b              ;(.
+0B18  06 00        LD B,0                   ;..
+0B1A  0E 00        LD C,0                   ;..
+0B1C  DB 40        IN A,(0x0040)            ;[@
+0B1E  0F           RRCA                     ;.
+0B1F  DA 9C 00     JP c,0x009c              ;Z..
+0B22  ED A3        OUTI                     ;m#
+0B24  C2 9C 00     JP nz,0x009c             ;B..
+0B27  15           DEC D                    ;.
+0B28  C2 9C 00     JP nz,0x009c             ;B..
+0B2B  7B           LD A,E                   ;{
+0B2C  B7           OR A                     ;7
+0B2D  CA BE 00     JP z,0x00be              ;J>.
+0B30  47           LD B,A                   ;G
+0B31  0E 00        LD C,0                   ;..
+0B33  DB 40        IN A,(0x0040)            ;[@
+0B35  0F           RRCA                     ;.
+0B36  DA B3 00     JP c,0x00b3              ;Z3.
+0B39  ED A3        OUTI                     ;m#
+0B3B  C2 B3 00     JP nz,0x00b3             ;B3.
+0B3E  C9           RET                      ;I
+0B3F  7A           LD A,D                   ;z
+0B40  B7           OR A                     ;7
+0B41  28 13        JR z,0x0b56              ;(.
+0B43  06 00        LD B,0                   ;..
+0B45  0E 20        LD C,0x20                ;. 
+0B47  DB 40        IN A,(0x0040)            ;[@
+0B49  07           RLCA                     ;.
+0B4A  D2 C7 00     JP nc,0x00c7             ;RG.
+0B4D  ED A2        INI                      ;m"
+0B4F  C2 C7 00     JP nz,0x00c7             ;BG.
+0B52  15           DEC D                    ;.
+0B53  C2 C7 00     JP nz,0x00c7             ;BG.
+0B56  7B           LD A,E                   ;{
+0B57  B7           OR A                     ;7
+0B58  28 0E        JR z,0x0b68              ;(.
+0B5A  47           LD B,A                   ;G
+0B5B  0E 20        LD C,0x20                ;. 
+0B5D  DB 40        IN A,(0x0040)            ;[@
+0B5F  07           RLCA                     ;.
+0B60  D2 DD 00     JP nc,0x00dd             ;R].
+0B63  ED A2        INI                      ;m"
+0B65  C2 DD 00     JP nz,0x00dd             ;B].
+0B68  C9           RET                      ;I
+0B69  00           NOP                      ;.
+0B6A  DA 07 7A     JP c,0x7a07              ;Z.z
+0B6D  FE 08        CP 8                     ;~.
+0B6F  CA 89 0A     JP z,0x0a89              ;J..
+0B72  E6 DF        AND 0xdf                 ;f_
+0B74  57           LD D,A                   ;W
+0B75  21 AA 0C     LD HL,0xcaa              ;!*.
+0B78  E6 DF        AND 0xdf                 ;f_
+0B7A  57           LD D,A                   ;W
+0B7B  CD 33 07     CALL 0x0733              ;M3.
+0B7E  CD 5C 07     CALL 0x075c              ;M\.
