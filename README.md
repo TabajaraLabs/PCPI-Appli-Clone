@@ -12,7 +12,7 @@ Projeto do **Tabajara Labs** ([tabalabs.com.br](https://tabalabs.com.br)). O rep
 
 | Pasta | Conteúdo |
 |---|---|
-| [`docs/`](docs) | **Análise** da ROM, da BIOS e do CPLD, com propostas de melhoria (`Appli-Card_analise_v2.md`; a v1 fica como histórico). **Relatório do levantamento do esquema** a partir dos gerbers (`levantamento_v1.pdf`) |
+| [`docs/`](docs) | **Proposta da placa nova (v3)** (`proposta_placa_nova_v1.pdf`). **Análise** da ROM, da BIOS e do CPLD da placa atual, com propostas de melhoria (`Appli-Card_analise_v2.pdf`/`.md`). **Relatório do levantamento do esquema** a partir dos gerbers (`levantamento_v1.pdf`). Fonte HTML dos PDFs em `fontes/`; versões antigas em `arquivo/` |
 | [`hardware/kicad/`](hardware/kicad) | **Esquema reconstruído do cobre** (KiCad 7): `.kicad_pro`/`.kicad_sch`, PDF e netlist em CSV. A netlist do KiCad foi conferida contra a do cobre: 70 de 70 nets |
 | [`hardware/freed-original/`](hardware/freed-original) | Material original: gerbers `z80_2_1`, esquemas de 2009 e de 2017 ("with updates"), BOM, notas de montagem e fotos |
 | [`cpld/`](cpld) | `pcpi_intf.v` (Verilog do Alex Freed, rev 2.1), o JED do XC9536XL usado nas placas e, em `2009-original/`, os fontes de 2009 e a GAL da expansão USB (`pcpi.abl`) |
@@ -22,7 +22,17 @@ Projeto do **Tabajara Labs** ([tabalabs.com.br](https://tabalabs.com.br)). O rep
 | [`discos/`](discos) | Imagens `.po` dos discos StarCard (PCPI) e PCPI-ProDOS (Steven Hirsch), mais os arquivos extraídos de cada disco |
 | [`manuais/`](manuais) | Manual OEM da PCPI (PDF escaneado e OCR em texto), mini-manual de John D. Baker e o projeto SIO (serial de alta velocidade) de Klein e Baker |
 
-## Principais achados
+## Placa nova (v3), em estudo
+
+A proposta em [`docs/proposta_placa_nova_v1.pdf`](docs/proposta_placa_nova_v1.pdf) mantém a compatibilidade total com o software PCPI e acrescenta:
+
+- ROM de slot no Apple, com boot sem disquete (`PR#n`);
+- modo Slinky/RamFactor: a RAM da placa vira RAM disk nativo do ProDOS e memória para o AppleWorks;
+- SRAM de 12 ns (até 1 MB) e flash gravável na placa;
+- dois EPM7128S com JTAG e handshake por hardware (/WAIT e RDY);
+- microSD ligado direto no Z80, RTC com tick de interrupção e UART/USB opcional.
+
+## Principais achados (placa atual)
 
 - **A SRAM de 512K já tem software.** O `RDSK512.DVR` (Hirsch) cria um RAM disk de 392K no CP/M, e o `DOSRDSK` (StarCard) cria um RAM disk no DOS 3.3. Falta um RAM disk para ProDOS.
 - **O gargalo não é o Z80**, é o handshake do 6502: 21 ciclos por byte, uns 48 KB/s. Lendo em rajada, sem consultar o status a cada byte, dá para chegar a uns 125 KB/s só com software.
@@ -36,7 +46,7 @@ Os detalhes estão em [`docs/`](docs).
 
 ## Convenções
 
-- Os arquivos gerados neste projeto levam versão no nome (`_v1`, `_v2`, …). A versão anterior continua no repositório como histórico.
+- Os arquivos gerados neste projeto levam versão no nome (`_v1`, `_v2`, …). Em cada pasta fica só a versão corrente; as anteriores vão para um subdiretório `arquivo/`.
 - Textos em português.
 
 ## Créditos e direitos

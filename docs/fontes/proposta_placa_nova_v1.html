@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head><meta charset="utf-8">
+<style>
+body{font-family:"DejaVu Sans",Arial,sans-serif;font-size:10.3pt;line-height:1.42;margin:0 6mm;color:#222}
+h1{font-size:17pt;margin:0 0 1mm 0;color:#1a3d6e}
+h2{font-size:13pt;color:#1a3d6e;border-bottom:1px solid #1a3d6e;margin-top:7mm;padding-bottom:1mm;page-break-after:avoid}
+h3{font-size:11pt;margin:4mm 0 1mm 0;page-break-after:avoid}
+table{border-collapse:collapse;width:100%;margin:2mm 0 3mm 0;font-size:9.2pt;page-break-inside:auto}
+tr{page-break-inside:avoid}
+th,td{border:1px solid #999;padding:1.1mm 1.7mm;vertical-align:top;text-align:left}
+th{background:#e3eaf4}
+.sub{color:#555;font-size:9.5pt}
+.box{border:1px solid #c9a227;background:#fff8e1;padding:2mm 3mm;margin:3mm 0}
+.ok{border:1px solid #4a8a4a;background:#eef7ee;padding:2mm 3mm;margin:3mm 0}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:8.9pt}
+.small{font-size:8.8pt}
+.fig{text-align:center;margin:3mm 0}
+</style></head><body>
+
+<h1>Appli-Clone v3: proposta de placa nova</h1>
+<div class="sub">Tabajara Labs · proposta v1 · 30/11/2026 · baseada na análise v2 e no esquema levantado dos gerbers (repositório TabajaraLabs/PCPI-Appli-Clone)</div>
+
+<h2>1. Objetivo e premissas</h2>
+<p>Uma placa nova que <b>continue rodando o software da PCPI sem mudanças</b> (discos StarCard e PCPI-ProDOS, <code>DOSRDSK</code>, <code>RDSK512</code>) e que, além disso, resolva o que a placa atual não faz:</p>
+<ol>
+<li><b>Dar boot sem disquete</b>: o Apple ganha uma ROM de slot.</li>
+<li><b>Usar a RAM da placa fora do CP/M</b>: a placa vira um "Slinky" (RAM disk nativo do ProDOS, e memória que o AppleWorks reconhece).</li>
+<li><b>Tirar o 6502 do caminho do disco do CP/M</b>: um cartão SD ligado direto no Z80.</li>
+<li><b>Eliminar as "manias" da atual</b>: oscilador instável, memória fora da especificação, CPLD que não grava na placa e handshake só por software.</li>
+</ol>
+<p>Premissas: <b>tudo em 5 V</b> (exceto o SD), peças que você já tem em estoque quando possível (EPM7128 e Z84C0020), montagem à mão (DIP, PLCC e no máximo SOJ ou TQFP de passo largo) e programação pelo BeeProg+ e pelo Quartus 13 com o cabo JTAG que você já usa.</p>
+
+<h2>2. O que muda em relação à placa atual</h2>
+<table>
+<tr><th style="width:30%">Problema na placa atual</th><th>Na placa nova</th></tr>
+<tr><td>Oscilador com 74HC00 e R3 de 5K6 em série: só alguns 74HC00 oscilam</td><td><b>Oscilador encapsulado</b> (DIP-8/14, 5 V CMOS) direto no CLK do Z80. Soquete, para testar 16, 20 ou 24 MHz sem mexer em mais nada</td></tr>
+<tr><td>SRAM de 55 ns (ou 85 ns) a 20 MHz, fora da especificação; /CE gerado a partir do /MREQ</td><td><b>SRAM rápida de 12 ns</b> (AS7C4096A, 512K×8, 5 V, SOJ-36), com folga para 0 wait state. Posição para um segundo chip (1 MB no total)</td></tr>
+<tr><td>EPROM de boot só no barramento do Z80, 2K usados</td><td><b>Flash de 512K no Z80</b> (SST39SF040, DIP-32, gravável na placa) com wait states automáticos, mais uma <b>flash de slot do lado do Apple</b> (SST39SF010A) para boot e drivers</td></tr>
+<tr><td>CPLD XC9536XL com os 34 pinos ocupados, gravável só fora da placa (TDI/TMS/TCK presos a 3,3 V)</td><td><b>EPM7128S</b> (5 V, 128 macrocélulas) com <b>conector JTAG</b> (ByteBlaster de 10 pinos). Sem regulador de 3,3 V para a lógica</td></tr>
+<tr><td>Handshake só por software: o 6502 consulta o status a cada byte (~48 KB/s)</td><td><b>Handshake por hardware</b>: /WAIT no Z80 e, opcional, RDY no 6502. Laços em rajada seguros em qualquer CPU</td></tr>
+<tr><td>Latches 74HCT574 externos e registrador de banco só de escrita</td><td>Caixas de correio dentro do CPLD, todos os registradores legíveis</td></tr>
+<tr><td>INT IN/OUT e DMA IN/OUT do slot não repassados</td><td>Ligações 28→23 e 27→24 na placa</td></tr>
+<tr><td>/WAIT e /BUSRQ do Z80 presos a +5 V; /INT só com pull-up</td><td>/WAIT, /INT, /NMI e /BUSRQ controlados pelo CPLD (pull-ups em todos)</td></tr>
+<tr><td>Nenhuma interrupção útil (a BIOS liga IM 2, mas não existe CTC)</td><td><b>Tick periódico</b> (pela saída SQW do RTC) e interrupções da caixa de correio, do SD e da UART</td></tr>
+<tr><td>Disco do CP/M sempre pelo 6502</td><td><b>microSD no Z80</b> (SPI feito no CPLD): discos CP/M na velocidade do Z80</td></tr>
+<tr><td>Expansão USB (U4/U11) prevista, mas não montada</td><td>Opcional: <b>UART 16C550</b> com FT230X/FT232 (ou cabeçalho para módulo FT245, no mesmo mapa E0h–E3h do Freed)</td></tr>
+</table>
+
+<h2>3. Arquitetura</h2>
+<div class="fig">
+<svg width="660" height="300" viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans" font-size="11">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#333"/></marker></defs>
+<rect x="10" y="20" width="120" height="260" rx="6" fill="#e3eaf4" stroke="#1a3d6e"/>
+<text x="70" y="40" text-anchor="middle" font-weight="bold">Slot Apple II</text>
+<text x="70" y="60" text-anchor="middle">D0–D7, A0–A10</text>
+<text x="70" y="76" text-anchor="middle">IOSEL, DEVSEL</text>
+<text x="70" y="92" text-anchor="middle">IOSTROBE, R/W</text>
+<text x="70" y="108" text-anchor="middle">RES, RDY*, IRQ*</text>
+<text x="70" y="124" text-anchor="middle">Φ0</text>
+<text x="70" y="160" text-anchor="middle" font-size="10">INT 28→23</text>
+<text x="70" y="174" text-anchor="middle" font-size="10">DMA 27→24</text>
+<rect x="170" y="40" width="150" height="110" rx="6" fill="#fff8e1" stroke="#c9a227"/>
+<text x="245" y="60" text-anchor="middle" font-weight="bold">CPLD A (EPM7128S)</text>
+<text x="245" y="78" text-anchor="middle">caixas de correio PCPI</text>
+<text x="245" y="93" text-anchor="middle">registradores Slinky</text>
+<text x="245" y="108" text-anchor="middle">decodificação ROM de slot</text>
+<text x="245" y="123" text-anchor="middle">RDY, IRQ, controle</text>
+<text x="245" y="138" text-anchor="middle" font-size="10">(Apple ↔ barramento interno)</text>
+<rect x="170" y="190" width="150" height="60" rx="6" fill="#eef7ee" stroke="#4a8a4a"/>
+<text x="245" y="212" text-anchor="middle" font-weight="bold">Flash de slot</text>
+<text x="245" y="228" text-anchor="middle">SST39SF010A (128K)</text>
+<text x="245" y="242" text-anchor="middle" font-size="10">$Cn00 + $C800, bancos</text>
+<rect x="360" y="40" width="150" height="110" rx="6" fill="#fff8e1" stroke="#c9a227"/>
+<text x="435" y="60" text-anchor="middle" font-weight="bold">CPLD B (EPM7128S)</text>
+<text x="435" y="78" text-anchor="middle">MMU / bancos / wait states</text>
+<text x="435" y="93" text-anchor="middle">SPI do SD, tick, I²C RTC</text>
+<text x="435" y="108" text-anchor="middle">decodificação de portas</text>
+<text x="435" y="123" text-anchor="middle">mux de endereço (Slinky)</text>
+<text x="435" y="138" text-anchor="middle" font-size="10">(Z80 ↔ memória)</text>
+<rect x="550" y="20" width="100" height="70" rx="6" fill="#e3eaf4" stroke="#1a3d6e"/>
+<text x="600" y="42" text-anchor="middle" font-weight="bold">Z84C0020</text>
+<text x="600" y="58" text-anchor="middle">oscilador</text>
+<text x="600" y="72" text-anchor="middle">em soquete</text>
+<rect x="550" y="105" width="100" height="50" rx="6" fill="#eef7ee" stroke="#4a8a4a"/>
+<text x="600" y="125" text-anchor="middle" font-weight="bold">SRAM 12 ns</text>
+<text x="600" y="141" text-anchor="middle">512K (+512K)</text>
+<rect x="550" y="165" width="100" height="45" rx="6" fill="#eef7ee" stroke="#4a8a4a"/>
+<text x="600" y="185" text-anchor="middle" font-weight="bold">Flash Z80</text>
+<text x="600" y="200" text-anchor="middle">SST39SF040</text>
+<rect x="360" y="190" width="150" height="90" rx="6" fill="#f3eef7" stroke="#7a5a9a"/>
+<text x="435" y="210" text-anchor="middle" font-weight="bold">Periféricos Z80</text>
+<text x="435" y="228" text-anchor="middle">microSD (3,3 V)</text>
+<text x="435" y="243" text-anchor="middle">RTC DS1307/DS3231 + bateria</text>
+<text x="435" y="258" text-anchor="middle">UART 16C550 / USB (opc.)</text>
+<text x="435" y="273" text-anchor="middle">LEDs, JTAG</text>
+<line x1="130" y1="95" x2="168" y2="95" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="130" y1="220" x2="168" y2="220" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<line x1="245" y1="150" x2="245" y2="188" stroke="#333" stroke-width="1.5"/>
+<line x1="320" y1="95" x2="358" y2="95" stroke="#333" stroke-width="3"/>
+<text x="339" y="88" text-anchor="middle" font-size="9">D interno</text>
+<line x1="510" y1="60" x2="548" y2="60" stroke="#333" stroke-width="2"/>
+<line x1="510" y1="128" x2="548" y2="128" stroke="#333" stroke-width="2"/>
+<line x1="510" y1="140" x2="548" y2="185" stroke="#333" stroke-width="2"/>
+<line x1="435" y1="150" x2="435" y2="188" stroke="#333" stroke-width="1.5"/>
+<text x="20" y="296" font-size="9">* RDY e IRQ opcionais, por jumper</text>
+</svg>
+</div>
+<p>A divisão em <b>dois EPM7128S em PLCC84</b> aproveita o seu estoque: cada um tem 128 macrocélulas e cerca de 64 I/O, e a lógica se separa naturalmente.</p>
+<ul>
+<li>O <b>CPLD A</b> fala com o Apple (barramento do slot, caixas de correio, Slinky, ROM de slot).</li>
+<li>O <b>CPLD B</b> fala com o Z80 e com a memória (MMU, wait states, periféricos).</li>
+<li>Os dois se ligam pelo barramento de dados interno e por uns 6–8 sinais de controle.</li>
+</ul>
+<p>A alternativa é um único EPM7128S em <b>TQFP100</b> (84 I/O). Cabe, mas fica apertado em macrocélulas se tudo for incluído.</p>
+<p>Pela minha contagem, um PLCC84 sozinho <b>não</b> tem pinos suficientes para fazer tudo: uns 85 sinais contra os 64 a 68 disponíveis.</p>
+
+<h2>4. Os blocos em detalhe</h2>
+
+<h3>4.1 CPU e clock</h3>
+<ul>
+<li><b>Z84C0020 em soquete DIP-40.</b> A família Z84C00 teve o fim de produção anunciado pela Zilog/Littelfuse em abril de 2024, com último pedido em 14/06/2024. Peças novas agora vêm de estoque de distribuidores ou de sucata. Vale <b>comprar um lote agora</b>. Há um projeto de Z80 em silício aberto, compatível pino a pino, que já tem chips funcionando: uma alternativa futura para o mesmo soquete.</li>
+<li><b>Oscilador encapsulado</b> no CLK (o pino 6 exige nível alto CMOS, então nada de saída de 3,3 V ali). Um jumper permite dividir por 2 no CPLD B (20 → 10 MHz) para depurar com o analisador.</li>
+<li>Todos os sinais de controle do Z80 passam por pull-ups. /WAIT, /INT, /NMI e /BUSRQ vão para o CPLD B; /M1 e /RFSH também chegam a ele (o /M1 permite wait state só no ciclo de busca de opcode, se for preciso).</li>
+</ul>
+
+<h3>4.2 Memória</h3>
+<ul>
+<li><b>SRAM:</b> AS7C4096A-12 (5 V, 512K×8, 12 ns, SOJ-36), produto ativo e com estoque nos distribuidores. A 20 MHz sobra margem enorme, sem wait state nenhum. Uma <b>segunda posição</b> completa 1 MB (o mesmo tamanho máximo de um Slinky original da Apple).</li>
+<li><b>Flash do Z80:</b> SST39SF040 (512K, 5 V, 55–70 ns, DIP-32 ou PLCC-32). O CPLD B insere wait states só quando o endereço cai na flash, então ela funciona a 20 MHz sem problema. Conteúdo:
+  <ul>
+  <li>a ROM PCPI original, intacta, no banco 0, para compatibilidade;</li>
+  <li>uma "ROM 2.0" com monitor e comandos de bloco;</li>
+  <li>CCP+BDOS+BIOS e um <code>DRIVERS</code> padrão, para dar boot no CP/M direto da placa;</li>
+  <li>o host 6502, que a ROM de slot copia para o Apple.</li>
+  </ul>
+  Gravável pelo próprio Z80, sem tirar da placa.</li>
+<li><b>Bateria (opcional):</b> um controlador DS1210 com CR2032 mantém a SRAM com a placa desligada. O RAM disk vira um disco permanente, e a ROM 2.0 confere a validade com uma assinatura e um CRC por banco.</li>
+</ul>
+
+<h3>4.3 Interface com o Apple (CPLD A)</h3>
+<p>Mapa em $C0n0–$C0nF. Os endereços da PCPI ficam onde sempre estiveram, e o que é novo ocupa os buracos:</p>
+<table class="small">
+<tr><th>End.</th><th>Placa PCPI / atual</th><th>Placa nova</th></tr>
+<tr><td>$C0n0</td><td>lê byte do Z80</td><td>igual (no modo Slinky puro: ADDRL)</td></tr>
+<tr><td>$C0n1</td><td>escreve byte p/ Z80</td><td>igual (Slinky puro: ADDRM)</td></tr>
+<tr><td>$C0n2</td><td>status: Z80 ainda não leu</td><td>igual (Slinky puro: ADDRH)</td></tr>
+<tr><td>$C0n3</td><td>status: há byte do Z80</td><td>igual (Slinky puro: DATA com autoincremento)</td></tr>
+<tr><td>$C0n4</td><td>sem uso</td><td><b>controle</b>: modo (PCPI / PCPI+Slinky / Slinky puro), RDY ligado, IRQ ligado. Leitura devolve o estado</td></tr>
+<tr><td>$C0n5</td><td>reset do Z80</td><td>igual</td></tr>
+<tr><td>$C0n6</td><td>(original: interrupção via CTC)</td><td>gera /INT no Z80</td></tr>
+<tr><td>$C0n7</td><td>NMI (desligado no Freed)</td><td>NMI, habilitado pelo bit de controle</td></tr>
+<tr><td>$C0n8–$C0nB</td><td>sem uso</td><td><b>Slinky</b> em paralelo com a PCPI: ADDRL, ADDRM, ADDRH, DATA</td></tr>
+<tr><td>$C0nC–$C0nE</td><td>sem uso</td><td>partição: início e fim da área Slinky na SRAM, e o status do Z80</td></tr>
+<tr><td>$C0nF</td><td>sem uso</td><td>banco da ROM de slot (mesmo endereço da RamFactor)</td></tr>
+</table>
+<ul>
+<li><b>ROM de slot</b> (flash SST39SF010A no barramento do Apple): $Cn00 (256 bytes) e $C800–$CFFF (2K, liberado em $CFFF), em bancos. Gravável pelo próprio 6502, no mesmo esquema da EEPROM da CFFA. Bancos previstos: menu e boot do CP/M sem disquete, driver de bloco ProDOS e Slinky, e firmware RamFactor.</li>
+<li><b>Handshake por hardware:</b>
+  <ul>
+  <li>Do lado do Z80, um <code>IN</code> da caixa vazia ou um <code>OUT</code> na caixa cheia seguram o /WAIT, com timeout no CPLD para não travar se o Apple parar.</li>
+  <li>Do lado do Apple, com o jumper RDY ligado, ler $C0n0 com a caixa vazia congela o 6502 até o byte chegar. Com isso os laços em rajada ficam seguros em IIgs rápido e com aceleradores.</li>
+  <li>Sem o jumper, tudo funciona como hoje.</li>
+  </ul></li>
+<li><b>IRQ para o Apple (opcional, jumper):</b> o Z80 avisa o 6502 em vez de o 6502 ficar consultando. Abre caminho para console assíncrona e buffer de impressora.</li>
+</ul>
+
+<h3>4.4 Modo Slinky / RamFactor: a RAM da placa para o ProDOS e o AppleWorks</h3>
+<p>O cartão "Slinky" da Apple (Apple II Memory Expansion Card) usa três registradores de endereço e um de dados em $C080+slot×16 a $C083+slot×16. A RamFactor da Applied Engineering acrescenta o banco de firmware em $C08F. É exatamente o que um CPLD faz bem: um contador de 20 bits com autoincremento e um caminho de dados até a SRAM.</p>
+<p>Com isso:</p>
+<ul>
+<li><b>O ProDOS vê a placa como RAM disk</b>, sem driver carregado, pela ROM de slot.</li>
+<li><b>Versões mais novas do AppleWorks</b> usam esse tipo de memória para aumentar o desktop.</li>
+<li>O DOS 3.3 e o próprio CP/M da RamFactor também a reconhecem.</li>
+</ul>
+<p>O firmware RamFactor 1.4 tem fonte comentada publicada, e o <b>GR8RAM</b> (Garrett's Workshop, projeto aberto) é uma implementação moderna que emula tanto o Slinky de 1 MB quanto a RamFactor. São boas referências para o firmware e para conferir a compatibilidade.</p>
+<div class="box">
+<p><b>Como convive com o CP/M.</b> Enquanto o Slinky está em uso, o Z80 fica parado (com /BUSRQ, ou rodando de uma área que não conflita). O CPLD B passa o endereço do contador para a SRAM. Tudo acontece dentro de um ciclo do 6502, porque a SRAM de 12 ns responde com muita folga.</p>
+<p>A memória é <b>particionada</b> pelos registradores $C0nC/$C0nD. Exemplo: banco 0 para o TPA do CP/M, bancos 1–3 para o RAM disk do CP/M e bancos 4–15 (com 1 MB) para o Slinky do ProDOS.</p>
+<p>Três modos:</p>
+<ul>
+<li><b>PCPI puro:</b> igual à placa atual.</li>
+<li><b>PCPI+Slinky:</b> Slinky em $C0n8–$C0nB, para drivers próprios.</li>
+<li><b>Slinky puro:</b> Slinky em $C0n0–$C0n3, para software que espera os endereços originais, como o AppleWorks.</li>
+</ul>
+<p>O modo inicial vem de um jumper e pode ser trocado por software.</p>
+</div>
+
+<h3>4.5 Armazenamento próprio do Z80: microSD</h3>
+<ul>
+<li>O CPLD B tem um <b>registrador de deslocamento SPI</b>: o Z80 escreve um byte e lê o byte que voltou, a ~5–10 MHz de SPI. Há um 74LVC125 para converter os níveis e um regulador LDO de 3,3 V só para o cartão.</li>
+<li>Os discos do CP/M passam a ser <b>arquivos ou partições no SD</b>, lidos e gravados pelo Z80. O 6502 não participa, então a velocidade de disco salta da casa de dezenas de KB/s para centenas de KB/s.</li>
+<li><b>Custo em software:</b> na arquitetura da PCPI, os drivers de disco são código 6502 (<code>.DVR</code>). Para o SD é preciso um desvio na BIOS Z80 (READ/WRITE de unidades "locais" tratadas no próprio Z80). A desmontagem da BIOS que já está no repositório mostra onde fazer isso. A outra rota é uma BIOS própria, ou o CP/M 3 bancado (§6).</li>
+</ul>
+
+<h3>4.6 Extras</h3>
+<ul>
+<li><b>RTC</b> DS1307/DS3231 em I²C (dois pinos do CPLD B). A saída SQW dá o <b>tick periódico</b> de interrupção que a placa nunca teve, e o relógio serve para datar arquivos (o kit PCPI-ProDOS já tem a chamada de relógio).</li>
+<li><b>UART 16C550</b> em 90h–97h, com conversor USB FT230X ou um conector para TTL/RS-232. Isso dá serial de alta velocidade no Z80 (IMP/QTERM e Kermit), no espírito do projeto SIO de Klein e Baker. Alternativa: manter o cabeçalho do módulo FT245 em E0h–E3h, como previsto por Alex Freed.</li>
+<li><b>LEDs:</b> Z80 rodando ou em HALT, caixa de correio com dado, acesso Slinky, acesso ao SD e modo atual.</li>
+<li><b>JTAG</b> para os dois CPLDs (em cadeia) e <b>pontos de teste</b> para o 16702B: CLK, /MREQ, /WAIT, /BUSRQ e os sinais do slot.</li>
+<li><b>Comprimento</b> igual ao da placa do Freed (a Appli-Card original não cabia no IIgs).</li>
+</ul>
+
+<h2>5. Desempenho esperado</h2>
+<p class="small">Estimativas pelos ciclos de instrução, para confirmar em bancada.</p>
+<table>
+<tr><th>Operação</th><th>Placa atual</th><th>Placa nova</th></tr>
+<tr><td>Byte pela caixa de correio (6502 consultando o status)</td><td>~21 ciclos/byte ≈ 48 KB/s</td><td>igual (compatibilidade)</td></tr>
+<tr><td>Bloco pela caixa de correio, em rajada</td><td>~125 KB/s só a 1 MHz e sem garantia</td><td>~125 KB/s com garantia por hardware (RDY + /WAIT), em qualquer velocidade de CPU</td></tr>
+<tr><td>RAM disk ProDOS (Slinky)</td><td>não existe</td><td>~15 ciclos/byte ≈ 68 KB/s com o driver normal; ~8 ciclos/byte ≈ 125 KB/s desenrolado</td></tr>
+<tr><td>Disco do CP/M</td><td>disquete ou disco ProDOS, via 6502</td><td>SD no Z80: centenas de KB/s</td></tr>
+<tr><td>Boot do CP/M</td><td>disquete (ou ProDOS com o kit do Hirsch)</td><td><code>PR#n</code>, tudo vindo da flash da placa</td></tr>
+<tr><td>Warm boot</td><td>5,5K pela caixa de correio</td><td>cópia de RAM ou da flash: instantâneo</td></tr>
+</table>
+
+<h2>6. Software a escrever</h2>
+<ol>
+<li><b>CPLD A e B</b> (Verilog, Quartus 13): começar pelo modo PCPI puro e validar com os discos originais.</li>
+<li><b>ROM 2.0 do Z80</b> (na flash): monitor, comandos de bloco, boot do CP/M pela flash e gravação da flash.</li>
+<li><b>ROM de slot</b>: boot por <code>PR#n</code> com menu, driver ProDOS/Slinky (partindo do firmware RamFactor ou do GR8RAM) e utilitário de gravação.</li>
+<li><b>BIOS:</b> desvio para o SD e para o RAM disk de 1 MB (tabela de bancos do <code>RDSK512</code> estendida) e warm boot pela RAM.</li>
+<li><b>Depois:</b> CP/M 3 bancado (ou ZPM3) usando a MMU de janelas de 16K, o que dá TPA de ~61K e buffers em banco.</li>
+</ol>
+
+<h2>7. Plano sugerido</h2>
+<ol>
+<li><b>Furaboard</b> só com a parte nova mais arriscada: um EPM7128S, a SRAM de 12 ns e o caminho Slinky ligados num slot. Assim o modo Slinky com ProDOS e AppleWorks fica provado antes de desenhar a placa toda.</li>
+<li><b>Esquema KiCad v3</b> completo (partindo do esquema levantado), revisão e lista de materiais.</li>
+<li><b>Placa v3 (primeira tiragem)</b>: montar por etapas (Z80 + memória + CPLD B, depois o CPLD A e o slot, por último os periféricos) e testar cada etapa com o analisador.</li>
+<li>Publicar tudo no repositório, como as outras placas.</li>
+</ol>
+
+<h2>8. Decisões que dependem de você</h2>
+<ol>
+<li>Os seus EPM7128 são <b>PLCC84 ou TQFP100</b>? Isso decide entre dois CPLDs (PLCC84) ou um só (TQFP100).</li>
+<li><b>512K ou 1 MB</b> de SRAM (uma ou duas AS7C4096A)?</li>
+<li>Quais extras entram na primeira placa: <b>SD</b>, <b>RTC com bateria</b>, <b>UART/USB</b>?</li>
+<li><b>RDY</b> e <b>IRQ</b> por jumper: tudo bem?</li>
+<li>Prioridade: <b>Slinky</b> (RAM para o Apple) primeiro, ou <b>SD</b> (CP/M mais rápido) primeiro?</li>
+</ol>
+
+<h2>Fontes</h2>
+<ul class="small">
+<li>Fim de produção do Z84C00: hackster.io, hackaday.com, theregister.com (abril de 2024); Z80 em silício aberto: tomshardware.com</li>
+<li>AS7C4096A-12 (Alliance Memory): fichas da DigiKey, Avnet e Future Electronics</li>
+<li>Registradores Slinky/RamFactor: applefritter.com (fórum e fonte <code>ramfactor14.asm</code>), izapple2 (<code>cardMemoryExpansion.go</code>)</li>
+<li>Slinky e AppleWorks: comp.sys.apple2; GR8RAM: garrettsworkshop.github.io (manual GW4205A)</li>
+<li>Placa atual: <code>docs/Appli-Card_analise_v2</code> e <code>docs/levantamento_v1.pdf</code> no repositório TabajaraLabs/PCPI-Appli-Clone</li>
+</ul>
+</body></html>
