@@ -60,3 +60,7 @@ Os detalhes estão em [`docs/`](docs).
 O material de terceiros é reproduzido para fins de preservação e estudo e continua pertencendo aos seus autores. Se você é titular de algum desses direitos e quer que algo seja retirado, abra uma *issue*.
 
 O trabalho próprio do Tabajara Labs está em `docs/`, `hardware/kicad/`, `software/apple/` e nas desmontagens comentadas.
+
+## Licença
+
+Conteúdo original sob **CC BY‑NC 4.0**: uso livre, inclusive em outros projetos, **desde que citada a origem (Tabajara Labs)** e **sem fins comerciais**. Detalhes em [`LICENCA.md`](LICENCA.md); texto legal em `LICENSE`. Material de terceiros mantém as licenças originais.
